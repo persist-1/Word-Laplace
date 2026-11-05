@@ -1,0 +1,261 @@
+import { useSyncExternalStore } from "react";
+import initialBooks from "./books.json";
+import { stopRecord } from "./model";
+import {
+  defaultShortcuts,
+  migrateShortcuts,
+  themes,
+  fontSizes,
+  type WindowAppearance,
+  type LearningMotion,
+} from "./preferences";
+import type { Book, Word, Session, RecordItem, Progress } from "./model";
+export type State = {
+  version: 1;
+  books: Book[];
+  selected: string;
+  learningDefaults: { newCount: number; reviewCount: number };
+  progress: Record<string, Progress>;
+  session: Session | null;
+  records: RecordItem[];
+  windowPins: { main: boolean; mini: boolean };
+  windowAppearance: { main: WindowAppearance; mini: WindowAppearance };
+  learningMotion: LearningMotion;
+  collapsed: boolean;
+  shortcuts: Record<string, string>;
+  wordChanges: Record<string, Word>;
+  deletedWords: string[];
+  extraWords: Record<string, Word[]>;
+};
+declare global {
+  interface Window {
+    desktop?: {
+      load: () => Promise<State | null>;
+      startupNotice: () => Promise<string | null>;
+      chooseWordbook: () => Promise<
+        | { status: "chosen"; fileName: string; content: string }
+        | { status: "canceled" }
+        | { status: "error"; reason: string }
+      >;
+      save: (s: State) => Promise<void>;
+      onState: (f: (s: State) => void) => () => void;
+      command: (name: string, value?: unknown) => Promise<unknown>;
+      onAction: (f: (a: string) => void) => () => void;
+      isDesktop: boolean;
+    };
+  }
+}
+const KEY = "word-lapace-state-v1";
+const defaults: State = {
+  version: 1,
+  books: initialBooks.map((book) => ({ ...book, learned: 0 })),
+  selected: initialBooks[0].id,
+  learningDefaults: { newCount: 10, reviewCount: 20 },
+  progress: {},
+  session: null,
+  records: [],
+  windowPins: { main: false, mini: false },
+  windowAppearance: {
+    main: { theme: "default", opacity: 1, fontSize: "medium" },
+    mini: { theme: "default", opacity: 1, fontSize: "medium" },
+  },
+  learningMotion: { transition: "fade", answer: "glow" },
+  collapsed: false,
+  shortcuts: defaultShortcuts,
+  wordChanges: {},
+  deletedWords: [],
+  extraWords: {},
+};
+let state = defaults;
+const listeners = new Set<() => void>();
+function syncAppearance() {
+  const appearance =
+    state.windowAppearance[location.hash === "#mini" ? "mini" : "main"];
+  document.documentElement.style.setProperty(
+    "--surface-opacity",
+    String(appearance.opacity),
+  );
+  document.documentElement.dataset.desktop = window.desktop ? "true" : "false";
+  document.documentElement.dataset.theme = appearance.theme;
+  document.documentElement.dataset.fontSize = appearance.fontSize;
+  document.documentElement.style.setProperty(
+    "--font-scale",
+    String(
+      fontSizes.find((size) => size.id === appearance.fontSize)?.scale ?? 1,
+    ),
+  );
+  document.documentElement.dataset.colorScheme =
+    themes.find((theme) => theme.id === appearance.theme)?.group === "dark"
+      ? "dark"
+      : "light";
+}
+function normalize(saved: State): State {
+  const {
+    pin: legacyPin,
+    theme: legacyTheme,
+    opacity: legacyOpacity,
+    ...rest
+  } = saved as State & { pin?: boolean; theme?: string; opacity?: number };
+  function appearance(which: "main" | "mini"): WindowAppearance {
+    const value = saved.windowAppearance?.[which];
+    const theme = value?.theme ?? legacyTheme;
+    const opacity = value?.opacity ?? legacyOpacity ?? 1;
+    return {
+      theme: themes.find((item) => item.id === theme)?.id ?? "default",
+      fontSize:
+        fontSizes.find((item) => item.id === value?.fontSize)?.id ?? "medium",
+      opacity: Number.isFinite(opacity)
+        ? Math.max(0.05, Math.min(1, opacity))
+        : 1,
+    };
+  }
+  return {
+    ...defaults,
+    ...rest,
+    windowPins: {
+      ...{ main: legacyPin ?? false, mini: legacyPin ?? false },
+      ...saved.windowPins,
+    },
+    shortcuts: migrateShortcuts(saved.shortcuts),
+    windowAppearance: { main: appearance("main"), mini: appearance("mini") },
+    learningMotion: {
+      transition: ["fade", "drift", "none"].includes(
+        saved.learningMotion?.transition,
+      )
+        ? saved.learningMotion.transition
+        : "fade",
+      answer: ["glow", "particles", "none"].includes(
+        saved.learningMotion?.answer,
+      )
+        ? saved.learningMotion.answer
+        : "glow",
+    },
+    learningDefaults: {
+      ...defaults.learningDefaults,
+      ...saved.learningDefaults,
+    },
+  };
+}
+const emit = () => {
+  syncAppearance();
+  listeners.forEach((f) => f());
+};
+export async function bootstrap() {
+  try {
+    const saved = window.desktop
+      ? await window.desktop.load()
+      : JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved?.version === 1) state = normalize(saved);
+  } catch {
+    state = defaults;
+  }
+  window.desktop?.onState((s) => {
+    state = normalize(s);
+    emit();
+  });
+  window.addEventListener("storage", (e) => {
+    if (e.key === KEY && e.newValue) {
+      state = normalize(JSON.parse(e.newValue));
+      emit();
+    }
+  });
+  syncAppearance();
+  if (window.desktop)
+    await window.desktop
+      .save(state)
+      .catch(() => window.dispatchEvent(new CustomEvent("save-error")));
+}
+export function getState() {
+  return state;
+}
+export function update(fn: (s: State) => State) {
+  state = fn(state);
+  emit();
+  if (window.desktop) {
+    void window.desktop
+      .save(state)
+      .catch(() => window.dispatchEvent(new CustomEvent("save-error")));
+  } else {
+    localStorage.setItem(KEY, JSON.stringify(state));
+  }
+}
+function stopActive(current: State, reason: string): State {
+  const session = current.session;
+  if (!session || session.phase === "done")
+    return { ...current, session: null };
+  const record = stopRecord(session, reason);
+  const progress = { ...current.progress };
+  if (session.mode === "learn")
+    for (const card of session.queue)
+      progress[card.word.id] = {
+        ...progress[card.word.id],
+        learningStage: card.stage,
+      };
+  return {
+    ...current,
+    session: null,
+    progress,
+    records: [
+      record,
+      ...current.records.filter((item) => item.id !== record.id),
+    ],
+  };
+}
+export function selectBook(id: string) {
+  if (id === state.selected || !state.books.some((book) => book.id === id))
+    return;
+  update((current) => ({ ...stopActive(current, "切换词库"), selected: id }));
+}
+export function beginSession(session: Session) {
+  update((current) => ({
+    ...stopActive(current, "开始新任务"),
+    selected: session.bookId,
+    session,
+  }));
+}
+export function toggleWindowPin(window: "main" | "mini") {
+  if (globalThis.window.desktop)
+    void globalThis.window.desktop.command("pin", window);
+  else
+    update((current) => ({
+      ...current,
+      windowPins: {
+        ...current.windowPins,
+        [window]: !current.windowPins[window],
+      },
+    }));
+}
+export function useStore() {
+  return useSyncExternalStore(
+    (f) => {
+      listeners.add(f);
+      return () => listeners.delete(f);
+    },
+    getState,
+    getState,
+  );
+}
+const cache = new Map<string, Word[]>();
+export async function loadWords(id: string): Promise<Word[]> {
+  if (id.startsWith("custom-")) return state.extraWords[id] || [];
+  if (!cache.has(id)) {
+    const response = await fetch(`./data/${id}.json`);
+    if (!response.ok) throw new Error("暂时无法读取词库");
+    cache.set(id, await response.json());
+  }
+  return [
+    ...(cache.get(id) || [])
+      .filter((w) => !state.deletedWords.includes(w.id))
+      .map((w) => state.wordChanges[w.id] || w),
+    ...(state.extraWords[id] || []),
+  ];
+}
+export function openMini() {
+  if (window.desktop) void window.desktop.command("mini");
+  else
+    window.open(
+      `${location.pathname}#mini`,
+      "word-lapace-mini",
+      "width=560,height=240",
+    );
+}

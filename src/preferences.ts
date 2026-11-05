@@ -1,0 +1,107 @@
+import shortcuts from "../shared/shortcuts.json";
+export const shortcutDefinitions = shortcuts;
+export const defaultShortcuts = Object.fromEntries(
+  shortcuts.map((item) => [item.id, item.keys]),
+);
+export function migrateShortcuts(saved: Record<string, string> = {}) {
+  return Object.fromEntries(
+    shortcuts.map((item) => [item.id, saved[item.id] || item.keys]),
+  );
+}
+export function chordFromEvent(
+  event: Pick<
+    KeyboardEvent,
+    "key" | "code" | "ctrlKey" | "altKey" | "shiftKey" | "metaKey"
+  >,
+) {
+  if (["Control", "Alt", "Shift", "Meta"].includes(event.key)) return "";
+  const key = event.code?.startsWith("Digit")
+    ? event.code.slice(5)
+    : event.code?.startsWith("Key")
+      ? event.code.slice(3)
+      : event.key.toUpperCase();
+  return [
+    ...(event.ctrlKey ? ["Ctrl"] : []),
+    ...(event.altKey ? ["Alt"] : []),
+    ...(event.shiftKey ? ["Shift"] : []),
+    ...(event.metaKey ? ["Meta"] : []),
+    key,
+  ].join("+");
+}
+export type ThemeId = "default" | "lake" | "youth-sea" | "gilded" | "carbon";
+export type WindowKind = "main" | "mini";
+export const fontSizes = [
+  { id: "small", name: "小", scale: 0.9 },
+  { id: "medium", name: "中", scale: 1 },
+  { id: "large", name: "大", scale: 1.15 },
+] as const;
+export type WindowAppearance = {
+  theme: ThemeId;
+  opacity: number;
+  fontSize: (typeof fontSizes)[number]["id"];
+};
+export type LearningMotion = {
+  transition: "fade" | "drift" | "none";
+  answer: "glow" | "particles" | "none";
+};
+export const themes: {
+  id: ThemeId;
+  group: "light" | "dark";
+  name: string;
+  description: string;
+  primary: string;
+  secondary: string;
+  tint: string;
+  action: string;
+}[] = [
+  {
+    id: "default",
+    group: "light",
+    name: "素野",
+    description: "默认 · 黑白与鼠尾草",
+    primary: "#8E9E7E",
+    secondary: "#E7EBDD",
+    tint: "#F8F8F6",
+    action: "#242622",
+  },
+  {
+    id: "lake",
+    group: "light",
+    name: "湖中影",
+    description: "安静的蓝灰",
+    primary: "#8BA0BD",
+    secondary: "#C8DEF3",
+    tint: "#F5F6FA",
+    action: "#374D69",
+  },
+  {
+    id: "youth-sea",
+    group: "light",
+    name: "青春海",
+    description: "清爽的海绿",
+    primary: "#6FB9BA",
+    secondary: "#587A83",
+    tint: "#BFD8DD",
+    action: "#285E61",
+  },
+  {
+    id: "gilded",
+    group: "dark",
+    name: "鎏金影",
+    description: "暖黑与柔金",
+    primary: "#C8A66C",
+    secondary: "#65563D",
+    tint: "#181917",
+    action: "#C8A66C",
+  },
+  {
+    id: "carbon",
+    group: "dark",
+    name: "碳纤维",
+    description: "石墨与冷银",
+    primary: "#A7B9C8",
+    secondary: "#44515D",
+    tint: "#171B20",
+    action: "#A7B9C8",
+  },
+];

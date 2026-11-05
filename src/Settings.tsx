@@ -1,0 +1,504 @@
+import { useEffect, useState, type CSSProperties } from "react";
+import { selectBook, update, useStore } from "./store";
+import {
+  chordFromEvent,
+  shortcutDefinitions,
+  themes,
+  fontSizes,
+  type WindowKind,
+} from "./preferences";
+import { MotionSettings } from "./learning-motion";
+import { useActions } from "./context";
+import { Icon, KeyCaps, PageTitle } from "./ui";
+import { Select } from "./Select";
+export default function Settings({
+  windowConfigRequest = 0,
+}: {
+  windowConfigRequest?: number;
+}) {
+  const s = useStore(),
+    a = useActions(),
+    [tab, setTab] = useState("学习配置"),
+    [editing, setEditing] = useState<string | null>(null),
+    [shortcutTab, setShortcutTab] = useState("主窗口"),
+    [windowTab, setWindowTab] = useState("主窗口");
+  const windowKind: WindowKind = windowTab === "小窗口" ? "mini" : "main";
+  const appearance = s.windowAppearance[windowKind];
+  useEffect(() => {
+    if (windowConfigRequest > 0) {
+      setTab("窗口配置");
+      setWindowTab("主窗口");
+    }
+  }, [windowConfigRequest]);
+  useEffect(() => {
+    void window.desktop?.command(editing ? "pause-shortcuts" : "shortcuts");
+  }, [editing]);
+  useEffect(
+    () => () => {
+      void window.desktop?.command("shortcuts");
+    },
+    [],
+  );
+  function configureOpacity(value: number) {
+    update((x) => ({
+      ...x,
+      windowAppearance: {
+        ...x.windowAppearance,
+        [windowKind]: { ...x.windowAppearance[windowKind], opacity: value },
+      },
+    }));
+  }
+  function configureTheme(theme: typeof appearance.theme) {
+    update((x) => ({
+      ...x,
+      windowAppearance: {
+        ...x.windowAppearance,
+        [windowKind]: { ...x.windowAppearance[windowKind], theme },
+      },
+    }));
+  }
+  return (
+    <>
+      <PageTitle title="设置" />
+      <div className="segmented text-segments settings-tabs">
+        {["学习配置", "窗口配置", "状态与快捷键"].map((x) => (
+          <button
+            key={x}
+            onClick={() => setTab(x)}
+            className={tab === x ? "active" : ""}
+          >
+            {x}
+          </button>
+        ))}
+      </div>
+      {tab === "学习配置" ? (
+        <div className="settings-panel learning-settings">
+          <div className="setting-row">
+            <div>
+              <strong>默认词库</strong>
+            </div>
+            <Select
+              label="默认词库"
+              className="settings-book-select"
+              value={s.selected}
+              searchPlaceholder="搜索词库名称"
+              options={s.books.map((book) => ({
+                value: book.id,
+                label: book.name,
+                keywords: `${book.cover} ${book.lang}`,
+                meta: book.lang,
+              }))}
+              onChange={selectBook}
+            />
+          </div>
+          <div className="setting-row">
+            <label htmlFor="default-new-count">
+              <strong>默认新词数量</strong>
+            </label>
+            <input
+              id="default-new-count"
+              type="number"
+              min="0"
+              step="1"
+              value={s.learningDefaults.newCount}
+              onChange={(event) =>
+                update((x) => ({
+                  ...x,
+                  learningDefaults: {
+                    ...x.learningDefaults,
+                    newCount: Math.max(
+                      0,
+                      Math.trunc(Number(event.target.value) || 0),
+                    ),
+                  },
+                }))
+              }
+            />
+          </div>
+          <div className="setting-row">
+            <label htmlFor="default-review-count">
+              <strong>默认复习数量</strong>
+            </label>
+            <input
+              id="default-review-count"
+              type="number"
+              min="0"
+              step="1"
+              value={s.learningDefaults.reviewCount}
+              onChange={(event) =>
+                update((x) => ({
+                  ...x,
+                  learningDefaults: {
+                    ...x.learningDefaults,
+                    reviewCount: Math.max(
+                      0,
+                      Math.trunc(Number(event.target.value) || 0),
+                    ),
+                  },
+                }))
+              }
+            />
+          </div>
+          <MotionSettings
+            value={s.learningMotion}
+            onChange={(learningMotion) =>
+              update((x) => ({ ...x, learningMotion }))
+            }
+          />
+        </div>
+      ) : tab === "窗口配置" ? (
+        <div className="settings-panel">
+          <div
+            className="segmented text-segments shortcut-tabs"
+            role="tablist"
+            aria-label="窗口配置栏目"
+          >
+            {["主窗口", "小窗口", "通用"].map((group, index) => (
+              <button
+                key={group}
+                id={`window-tab-${index}`}
+                role="tab"
+                aria-selected={windowTab === group}
+                aria-controls="window-panel"
+                tabIndex={windowTab === group ? 0 : -1}
+                className={windowTab === group ? "active" : ""}
+                onClick={() => setWindowTab(group)}
+                onKeyDown={(event) => {
+                  const next =
+                    event.key === "ArrowRight"
+                      ? (index + 1) % 3
+                      : event.key === "ArrowLeft"
+                        ? (index + 2) % 3
+                        : event.key === "Home"
+                          ? 0
+                          : event.key === "End"
+                            ? 2
+                            : -1;
+                  if (next < 0) return;
+                  event.preventDefault();
+                  setWindowTab(["主窗口", "小窗口", "通用"][next]);
+                  document.getElementById(`window-tab-${next}`)?.focus();
+                }}
+              >
+                {group}
+              </button>
+            ))}
+          </div>
+          <div
+            id="window-panel"
+            className="window-settings-content"
+            role="tabpanel"
+            aria-labelledby={`window-tab-${["主窗口", "小窗口", "通用"].indexOf(windowTab)}`}
+          >
+            {windowTab !== "通用" ? (
+              <>
+                <section>
+                  <div className="setting-row">
+                    <div>
+                      <strong>窗口透明度</strong>
+                      <small>仅背景与组件底色，文字保持清晰</small>
+                    </div>
+                    <div className="range-control">
+                      <input
+                        aria-label="窗口透明度"
+                        type="range"
+                        min=".05"
+                        max="1"
+                        step=".05"
+                        value={appearance.opacity}
+                        style={
+                          {
+                            "--range-progress": `${((appearance.opacity - 0.05) / 0.95) * 100}%`,
+                          } as CSSProperties
+                        }
+                        onChange={(e) =>
+                          configureOpacity(Number(e.target.value))
+                        }
+                      />
+                      <output>{Math.round(appearance.opacity * 100)}%</output>
+                    </div>
+                  </div>
+                  <div className="setting-row">
+                    <label htmlFor={`font-size-${windowKind}`}>
+                      <strong>字体大小</strong>
+                    </label>
+                    <div className="font-size-control">
+                      <input
+                        id={`font-size-${windowKind}`}
+                        aria-label="字体大小"
+                        aria-valuetext={
+                          fontSizes.find(
+                            (size) => size.id === appearance.fontSize,
+                          )?.name
+                        }
+                        type="range"
+                        min="0"
+                        max="2"
+                        step="1"
+                        style={
+                          {
+                            "--range-progress": `${fontSizes.findIndex((size) => size.id === appearance.fontSize) * 50}%`,
+                          } as CSSProperties
+                        }
+                        value={fontSizes.findIndex(
+                          (size) => size.id === appearance.fontSize,
+                        )}
+                        onChange={(event) => {
+                          const fontSize =
+                            fontSizes[Number(event.target.value)].id;
+                          update((x) => ({
+                            ...x,
+                            windowAppearance: {
+                              ...x.windowAppearance,
+                              [windowKind]: {
+                                ...x.windowAppearance[windowKind],
+                                fontSize,
+                              },
+                            },
+                          }));
+                        }}
+                      />
+                      <div className="font-size-stops" aria-hidden="true">
+                        {fontSizes.map((size) => (
+                          <span
+                            className={
+                              appearance.fontSize === size.id ? "active" : ""
+                            }
+                            key={size.id}
+                          >
+                            {size.name}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </section>
+                <section className="theme-section">
+                  <h2>主题</h2>
+                  <div
+                    className="theme-columns"
+                    role="radiogroup"
+                    aria-label="主题"
+                  >
+                    {(
+                      [
+                        { id: "light", name: "浅色" },
+                        { id: "dark", name: "深色" },
+                      ] as const
+                    ).map((group) => (
+                      <section
+                        className="theme-column"
+                        key={group.id}
+                        aria-label={`${group.name}主题`}
+                      >
+                        <h3>{group.name}</h3>
+                        <div className="theme-options">
+                          {themes
+                            .filter((theme) => theme.group === group.id)
+                            .map((theme) => (
+                              <button
+                                key={theme.id}
+                                role="radio"
+                                aria-checked={appearance.theme === theme.id}
+                                tabIndex={
+                                  appearance.theme === theme.id ? 0 : -1
+                                }
+                                aria-label={theme.name}
+                                className={`theme-option ${appearance.theme === theme.id ? "selected" : ""}`}
+                                onClick={() => configureTheme(theme.id)}
+                                onKeyDown={(event) => {
+                                  const index = themes.indexOf(theme);
+                                  const next =
+                                    event.key === "ArrowRight" ||
+                                    event.key === "ArrowDown"
+                                      ? (index + 1) % themes.length
+                                      : event.key === "ArrowLeft" ||
+                                          event.key === "ArrowUp"
+                                        ? (index + themes.length - 1) %
+                                          themes.length
+                                        : event.key === "Home"
+                                          ? 0
+                                          : event.key === "End"
+                                            ? themes.length - 1
+                                            : -1;
+                                  if (next < 0) return;
+                                  event.preventDefault();
+                                  configureTheme(themes[next].id);
+                                  event.currentTarget
+                                    .closest("[role=radiogroup]")
+                                    ?.querySelectorAll<HTMLButtonElement>(
+                                      "[role=radio]",
+                                    )
+                                    [next]?.focus();
+                                }}
+                              >
+                                <span
+                                  className="theme-swatches"
+                                  aria-hidden="true"
+                                >
+                                  {[
+                                    theme.action,
+                                    theme.primary,
+                                    theme.secondary,
+                                  ].map((color) => (
+                                    <i
+                                      key={color}
+                                      style={{ backgroundColor: color }}
+                                    />
+                                  ))}
+                                </span>
+                                <strong>{theme.name}</strong>
+                                <small>{theme.description}</small>
+                                {appearance.theme === theme.id ? (
+                                  <Icon name="check" size={15} />
+                                ) : null}
+                              </button>
+                            ))}
+                        </div>
+                      </section>
+                    ))}
+                  </div>
+                </section>
+              </>
+            ) : (
+              <>
+                <details className="disclosure window-info">
+                  <summary>窗口信息</summary>
+                  <dl>
+                    <div>
+                      <dt>退出应用</dt>
+                      <dd>托盘菜单 → 退出；最小化不退出</dd>
+                    </div>
+                  </dl>
+                </details>
+              </>
+            )}
+          </div>
+        </div>
+      ) : (
+        <div className="settings-panel">
+          <div
+            className="segmented text-segments shortcut-tabs"
+            role="tablist"
+            aria-label="快捷键栏目"
+          >
+            {["主窗口", "小窗口", "通用"].map((group, index) => (
+              <button
+                key={group}
+                id={`shortcut-tab-${index}`}
+                role="tab"
+                aria-selected={shortcutTab === group}
+                aria-controls="shortcut-panel"
+                tabIndex={shortcutTab === group ? 0 : -1}
+                className={shortcutTab === group ? "active" : ""}
+                onClick={() => {
+                  setEditing(null);
+                  setShortcutTab(group);
+                }}
+                onKeyDown={(event) => {
+                  const groups = ["主窗口", "小窗口", "通用"];
+                  const next =
+                    event.key === "ArrowRight"
+                      ? (index + 1) % 3
+                      : event.key === "ArrowLeft"
+                        ? (index + 2) % 3
+                        : event.key === "Home"
+                          ? 0
+                          : event.key === "End"
+                            ? 2
+                            : -1;
+                  if (next < 0) return;
+                  event.preventDefault();
+                  setEditing(null);
+                  setShortcutTab(groups[next]);
+                  document.getElementById(`shortcut-tab-${next}`)?.focus();
+                }}
+              >
+                {group}
+              </button>
+            ))}
+          </div>
+          <section
+            className="shortcut-group"
+            id="shortcut-panel"
+            role="tabpanel"
+            aria-labelledby={`shortcut-tab-${["主窗口", "小窗口", "通用"].indexOf(shortcutTab)}`}
+          >
+            {shortcutDefinitions
+              .filter((item) => item.group === shortcutTab)
+              .map(({ id: key, label }) => (
+                <div className="setting-row" key={key}>
+                  <strong>{label}</strong>
+                  <button
+                    aria-label={`修改${label}快捷键`}
+                    className={`shortcut ${editing === key ? "editing" : ""}`}
+                    onClick={() => setEditing(key)}
+                    onBlur={() => setEditing(null)}
+                    onKeyDown={(e) => {
+                      if (editing !== key) return;
+                      e.preventDefault();
+                      if (["Control", "Alt", "Shift", "Meta"].includes(e.key))
+                        return;
+                      if (e.key === "Escape") {
+                        setEditing(null);
+                        return;
+                      }
+                      if (!e.ctrlKey || !e.altKey) {
+                        a.toast("请使用 Ctrl + Alt 组合键");
+                        return;
+                      }
+                      e.stopPropagation();
+                      const value = chordFromEvent(e.nativeEvent);
+                      if (
+                        Object.entries(s.shortcuts).some(
+                          ([k, v]) => k !== key && v === value,
+                        )
+                      ) {
+                        a.toast("该快捷键已被使用");
+                        return;
+                      }
+                      update((x) => ({
+                        ...x,
+                        shortcuts: { ...x.shortcuts, [key]: value },
+                      }));
+                      void window.desktop
+                        ?.command("shortcuts")
+                        .then((result) => {
+                          const status = result as Record<string, boolean>;
+                          a.toast(
+                            status?.[key] === false
+                              ? "快捷键被其他应用占用，请更换"
+                              : "快捷键已更新",
+                          );
+                        });
+                      setEditing(null);
+                    }}
+                  >
+                    {editing === key ? (
+                      "请按组合键"
+                    ) : (
+                      <KeyCaps keys={s.shortcuts[key]?.split("+") || []} />
+                    )}
+                  </button>
+                </div>
+              ))}
+            {shortcutTab === "小窗口" ? (
+              <div className="setting-row">
+                <strong>小窗作答</strong>
+                <span className="shortcut readonly">
+                  <KeyCaps keys={["1", "2", "3", "4"]} separator="/" />
+                </span>
+              </div>
+            ) : null}
+          </section>
+          <details className="disclosure">
+            <summary>快捷键说明</summary>
+            <p>
+              小窗获得焦点时可按数字作答；输入文字时不触发。全局快捷键在桌面版中生效，被其他应用占用时会提示冲突。
+            </p>
+          </details>
+        </div>
+      )}
+    </>
+  );
+}

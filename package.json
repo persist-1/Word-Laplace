@@ -1,0 +1,44 @@
+{
+  "name": "word-lapace",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "start": "node scripts/start.cjs",
+    "test": "node --experimental-strip-types --test tests/learning.test.ts tests/records.test.ts tests/import.test.ts tests/storage.test.cjs",
+    "check:ui": "node scripts/check-ui.mjs",
+    "check:refinements": "node scripts/check-refinements.mjs",
+    "check:workflow": "node scripts/check-workflow.mjs",
+    "check:usability": "node scripts/check-usability.mjs",
+    "check:motion": "node scripts/check-motion.mjs",
+    "check:layout": "node scripts/check-layout.mjs",
+    "check:study": "node scripts/check-study.mjs",
+    "build:icons": "node scripts/build-icons.cjs",
+    "package": "node scripts/package.mjs",
+    "check:package": "node scripts/check-package.mjs"
+  },
+  "dependencies": {
+    "@fontsource/dm-serif-display": "latest",
+    "@fontsource/geist": "latest",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@electron/asar": "4.3.1",
+    "@electron/packager": "20.3.0",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "6.1.2",
+    "electron": "45.2.1",
+    "playwright": "1.64.1",
+    "typescript": "7.0.2",
+    "vite": "8.3.5",
+    "yazl": "3.3.1"
+  },
+  "description": "桌面单词学习、复习与测试",
+  "productName": "word-lapace"
+}

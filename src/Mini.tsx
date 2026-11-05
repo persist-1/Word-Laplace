@@ -1,0 +1,596 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  answerQuestion,
+  choicesFor,
+  finishRecord,
+  rateCard,
+  type Word,
+  type Answer,
+  type Session,
+} from "./model";
+import {
+  getState,
+  loadWords,
+  toggleWindowPin,
+  update,
+  useStore,
+} from "./store";
+import { Icon, IconButton } from "./ui";
+import {
+  AnswerEffect,
+  answerDuration,
+  enterWord,
+  playAnswer,
+} from "./learning-motion";
+function LearningStages({ session }: { session: Session }) {
+  const completed = new Set(session.completed);
+  const active =
+    session.phase === "learn"
+      ? session.queue[0]?.kind === "review"
+        ? 1
+        : 0
+      : 2;
+  const stages = [
+    ...(["new", "review"] as const).map((kind, i) => {
+      const cards = session.all.filter((card) => card.kind === kind);
+      return {
+        name: i ? "旧词复习" : "学习新词",
+        total: cards.length,
+        passed: cards.filter((card) => completed.has(card.word.id)).length,
+      };
+    }),
+    {
+      name: "双向巩固",
+      total: session.all.length * 2,
+      passed: session.all.length * 2 - session.questions.length,
+    },
+  ];
+  return (
+    <ol className="mini-phase-strip" aria-label="学习阶段">
+      {stages.map((stage, i) => {
+        const done =
+          Boolean(stage.total) &&
+          stage.passed >= stage.total &&
+          (i !== 2 || session.phase !== "learn");
+        const passed =
+          i === 2 && session.phase === "learn" ? 0 : Math.max(0, stage.passed);
+        return (
+          <li
+            key={stage.name}
+            aria-current={
+              session.phase !== "done" && active === i ? "step" : undefined
+            }
+            data-state={
+              !stage.total ? "skipped" : done ? "complete" : "pending"
+            }
+            aria-label={
+              stage.name +
+              (!stage.total
+                ? "，本轮无此项"
+                : "，已完成 " + passed + " / " + stage.total)
+            }
+          >
+            <span>
+              {done ? (
+                <Icon name="check" size={10} />
+              ) : (
+                <i className="phase-dot" />
+              )}
+              {stage.name}
+            </span>
+            <span className="phase-track">
+              <i
+                style={{
+                  width: stage.total
+                    ? Math.min(100, (passed / stage.total) * 100) + "%"
+                    : "0%",
+                }}
+              />
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+export default function Mini() {
+  const s = useStore();
+  const [reaction, setReaction] = useState<{
+    source: Session;
+    index: number;
+    answer: Answer;
+    kind: typeof s.learningMotion.answer;
+  } | null>(null);
+  const session =
+    reaction && reaction.source.id === s.session?.id
+      ? reaction.source
+      : s.session;
+  const [words, setWords] = useState<Word[]>([]),
+    [error, setError] = useState(""),
+    [feedback, setFeedback] = useState<Answer | null>(null),
+    [revision, setRevision] = useState(0);
+  const prompt = useRef<HTMLDivElement>(null),
+    answerBar = useRef<HTMLDivElement>(null);
+  const started = useRef(performance.now()),
+    lock = useRef(false);
+  useEffect(() => {
+    let live = true;
+    setFeedback(null);
+    setReaction(null);
+    setError("");
+    lock.current = false;
+    if (session)
+      void loadWords(session.bookId)
+        .then((w) => {
+          if (live) setWords(w);
+        })
+        .catch(() => {
+          if (live) setError("词库读取失败");
+        });
+    return () => {
+      live = false;
+    };
+  }, [session?.id]);
+  useLayoutEffect(() => {
+    if (!prompt.current) return;
+    return enterWord(prompt.current, s.learningMotion.transition);
+  }, [
+    session?.id,
+    session?.phase,
+    session?.queue[0]?.word.id,
+    session?.queue[0]?.stage,
+    session?.questions[0]?.word.id,
+    session?.answers.length,
+    feedback,
+    revision,
+  ]);
+  useEffect(() => {
+    if (!reaction || reaction.source.id !== s.session?.id) return;
+    const effect =
+      answerBar.current?.querySelector<HTMLElement>(".answer-effect");
+    const cancel = effect ? playAnswer(effect, reaction.kind) : () => {};
+    const timer = setTimeout(() => {
+      if (getState().session?.id !== reaction.source.id) return;
+      if (
+        reaction.source.mode === "learn" &&
+        reaction.answer.result === "wrong"
+      )
+        setFeedback(reaction.answer);
+      setReaction(null);
+      started.current = performance.now();
+      lock.current = false;
+      setRevision((value) => value + 1);
+    }, answerDuration);
+    return () => {
+      clearTimeout(timer);
+      cancel();
+    };
+  }, [reaction, s.session?.id]);
+  useEffect(() => {
+    started.current = performance.now();
+    lock.current = false;
+  }, [
+    session?.queue[0]?.word.id,
+    session?.questions[0]?.word.id,
+    session?.phase,
+    session?.answers.length,
+  ]);
+  function persistFinished(next: typeof session) {
+    if (!next) return;
+    if (next.phase === "done") {
+      const record = finishRecord(next);
+      update((x) => ({
+        ...x,
+        session: next,
+        records: [record, ...x.records.filter((r) => r.id !== record.id)],
+      }));
+    } else update((x) => ({ ...x, session: next }));
+  }
+  function rate(index: number) {
+    const current = getState().session;
+    if (
+      !current ||
+      current.id !== session?.id ||
+      current.phase !== "learn" ||
+      reaction
+    )
+      return;
+    const result = rateCard(current, index);
+    const card = result.completed;
+    const evaluated = current.queue[0];
+    update((x) => ({
+      ...x,
+      session: result.session,
+      progress: {
+        ...x.progress,
+        [evaluated.word.id]: {
+          ...x.progress[evaluated.word.id],
+          learningStage: card
+            ? 0
+            : (result.session.queue.find(
+                (item) => item.word.id === evaluated.word.id,
+              )?.stage ?? 0),
+          ...(card
+            ? {
+                learned: true,
+                ...(card.kind === "new"
+                  ? { learnedAt: Date.now() }
+                  : { reviewedAt: Date.now() }),
+              }
+            : {}),
+        },
+      },
+    }));
+    setRevision((value) => value + 1);
+  }
+  function answer(choice: string, index: number) {
+    const current = getState().session;
+    if (
+      !current ||
+      current.id !== session?.id ||
+      current.phase !== "quiz" ||
+      feedback ||
+      reaction ||
+      lock.current
+    )
+      return;
+    lock.current = true;
+    const q = current.questions[0];
+    if (!q) return;
+    const direction = current.mode === "test" ? current.direction : q.direction;
+    const correct = direction === "foreign" ? q.word.meaning : q.word.text;
+    const result =
+      current.mode === "test" && index === 3
+        ? "unknown"
+        : choice === correct
+          ? "correct"
+          : "wrong";
+    const record: Answer = {
+      word: q.word,
+      direction,
+      result,
+      choice: result === "unknown" ? "不知道" : choice,
+      correct,
+      ms: Math.round(performance.now() - started.current),
+    };
+    const next = answerQuestion(current, record);
+    persistFinished(next);
+    if (
+      s.learningMotion.answer !== "none" &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setReaction({
+        source: current,
+        index,
+        answer: record,
+        kind: s.learningMotion.answer,
+      });
+    } else {
+      if (current.mode === "learn" && result === "wrong") setFeedback(record);
+      lock.current = false;
+      setRevision((value) => value + 1);
+    }
+  }
+  useEffect(() => {
+    function key(e: KeyboardEvent) {
+      if (
+        e.ctrlKey ||
+        e.altKey ||
+        e.metaKey ||
+        /INPUT|TEXTAREA|SELECT/.test((e.target as HTMLElement).tagName)
+      )
+        return;
+      const n = Number(e.key) - 1;
+      if (n < 0 || n > 3 || !Number.isInteger(n)) return;
+      e.preventDefault();
+      if (session?.phase === "learn") rate(n);
+      else if (session?.phase === "quiz") {
+        const q = session.questions[0];
+        const options = q
+          ? choicesFor(
+              {
+                ...q,
+                direction:
+                  session.mode === "test" ? session.direction : q.direction,
+              },
+              words,
+            )
+          : [];
+        if (n < options.length || (n === 3 && session.mode === "test"))
+          answer(options[n] || "不知道", n);
+      }
+    }
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [session, words, feedback]);
+  const isQuiz = session?.phase === "quiz",
+    card = session?.queue[0],
+    q = session?.questions[0],
+    direction = session?.mode === "test" ? session.direction : q?.direction,
+    word = feedback?.word || (isQuiz ? q?.word : card?.word);
+  const options = q
+    ? choicesFor({ ...q, direction: direction || "foreign" }, words)
+    : [];
+  function seeReport() {
+    void window.desktop?.command("report", session?.id);
+    if (!window.desktop) {
+      window.opener?.postMessage(
+        { type: "report", id: session?.id },
+        location.origin,
+      );
+      window.opener?.focus();
+    }
+  }
+  function endTest() {
+    const current = getState().session;
+    if (current?.mode !== "test" || current.phase === "done" || reaction)
+      return;
+    const record = finishRecord(current);
+    update((x) => ({
+      ...x,
+      session: { ...current, phase: "done" },
+      records: [record, ...x.records.filter((r) => r.id !== record.id)],
+    }));
+  }
+  return (
+    <div className="mini-shell">
+      <header className="mini-header">
+        <span className="mini-mark">W.</span>
+        <strong
+          className="mini-book"
+          title={
+            session?.bookName ||
+            s.books.find((book) => book.id === s.selected)?.name
+          }
+        >
+          {session?.bookName ||
+            s.books.find((book) => book.id === s.selected)?.name ||
+            "word-lapace"}
+        </strong>
+        {session?.mode === "test" && session.phase !== "done" ? (
+          <span className="mini-mode">独立测试</span>
+        ) : null}
+        <div className="mini-actions">
+          {session?.mode === "test" && isQuiz ? (
+            <button
+              className="icon-button direction-toggle"
+              aria-label="切换出题方向"
+              title={direction === "foreign" ? "换为中译词" : "换为词译中"}
+              aria-disabled={Boolean(reaction)}
+              onClick={() => {
+                if (!reaction)
+                  update((x) => ({
+                    ...x,
+                    session: x.session
+                      ? {
+                          ...x.session,
+                          direction:
+                            x.session.direction === "foreign"
+                              ? "chinese"
+                              : "foreign",
+                        }
+                      : null,
+                  }));
+              }}
+            >
+              <Icon name="swap" size={13} />
+            </button>
+          ) : null}
+          {feedback || isQuiz ? (
+            <span
+              className={"mini-task-prompt" + (feedback ? " error-text" : "")}
+            >
+              {feedback
+                ? "再巩固一次"
+                : direction === "foreign"
+                  ? "选择中文释义"
+                  : "选择对应词汇"}
+            </span>
+          ) : null}
+          <IconButton
+            name="pin"
+            label="切换小窗口置顶"
+            active={s.windowPins.mini}
+            onClick={() => toggleWindowPin("mini")}
+          />
+          <IconButton
+            name="minus"
+            label="最小化小窗口"
+            onClick={() => {
+              if (window.desktop) void window.desktop.command("minimize");
+            }}
+          />
+        </div>
+      </header>
+      {session?.mode === "learn" ? <LearningStages session={session} /> : null}
+      {!session ? (
+        <div className="mini-complete">
+          <Icon name="book" size={30} />
+          <h1>准备好学几个词？</h1>
+          <p>在主窗口选择词库，开始学习。</p>
+        </div>
+      ) : session.phase === "done" && !feedback ? (
+        <div className="mini-complete">
+          <span className="complete-mark">
+            <Icon name="check" size={23} />
+          </span>
+          <h1>
+            {session.mode === "learn" ? "本轮学习完成" : "本次测试已结束"}
+          </h1>
+          <button className="button primary" onClick={seeReport}>
+            查看{session.mode === "learn" ? "学习记录" : "测试报告"}
+            <Icon name="arrow" size={16} />
+          </button>
+        </div>
+      ) : feedback ? (
+        <>
+          <div ref={prompt} className="mini-word-area">
+            <h1 className="feedback-word">{feedback.word.text}</h1>
+            <p className="feedback-answer">正确答案：{feedback.correct}</p>
+          </div>
+          <div className="mini-answer-bar">
+            <span className="muted">已放回队尾</span>
+            <button
+              className="button primary"
+              onClick={() => {
+                setFeedback(null);
+                started.current = performance.now();
+                lock.current = false;
+              }}
+            >
+              继续
+              <Icon name="arrow" size={16} />
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div
+            ref={prompt}
+            className={`mini-word-area ${isQuiz ? "is-quiz" : ""}`}
+          >
+            <div className="mini-word-line">
+              <h1
+                className={
+                  isQuiz && direction === "chinese" ? "meaning-prompt" : ""
+                }
+              >
+                {isQuiz && direction === "chinese" ? word?.meaning : word?.text}
+              </h1>
+              {!isQuiz ? (
+                <span className="phonetic">/{word?.phone}/</span>
+              ) : null}
+            </div>
+            {!isQuiz ? <p className="mini-meaning">{word?.meaning}</p> : null}
+            {error ? <p className="inline-error">{error}</p> : null}
+          </div>
+          <div className="mini-progress-line">
+            <span>
+              {session.mode === "learn" ? (
+                isQuiz ? (
+                  <>
+                    待通过{" "}
+                    <strong className="stat-number">
+                      {session.questions.length}
+                    </strong>{" "}
+                    题
+                  </>
+                ) : (
+                  <>
+                    新词{" "}
+                    <strong className="stat-number">
+                      {
+                        session.queue.filter((card) => card.kind === "new")
+                          .length
+                      }
+                    </strong>{" "}
+                    · 复习{" "}
+                    <strong className="stat-number">
+                      {
+                        session.queue.filter((card) => card.kind === "review")
+                          .length
+                      }
+                    </strong>
+                  </>
+                )
+              ) : (
+                <>
+                  <strong className="stat-number">
+                    {session.answers.length + 1}
+                  </strong>{" "}
+                  /{" "}
+                  <strong className="stat-number">
+                    {session.answers.length + session.questions.length}
+                  </strong>
+                </>
+              )}
+            </span>
+            {session.mode === "test" ? (
+              <button aria-disabled={Boolean(reaction)} onClick={endTest}>
+                结束测试
+              </button>
+            ) : (
+              <span>
+                {isQuiz ? (
+                  "两个方向各答对一次"
+                ) : (
+                  <>
+                    <strong className="stat-number">
+                      {session.completed.length}
+                    </strong>{" "}
+                    /{" "}
+                    <strong className="stat-number">
+                      {session.all.length}
+                    </strong>{" "}
+                    词已完成
+                  </>
+                )}
+              </span>
+            )}
+          </div>
+          <div
+            ref={answerBar}
+            className={`mini-answer-bar ${isQuiz ? "quiz-answers" : ""}`}
+            aria-busy={Boolean(reaction)}
+          >
+            {isQuiz ? (
+              <>
+                {options.map((text, i) => (
+                  <button
+                    key={`${q?.word.id}-${direction}-${i}`}
+                    className={`answer-option ${reaction?.index === i ? "answer-selected" : ""}`}
+                    data-result={
+                      reaction?.index === i ? reaction.answer.result : undefined
+                    }
+                    aria-disabled={Boolean(reaction)}
+                    aria-label={`选项${i + 1}：${text}`}
+                    onClick={() => answer(text, i)}
+                  >
+                    <kbd>{i + 1}</kbd>
+                    <span>{text}</span>
+                    {reaction?.index === i ? (
+                      <AnswerEffect
+                        kind={reaction.kind}
+                        result={
+                          reaction.answer.result as
+                            "correct" | "wrong" | "unknown"
+                        }
+                      />
+                    ) : null}
+                  </button>
+                ))}
+                {session.mode === "test" ? (
+                  <button
+                    className={`answer-option unknown-option ${reaction?.index === 3 ? "answer-selected" : ""}`}
+                    data-result={reaction?.index === 3 ? "unknown" : undefined}
+                    aria-disabled={Boolean(reaction)}
+                    onClick={() => answer("不知道", 3)}
+                  >
+                    <kbd>4</kbd>
+                    <span>不知道</span>
+                    {reaction?.index === 3 ? (
+                      <AnswerEffect kind={reaction.kind} result="unknown" />
+                    ) : null}
+                  </button>
+                ) : null}
+              </>
+            ) : (
+              ["没有印象", "记忆模糊", "暂时记住", "已经牢记"].map(
+                (text, i) => (
+                  <button
+                    key={text}
+                    className={`rate-button rate-${i}`}
+                    onClick={() => rate(i)}
+                  >
+                    <kbd>{i + 1}</kbd>
+                    {text}
+                  </button>
+                ),
+              )
+            )}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.cache/
+.runtime/
+.temp/
+evidence/
+
+data/
+release/
+build/
+
+
+.refer/
+AGENTS.md
+dev_docs
+demo_v1

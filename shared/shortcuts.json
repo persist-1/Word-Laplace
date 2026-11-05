@@ -1,0 +1,38 @@
+[
+  {
+    "id": "hideMain",
+    "group": "主窗口",
+    "label": "显示／隐藏主窗口",
+    "keys": "Ctrl+Alt+Shift+1"
+  },
+  {
+    "id": "pinMain",
+    "group": "主窗口",
+    "label": "切换主窗口置顶",
+    "keys": "Ctrl+Alt+Shift+Q"
+  },
+  {
+    "id": "hideMini",
+    "group": "小窗口",
+    "label": "显示／隐藏小窗口",
+    "keys": "Ctrl+Alt+Shift+2"
+  },
+  {
+    "id": "pinMini",
+    "group": "小窗口",
+    "label": "切换小窗口置顶",
+    "keys": "Ctrl+Alt+Shift+W"
+  },
+  {
+    "id": "learn",
+    "group": "通用",
+    "label": "开始／继续学习",
+    "keys": "Ctrl+Alt+L"
+  },
+  {
+    "id": "test",
+    "group": "通用",
+    "label": "开始独立测试",
+    "keys": "Ctrl+Alt+T"
+  }
+]

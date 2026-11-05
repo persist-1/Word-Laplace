@@ -1,0 +1,2172 @@
+{
+  "version": 1,
+  "books": [
+    {
+      "id": "IELTS_Basic",
+      "name": "雅思核心词汇",
+      "cover": "IELTS",
+      "subtitle": "ESSENTIALS",
+      "lang": "英语",
+      "total": 3575,
+      "learned": 429,
+      "tone": 1
+    },
+    {
+      "id": "IELTS_vocabularybible",
+      "name": "雅思词汇圣经",
+      "cover": "IELTS",
+      "subtitle": "VOCABULARY BIBLE",
+      "lang": "英语",
+      "total": 3673,
+      "learned": 293,
+      "tone": 3
+    },
+    {
+      "id": "Daliy_Words",
+      "name": "日常英语",
+      "cover": "DAILY",
+      "subtitle": "EVERYDAY ENGLISH",
+      "lang": "英语",
+      "total": 4174,
+      "learned": 1168,
+      "tone": 0
+    },
+    {
+      "id": "IELTS_Listen_Basic",
+      "name": "雅思听力基础",
+      "cover": "IELTS",
+      "subtitle": "LISTENING",
+      "lang": "英语",
+      "total": 1204,
+      "learned": 770,
+      "tone": 2
+    },
+    {
+      "id": "JapVocabList.N5_zh",
+      "name": "日语 N5 词汇",
+      "cover": "N5",
+      "subtitle": "日本語能力試験",
+      "lang": "日语",
+      "total": 669,
+      "learned": 120,
+      "tone": 4
+    },
+    {
+      "id": "JapVocabList.N4_zh",
+      "name": "日语 N4 词汇",
+      "cover": "N4",
+      "subtitle": "日本語能力試験",
+      "lang": "日语",
+      "total": 634,
+      "learned": 50,
+      "tone": 3
+    },
+    {
+      "id": "JapaneseHiragana",
+      "name": "平假名",
+      "cover": "かな",
+      "subtitle": "HIRAGANA",
+      "lang": "日语",
+      "total": 280,
+      "learned": 50,
+      "tone": 4
+    },
+    {
+      "id": "JapaneseKatakana",
+      "name": "片假名",
+      "cover": "カナ",
+      "subtitle": "KATAKANA",
+      "lang": "日语",
+      "total": 280,
+      "learned": 117,
+      "tone": 5
+    },
+    {
+      "id": "JapVocabList.N1_zh",
+      "name": "日语 N1 词汇",
+      "cover": "N1",
+      "subtitle": "日本語能力試験",
+      "lang": "日语",
+      "total": 3473,
+      "learned": 972,
+      "tone": 0
+    },
+    {
+      "id": "JapVocabList.N2_zh",
+      "name": "日语 N2 词汇",
+      "cover": "N2",
+      "subtitle": "日本語能力試験",
+      "lang": "日语",
+      "total": 1834,
+      "learned": 220,
+      "tone": 1
+    },
+    {
+      "id": "JapVocabList.N3_zh",
+      "name": "日语 N3 词汇",
+      "cover": "N3",
+      "subtitle": "日本語能力試験",
+      "lang": "日语",
+      "total": 1830,
+      "learned": 1171,
+      "tone": 2
+    }
+  ],
+  "selected": "IELTS_Basic",
+  "learningDefaults": {
+    "newCount": 10,
+    "reviewCount": 20
+  },
+  "progress": {},
+  "session": null,
+  "records": [
+    {
+      "id": "sample-0",
+      "bookId": "IELTS_Basic",
+      "bookName": "雅思核心词汇",
+      "mode": "learn",
+      "started": 1793841600000,
+      "ended": 1793841786000,
+      "total": 12,
+      "newCount": 8,
+      "reviewCount": 4,
+      "status": "已完成",
+      "scope": "已学词汇",
+      "order": "乱序测试",
+      "answers": [
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "意外发现美好事物的运气",
+          "correct": "意外发现美好事物的运气",
+          "ms": 1200
+        },
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "serendipity",
+          "correct": "serendipity",
+          "ms": 1400
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "有韧性的；能迅速恢复的",
+          "correct": "有韧性的；能迅速恢复的",
+          "ms": 1610
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "resilient",
+          "correct": "resilient",
+          "ms": 1600
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "努力；尽力",
+          "correct": "努力；尽力",
+          "ms": 2020
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "endeavor",
+          "correct": "endeavor",
+          "ms": 1800
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "宁静的；安静的",
+          "correct": "宁静的；安静的",
+          "ms": 2430
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "tranquil",
+          "correct": "tranquil",
+          "ms": 2000
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "雄辩的；有说服力的",
+          "correct": "雄辩的；有说服力的",
+          "ms": 2840
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "eloquent",
+          "correct": "eloquent",
+          "ms": 2200
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "微妙的；细腻的",
+          "correct": "微妙的；细腻的",
+          "ms": 3250
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "subtle",
+          "correct": "subtle",
+          "ms": 2400
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "视角；观点",
+          "correct": "视角；观点",
+          "ms": 3660
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "perspective",
+          "correct": "perspective",
+          "ms": 2600
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "拥抱；欣然接受",
+          "correct": "拥抱；欣然接受",
+          "ms": 4070
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "embrace",
+          "correct": "embrace",
+          "ms": 2800
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "漫游；徘徊",
+          "correct": "漫游；徘徊",
+          "ms": 4480
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "wander",
+          "correct": "wander",
+          "ms": 3000
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "勤奋的；用功的",
+          "correct": "勤奋的；用功的",
+          "ms": 4890
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "diligent",
+          "correct": "diligent",
+          "ms": 3200
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "生动的；鲜明的",
+          "correct": "生动的；鲜明的",
+          "ms": 5300
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "vivid",
+          "correct": "vivid",
+          "ms": 3400
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "连贯的；一致的",
+          "correct": "连贯的；一致的",
+          "ms": 5710
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "coherent",
+          "correct": "coherent",
+          "ms": 3600
+        }
+      ]
+    },
+    {
+      "id": "sample-1",
+      "bookId": "IELTS_vocabularybible",
+      "bookName": "雅思词汇圣经",
+      "mode": "test",
+      "started": 1793773200000,
+      "ended": 1793773386000,
+      "total": 12,
+      "newCount": 8,
+      "reviewCount": 4,
+      "status": "提前结束",
+      "scope": "已学词汇",
+      "order": "乱序测试",
+      "answers": [
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "意外发现美好事物的运气",
+          "correct": "意外发现美好事物的运气",
+          "ms": 1200
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "有韧性的；能迅速恢复的",
+          "correct": "有韧性的；能迅速恢复的",
+          "ms": 1610
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "努力；尽力",
+          "correct": "努力；尽力",
+          "ms": 2020
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "宁静的；安静的",
+          "correct": "宁静的；安静的",
+          "ms": 2430
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "雄辩的；有说服力的",
+          "correct": "雄辩的；有说服力的",
+          "ms": 2840
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "微妙的；细腻的",
+          "correct": "微妙的；细腻的",
+          "ms": 3250
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "视角；观点",
+          "correct": "视角；观点",
+          "ms": 3660
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "拥抱；欣然接受",
+          "correct": "拥抱；欣然接受",
+          "ms": 4070
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "漫游；徘徊",
+          "ms": 4480
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "勤奋的；用功的",
+          "ms": 4890
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "unknown",
+          "choice": "不知道",
+          "correct": "生动的；鲜明的",
+          "ms": 5300
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "unanswered",
+          "choice": "—",
+          "correct": "连贯的；一致的",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "id": "sample-2",
+      "bookId": "Daliy_Words",
+      "bookName": "日常英语",
+      "mode": "test",
+      "started": 1793668800000,
+      "ended": 1793668986000,
+      "total": 12,
+      "newCount": 8,
+      "reviewCount": 4,
+      "status": "已完成",
+      "scope": "已学词汇",
+      "order": "乱序测试",
+      "answers": [
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "意外发现美好事物的运气",
+          "correct": "意外发现美好事物的运气",
+          "ms": 1200
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "有韧性的；能迅速恢复的",
+          "correct": "有韧性的；能迅速恢复的",
+          "ms": 1610
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "努力；尽力",
+          "correct": "努力；尽力",
+          "ms": 2020
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "宁静的；安静的",
+          "correct": "宁静的；安静的",
+          "ms": 2430
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "雄辩的；有说服力的",
+          "correct": "雄辩的；有说服力的",
+          "ms": 2840
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "微妙的；细腻的",
+          "correct": "微妙的；细腻的",
+          "ms": 3250
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "视角；观点",
+          "correct": "视角；观点",
+          "ms": 3660
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "拥抱；欣然接受",
+          "correct": "拥抱；欣然接受",
+          "ms": 4070
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "漫游；徘徊",
+          "ms": 4480
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "勤奋的；用功的",
+          "ms": 4890
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "unknown",
+          "choice": "不知道",
+          "correct": "生动的；鲜明的",
+          "ms": 5300
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "连贯的；一致的",
+          "correct": "连贯的；一致的",
+          "ms": 5710
+        }
+      ]
+    },
+    {
+      "id": "sample-3",
+      "bookId": "IELTS_Listen_Basic",
+      "bookName": "雅思听力基础",
+      "mode": "learn",
+      "started": 1793600400000,
+      "ended": 1793600586000,
+      "total": 12,
+      "newCount": 8,
+      "reviewCount": 4,
+      "status": "已完成",
+      "scope": "已学词汇",
+      "order": "乱序测试",
+      "answers": [
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "意外发现美好事物的运气",
+          "correct": "意外发现美好事物的运气",
+          "ms": 1200
+        },
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "serendipity",
+          "correct": "serendipity",
+          "ms": 1400
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "有韧性的；能迅速恢复的",
+          "correct": "有韧性的；能迅速恢复的",
+          "ms": 1610
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "resilient",
+          "correct": "resilient",
+          "ms": 1600
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "努力；尽力",
+          "correct": "努力；尽力",
+          "ms": 2020
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "endeavor",
+          "correct": "endeavor",
+          "ms": 1800
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "宁静的；安静的",
+          "correct": "宁静的；安静的",
+          "ms": 2430
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "tranquil",
+          "correct": "tranquil",
+          "ms": 2000
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "雄辩的；有说服力的",
+          "correct": "雄辩的；有说服力的",
+          "ms": 2840
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "eloquent",
+          "correct": "eloquent",
+          "ms": 2200
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "微妙的；细腻的",
+          "correct": "微妙的；细腻的",
+          "ms": 3250
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "subtle",
+          "correct": "subtle",
+          "ms": 2400
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "视角；观点",
+          "correct": "视角；观点",
+          "ms": 3660
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "perspective",
+          "correct": "perspective",
+          "ms": 2600
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "拥抱；欣然接受",
+          "correct": "拥抱；欣然接受",
+          "ms": 4070
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "embrace",
+          "correct": "embrace",
+          "ms": 2800
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "漫游；徘徊",
+          "correct": "漫游；徘徊",
+          "ms": 4480
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "wander",
+          "correct": "wander",
+          "ms": 3000
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "勤奋的；用功的",
+          "correct": "勤奋的；用功的",
+          "ms": 4890
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "diligent",
+          "correct": "diligent",
+          "ms": 3200
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "生动的；鲜明的",
+          "correct": "生动的；鲜明的",
+          "ms": 5300
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "vivid",
+          "correct": "vivid",
+          "ms": 3400
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "连贯的；一致的",
+          "correct": "连贯的；一致的",
+          "ms": 5710
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "coherent",
+          "correct": "coherent",
+          "ms": 3600
+        }
+      ]
+    },
+    {
+      "id": "sample-4",
+      "bookId": "JapVocabList.N5_zh",
+      "bookName": "日语 N5 词汇",
+      "mode": "test",
+      "started": 1793496000000,
+      "ended": 1793496186000,
+      "total": 12,
+      "newCount": 8,
+      "reviewCount": 4,
+      "status": "已完成",
+      "scope": "已学词汇",
+      "order": "乱序测试",
+      "answers": [
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "意外发现美好事物的运气",
+          "correct": "意外发现美好事物的运气",
+          "ms": 1200
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "有韧性的；能迅速恢复的",
+          "correct": "有韧性的；能迅速恢复的",
+          "ms": 1610
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "努力；尽力",
+          "correct": "努力；尽力",
+          "ms": 2020
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "宁静的；安静的",
+          "correct": "宁静的；安静的",
+          "ms": 2430
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "雄辩的；有说服力的",
+          "correct": "雄辩的；有说服力的",
+          "ms": 2840
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "微妙的；细腻的",
+          "correct": "微妙的；细腻的",
+          "ms": 3250
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "视角；观点",
+          "correct": "视角；观点",
+          "ms": 3660
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "拥抱；欣然接受",
+          "correct": "拥抱；欣然接受",
+          "ms": 4070
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "漫游；徘徊",
+          "ms": 4480
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "勤奋的；用功的",
+          "ms": 4890
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "unknown",
+          "choice": "不知道",
+          "correct": "生动的；鲜明的",
+          "ms": 5300
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "连贯的；一致的",
+          "correct": "连贯的；一致的",
+          "ms": 5710
+        }
+      ]
+    },
+    {
+      "id": "sample-5",
+      "bookId": "JapVocabList.N4_zh",
+      "bookName": "日语 N4 词汇",
+      "mode": "test",
+      "started": 1793427600000,
+      "ended": 1793427786000,
+      "total": 12,
+      "newCount": 8,
+      "reviewCount": 4,
+      "status": "提前结束",
+      "scope": "已学词汇",
+      "order": "乱序测试",
+      "answers": [
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "意外发现美好事物的运气",
+          "correct": "意外发现美好事物的运气",
+          "ms": 1200
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "有韧性的；能迅速恢复的",
+          "correct": "有韧性的；能迅速恢复的",
+          "ms": 1610
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "努力；尽力",
+          "correct": "努力；尽力",
+          "ms": 2020
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "宁静的；安静的",
+          "correct": "宁静的；安静的",
+          "ms": 2430
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "雄辩的；有说服力的",
+          "correct": "雄辩的；有说服力的",
+          "ms": 2840
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "微妙的；细腻的",
+          "correct": "微妙的；细腻的",
+          "ms": 3250
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "视角；观点",
+          "correct": "视角；观点",
+          "ms": 3660
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "拥抱；欣然接受",
+          "correct": "拥抱；欣然接受",
+          "ms": 4070
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "漫游；徘徊",
+          "ms": 4480
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "勤奋的；用功的",
+          "ms": 4890
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "unknown",
+          "choice": "不知道",
+          "correct": "生动的；鲜明的",
+          "ms": 5300
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "unanswered",
+          "choice": "—",
+          "correct": "连贯的；一致的",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "id": "sample-6",
+      "bookId": "JapaneseHiragana",
+      "bookName": "平假名",
+      "mode": "learn",
+      "started": 1793323200000,
+      "ended": 1793323386000,
+      "total": 12,
+      "newCount": 8,
+      "reviewCount": 4,
+      "status": "已完成",
+      "scope": "已学词汇",
+      "order": "乱序测试",
+      "answers": [
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "意外发现美好事物的运气",
+          "correct": "意外发现美好事物的运气",
+          "ms": 1200
+        },
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "serendipity",
+          "correct": "serendipity",
+          "ms": 1400
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "有韧性的；能迅速恢复的",
+          "correct": "有韧性的；能迅速恢复的",
+          "ms": 1610
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "resilient",
+          "correct": "resilient",
+          "ms": 1600
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "努力；尽力",
+          "correct": "努力；尽力",
+          "ms": 2020
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "endeavor",
+          "correct": "endeavor",
+          "ms": 1800
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "宁静的；安静的",
+          "correct": "宁静的；安静的",
+          "ms": 2430
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "tranquil",
+          "correct": "tranquil",
+          "ms": 2000
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "雄辩的；有说服力的",
+          "correct": "雄辩的；有说服力的",
+          "ms": 2840
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "eloquent",
+          "correct": "eloquent",
+          "ms": 2200
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "微妙的；细腻的",
+          "correct": "微妙的；细腻的",
+          "ms": 3250
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "subtle",
+          "correct": "subtle",
+          "ms": 2400
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "视角；观点",
+          "correct": "视角；观点",
+          "ms": 3660
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "perspective",
+          "correct": "perspective",
+          "ms": 2600
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "拥抱；欣然接受",
+          "correct": "拥抱；欣然接受",
+          "ms": 4070
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "embrace",
+          "correct": "embrace",
+          "ms": 2800
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "漫游；徘徊",
+          "correct": "漫游；徘徊",
+          "ms": 4480
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "wander",
+          "correct": "wander",
+          "ms": 3000
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "勤奋的；用功的",
+          "correct": "勤奋的；用功的",
+          "ms": 4890
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "diligent",
+          "correct": "diligent",
+          "ms": 3200
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "生动的；鲜明的",
+          "correct": "生动的；鲜明的",
+          "ms": 5300
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "vivid",
+          "correct": "vivid",
+          "ms": 3400
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "连贯的；一致的",
+          "correct": "连贯的；一致的",
+          "ms": 5710
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "chinese",
+          "result": "correct",
+          "choice": "coherent",
+          "correct": "coherent",
+          "ms": 3600
+        }
+      ]
+    },
+    {
+      "id": "sample-7",
+      "bookId": "JapaneseKatakana",
+      "bookName": "片假名",
+      "mode": "test",
+      "started": 1793859600000,
+      "ended": 1793859786000,
+      "total": 12,
+      "newCount": 8,
+      "reviewCount": 4,
+      "status": "提前结束",
+      "scope": "已学词汇",
+      "order": "乱序测试",
+      "answers": [
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "意外发现美好事物的运气",
+          "correct": "意外发现美好事物的运气",
+          "ms": 1200
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "有韧性的；能迅速恢复的",
+          "correct": "有韧性的；能迅速恢复的",
+          "ms": 1610
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "努力；尽力",
+          "correct": "努力；尽力",
+          "ms": 2020
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "宁静的；安静的",
+          "correct": "宁静的；安静的",
+          "ms": 2430
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "雄辩的；有说服力的",
+          "correct": "雄辩的；有说服力的",
+          "ms": 2840
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "微妙的；细腻的",
+          "correct": "微妙的；细腻的",
+          "ms": 3250
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "视角；观点",
+          "correct": "视角；观点",
+          "ms": 3660
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "拥抱；欣然接受",
+          "correct": "拥抱；欣然接受",
+          "ms": 4070
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "漫游；徘徊",
+          "ms": 4480
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "勤奋的；用功的",
+          "ms": 4890
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "unknown",
+          "choice": "不知道",
+          "correct": "生动的；鲜明的",
+          "ms": 5300
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "unanswered",
+          "choice": "—",
+          "correct": "连贯的；一致的",
+          "ms": 0
+        }
+      ]
+    },
+    {
+      "id": "sample-8",
+      "bookId": "JapVocabList.N1_zh",
+      "bookName": "日语 N1 词汇",
+      "mode": "test",
+      "started": 1793755200000,
+      "ended": 1793755386000,
+      "total": 12,
+      "newCount": 8,
+      "reviewCount": 4,
+      "status": "已完成",
+      "scope": "已学词汇",
+      "order": "乱序测试",
+      "answers": [
+        {
+          "word": {
+            "id": "sample-0",
+            "text": "serendipity",
+            "meaning": "意外发现美好事物的运气",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "意外发现美好事物的运气",
+          "correct": "意外发现美好事物的运气",
+          "ms": 1200
+        },
+        {
+          "word": {
+            "id": "sample-1",
+            "text": "resilient",
+            "meaning": "有韧性的；能迅速恢复的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "有韧性的；能迅速恢复的",
+          "correct": "有韧性的；能迅速恢复的",
+          "ms": 1610
+        },
+        {
+          "word": {
+            "id": "sample-2",
+            "text": "endeavor",
+            "meaning": "努力；尽力",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "努力；尽力",
+          "correct": "努力；尽力",
+          "ms": 2020
+        },
+        {
+          "word": {
+            "id": "sample-3",
+            "text": "tranquil",
+            "meaning": "宁静的；安静的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "宁静的；安静的",
+          "correct": "宁静的；安静的",
+          "ms": 2430
+        },
+        {
+          "word": {
+            "id": "sample-4",
+            "text": "eloquent",
+            "meaning": "雄辩的；有说服力的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "雄辩的；有说服力的",
+          "correct": "雄辩的；有说服力的",
+          "ms": 2840
+        },
+        {
+          "word": {
+            "id": "sample-5",
+            "text": "subtle",
+            "meaning": "微妙的；细腻的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "微妙的；细腻的",
+          "correct": "微妙的；细腻的",
+          "ms": 3250
+        },
+        {
+          "word": {
+            "id": "sample-6",
+            "text": "perspective",
+            "meaning": "视角；观点",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "视角；观点",
+          "correct": "视角；观点",
+          "ms": 3660
+        },
+        {
+          "word": {
+            "id": "sample-7",
+            "text": "embrace",
+            "meaning": "拥抱；欣然接受",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "拥抱；欣然接受",
+          "correct": "拥抱；欣然接受",
+          "ms": 4070
+        },
+        {
+          "word": {
+            "id": "sample-8",
+            "text": "wander",
+            "meaning": "漫游；徘徊",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "漫游；徘徊",
+          "ms": 4480
+        },
+        {
+          "word": {
+            "id": "sample-9",
+            "text": "diligent",
+            "meaning": "勤奋的；用功的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "wrong",
+          "choice": "其他释义",
+          "correct": "勤奋的；用功的",
+          "ms": 4890
+        },
+        {
+          "word": {
+            "id": "sample-10",
+            "text": "vivid",
+            "meaning": "生动的；鲜明的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "unknown",
+          "choice": "不知道",
+          "correct": "生动的；鲜明的",
+          "ms": 5300
+        },
+        {
+          "word": {
+            "id": "sample-11",
+            "text": "coherent",
+            "meaning": "连贯的；一致的",
+            "phone": ""
+          },
+          "direction": "foreign",
+          "result": "correct",
+          "choice": "连贯的；一致的",
+          "correct": "连贯的；一致的",
+          "ms": 5710
+        }
+      ]
+    }
+  ],
+  "windowPins": {
+    "main": false,
+    "mini": false
+  },
+  "windowAppearance": {
+    "main": {
+      "theme": "default",
+      "opacity": 1,
+      "fontSize": "medium"
+    },
+    "mini": {
+      "theme": "default",
+      "opacity": 1,
+      "fontSize": "medium"
+    }
+  },
+  "learningMotion": {
+    "transition": "fade",
+    "answer": "glow"
+  },
+  "collapsed": false,
+  "shortcuts": {
+    "hideMain": "Ctrl+Alt+Shift+1",
+    "pinMain": "Ctrl+Alt+Shift+Q",
+    "hideMini": "Ctrl+Alt+Shift+2",
+    "pinMini": "Ctrl+Alt+Shift+W",
+    "learn": "Ctrl+Alt+L",
+    "test": "Ctrl+Alt+T"
+  },
+  "wordChanges": {},
+  "deletedWords": [],
+  "extraWords": {}
+}
