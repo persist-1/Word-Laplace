@@ -1,6 +1,11 @@
 import { useSyncExternalStore } from "react";
 import initialBooks from "./books.json";
-import { stopRecord } from "./model";
+import {
+  stopRecord,
+  excludeMasteredWord,
+  finishRecord,
+  reviewCountFor,
+} from "./model";
 import {
   defaultShortcuts,
   migrateShortcuts,
@@ -112,6 +117,20 @@ function normalize(saved: State): State {
   return {
     ...defaults,
     ...rest,
+    progress: Object.fromEntries(
+      Object.entries(saved.progress || {}).map(([id, p]) => [
+        id,
+        {
+          ...p,
+          reviewCount: reviewCountFor(
+            id,
+            saved.progress,
+            saved.records || [],
+            saved.session,
+          ),
+        },
+      ]),
+    ),
     windowPins: {
       ...{ main: legacyPin ?? false, mini: legacyPin ?? false },
       ...saved.windowPins,
@@ -212,6 +231,32 @@ export function beginSession(session: Session) {
     selected: session.bookId,
     session,
   }));
+}
+export function toggleWordMastered(id: string) {
+  update((current) => {
+    const mastered = !current.progress[id]?.mastered;
+    const session =
+      mastered && current.session
+        ? excludeMasteredWord(current.session, id)
+        : current.session;
+    const justFinished =
+      session?.phase === "done" && current.session?.phase !== "done";
+    return {
+      ...current,
+      progress: {
+        ...current.progress,
+        [id]: { ...current.progress[id], mastered },
+      },
+      session,
+      records:
+        justFinished && session
+          ? [
+              finishRecord(session),
+              ...current.records.filter((r) => r.id !== session.id),
+            ]
+          : current.records,
+    };
+  });
 }
 export function toggleWindowPin(window: "main" | "mini") {
   if (globalThis.window.desktop)

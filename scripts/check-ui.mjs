@@ -359,7 +359,7 @@ try {
   const firstWord = await page
     .locator(".word-table tbody tr")
     .first()
-    .locator("strong")
+    .locator(".word-text")
     .textContent();
   await page
     .getByRole("button", { name: `编辑${firstWord}`, exact: true })

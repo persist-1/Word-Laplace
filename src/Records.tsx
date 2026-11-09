@@ -433,13 +433,15 @@ export function RecordDialog({
                   <span>{card.word.meaning}</span>
                   <small>
                     {card.kind === "new" ? "新词" : "复习"} ·{" "}
-                    {card.completed
-                      ? "已完成"
-                      : card.stage === 2
-                        ? "待再次确认"
-                        : card.stage === 1
-                          ? "待巩固"
-                          : "未完成"}
+                    {card.excluded && !card.completed
+                      ? "已标熟，跳过"
+                      : card.completed
+                        ? "已完成"
+                        : card.stage === 2
+                          ? "待再次确认"
+                          : card.stage === 1
+                            ? "待巩固"
+                            : "未完成"}
                   </small>
                 </div>
               ))}

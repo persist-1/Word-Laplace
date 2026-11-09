@@ -1,10 +1,25 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { getState, update, useStore, loadWords, selectBook } from "./store";
-import type { Book, Word } from "./model";
+import {
+  getState,
+  update,
+  useStore,
+  loadWords,
+  selectBook,
+  toggleWordMastered,
+} from "./store";
+import {
+  bookReviewCount,
+  isLearned,
+  reviewCountFor,
+  type Book,
+  type Word,
+} from "./model";
 import { Badge, Empty, Icon, IconButton, Modal, PageTitle, number } from "./ui";
 import { useActions } from "./context";
 import { Select } from "./Select";
 import { parseWordbook, WordbookImportError } from "./wordbook-import";
+import WordFilterControl from "./WordFilters";
+import { defaultWordFilters, matchesWord } from "./word-filtering";
 export function learnedCount(b: Book) {
   const s = getState();
   return (
@@ -62,6 +77,16 @@ export default function Library() {
     [s.books, search, language],
   );
   const shown = filtered.slice((page - 1) * size, page * size);
+  const reviewTotals = useMemo(
+    () =>
+      new Map(
+        s.books.map((book) => [
+          book.id,
+          bookReviewCount(book.id, s.progress, s.records, s.session),
+        ]),
+      ),
+    [s.books, s.progress, s.records, s.session],
+  );
   function applyImport(fileName: string, content: string) {
     const imported = parseWordbook(fileName, content);
     const id = "custom-" + crypto.randomUUID();
@@ -301,12 +326,26 @@ export default function Library() {
                     </div>
                     <h2>{b.name}</h2>
                     <div className="book-progress">
-                      <span>
-                        已学{" "}
-                        <strong className="stat-number">
-                          {number(learned)}
-                        </strong>
-                      </span>
+                      <div className="book-statistics">
+                        <span>
+                          已学{" "}
+                          <strong
+                            className="stat-number shimmer-number"
+                            data-stat="learned"
+                          >
+                            {number(learned)}
+                          </strong>
+                        </span>
+                        <span>
+                          已复习{" "}
+                          <strong
+                            className="stat-number shimmer-number"
+                            data-stat="reviewed"
+                          >
+                            {number(reviewTotals.get(b.id) || 0)}
+                          </strong>
+                        </span>
+                      </div>
                       <strong>{percent}%</strong>
                     </div>
                     <div className="progress-track">
@@ -396,18 +435,24 @@ export function BookDialog({
   const [words, setWords] = useState<Word[] | null>(null),
     [query, setQuery] = useState(""),
     [page, setPage] = useState(1),
+    [pageSize, setPageSize] = useState(30),
+    [filters, setFilters] = useState(defaultWordFilters),
+    [jump, setJump] = useState<string | null>(null),
+    [pageError, setPageError] = useState(""),
     [editing, setEditing] = useState<Word | null>(null),
     [adding, setAdding] = useState(false),
     [error, setError] = useState("");
   // Loading is tied to the selected book; cached copies are never written back to source files.
   const reload = () => {
+    setError("");
+    setWords(null);
     if (current.id.startsWith("custom-")) {
       setWords(s.extraWords[current.id] || []);
       return;
     }
     void loadWords(current.id)
       .then(setWords)
-      .catch(() => setError("词库读取失败，请重试"));
+      .catch(() => setError("词库读取失败"));
   };
   useEffect(() => {
     let live = true;
@@ -420,15 +465,52 @@ export function BookDialog({
         if (live) setWords(x);
       })
       .catch(() => {
-        if (live) setError("词库读取失败，请重试");
+        if (live) setError("词库读取失败");
       });
     return () => {
       live = false;
     };
   }, [current.id, s.wordChanges, s.deletedWords, s.extraWords]);
-  const visible = (words || []).filter((w) =>
-    `${w.text} ${w.meaning}`.includes(query),
+  const visible = useMemo(
+    () =>
+      (words || [])
+        .map((word, index) => ({
+          word,
+          learned: isLearned(word, index, current, s.progress),
+          index,
+        }))
+        .filter(({ word, index }) =>
+          matchesWord(word, index, current, s.progress, query, filters),
+        ),
+    [words, current, s.progress, query, filters],
   );
+  const pages = Math.max(1, Math.ceil(visible.length / pageSize));
+  const currentPage = Math.min(page, pages);
+  const table = useRef<HTMLDivElement>(null),
+    pageButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    table.current?.scrollTo({ top: 0 });
+  }, [currentPage, pageSize, filters, query]);
+  useEffect(() => {
+    if (page > pages) setPage(pages);
+  }, [page, pages]);
+  function jumpToPage() {
+    const target = Number(jump);
+    if (
+      !jump ||
+      !/^\d+$/.test(jump.trim()) ||
+      !Number.isInteger(target) ||
+      target < 1 ||
+      target > pages
+    ) {
+      setPageError(`请输入 1–${pages} 的整数`);
+      return;
+    }
+    setPage(target);
+    setJump(null);
+    setPageError("");
+    requestAnimationFrame(() => pageButton.current?.focus());
+  }
   function resetData(fn: (x: typeof s) => typeof s) {
     update((x) => {
       const next = fn(x);
@@ -488,7 +570,7 @@ export function BookDialog({
   }
   return (
     <Modal title={current.name} onClose={onClose} wide>
-      <div className="modal-body book-detail">
+      <div className={`modal-body book-detail ${editing ? "is-editing" : ""}`}>
         <div className="detail-summary">
           <Cover book={current} small />
           <div>
@@ -496,12 +578,28 @@ export function BookDialog({
             <h3>
               {number(current.total)} <span className="muted">词</span>
             </h3>
-            <span className="muted">
-              已学{" "}
-              <strong className="stat-number">
-                {number(learnedCount(current))}
-              </strong>{" "}
-              词
+            <span className="muted book-detail-statistics">
+              <span>
+                已学{" "}
+                <strong className="stat-number shimmer-number">
+                  {number(learnedCount(current))}
+                </strong>{" "}
+                词
+              </span>
+              <span>
+                已复习{" "}
+                <strong className="stat-number shimmer-number">
+                  {number(
+                    bookReviewCount(
+                      current.id,
+                      s.progress,
+                      s.records,
+                      s.session,
+                    ),
+                  )}
+                </strong>{" "}
+                次
+              </span>
             </span>
           </div>
           <div className="toolbar-spacer" />
@@ -596,26 +694,54 @@ export function BookDialog({
           </form>
         ) : (
           <>
-            <div className="search-box full">
-              <Icon name="search" />
-              <input
-                aria-label="搜索单词"
-                placeholder="搜索词汇或释义"
-                value={query}
-                onChange={(e) => {
-                  setQuery(e.target.value);
+            <div className="word-toolbar">
+              <div className="search-box">
+                <Icon name="search" />
+                <input
+                  aria-label="搜索单词"
+                  placeholder="搜索词汇或释义"
+                  value={query}
+                  onChange={(e) => {
+                    setQuery(e.target.value);
+                    setPage(1);
+                    setJump(null);
+                    setPageError("");
+                  }}
+                />
+              </div>
+              <WordFilterControl
+                value={filters}
+                onChange={(value) => {
+                  setFilters(value);
                   setPage(1);
+                  setJump(null);
+                  setPageError("");
                 }}
               />
+              {filters.learning !== "all" ||
+              filters.mastery !== "all" ||
+              filters.letter !== "all" ? (
+                <button
+                  className="button subtle clear-word-filters"
+                  onClick={() => {
+                    setFilters(defaultWordFilters);
+                    setPage(1);
+                    setJump(null);
+                    setPageError("");
+                  }}
+                >
+                  清除筛选
+                </button>
+              ) : null}
             </div>
             {error ? (
-              <div className="inline-error">
-                {error}
+              <div className="inline-error" role="alert">
+                <span>{error}</span>
                 <button onClick={reload}>重试</button>
               </div>
             ) : null}
             {words ? (
-              <div className="word-table">
+              <div className="word-table" ref={table}>
                 <table>
                   <thead>
                     <tr>
@@ -625,86 +751,230 @@ export function BookDialog({
                     </tr>
                   </thead>
                   <tbody>
-                    {visible.slice((page - 1) * 10, page * 10).map((w) => (
-                      <tr key={w.id}>
-                        <td>
-                          <strong>{w.text}</strong>
-                          <small>{w.phone}</small>
-                        </td>
-                        <td>{w.meaning}</td>
-                        <td>
-                          <div className="row-actions">
-                            <IconButton
-                              name="edit"
-                              label={`编辑${w.text}`}
-                              onClick={() => {
-                                setAdding(false);
-                                setError("");
-                                setEditing(w);
-                              }}
-                            />
-                            <IconButton
-                              name="trash"
-                              label={`删除${w.text}`}
-                              onClick={() =>
-                                a.confirm(
-                                  "删除单词并重置进度？",
-                                  `将从“${current.name}”删除“${w.text}”，并清空该词库正在进行的任务、全部学习与复习进度、历史记录，无法恢复。`,
-                                  () =>
-                                    resetData((x) => ({
-                                      ...x,
-                                      books: x.books.map((b) =>
-                                        b.id === current.id
-                                          ? { ...b, total: b.total - 1 }
-                                          : b,
-                                      ),
-                                      deletedWords: [...x.deletedWords, w.id],
-                                      extraWords: {
-                                        ...x.extraWords,
-                                        [current.id]: (
-                                          x.extraWords[current.id] || []
-                                        ).filter((item) => item.id !== w.id),
-                                      },
-                                    })),
-                                )
-                              }
-                            />
-                          </div>
-                        </td>
-                      </tr>
-                    ))}
+                    {visible
+                      .slice(
+                        (currentPage - 1) * pageSize,
+                        currentPage * pageSize,
+                      )
+                      .map(({ word: w, learned }) => {
+                        const reviews = reviewCountFor(
+                          w.id,
+                          s.progress,
+                          s.records,
+                          s.session,
+                        );
+                        return (
+                          <tr key={w.id}>
+                            <td>
+                              <strong
+                                className={`word-text ${learned ? "word-learned" : ""} ${s.progress[w.id]?.mastered ? "word-mastered" : ""} ${reviews > 0 ? "word-reviewed" : ""}`}
+                              >
+                                {w.text}
+                              </strong>
+                              <small>{w.phone}</small>
+                              {learned || s.progress[w.id]?.mastered ? (
+                                <span className="word-status">
+                                  {learned ? (
+                                    <span>
+                                      已学 · 复习{" "}
+                                      <strong className="stat-number">
+                                        {reviews}
+                                      </strong>{" "}
+                                      次
+                                    </span>
+                                  ) : null}
+                                  {s.progress[w.id]?.mastered ? (
+                                    <span className="mastered-label">
+                                      已标熟
+                                    </span>
+                                  ) : null}
+                                </span>
+                              ) : null}
+                            </td>
+                            <td>{w.meaning}</td>
+                            <td>
+                              <div className="row-actions">
+                                <button
+                                  className="word-mastery-toggle"
+                                  aria-label={`${s.progress[w.id]?.mastered ? "取消标熟" : "标熟"}${w.text}`}
+                                  aria-pressed={Boolean(
+                                    s.progress[w.id]?.mastered,
+                                  )}
+                                  title={
+                                    s.progress[w.id]?.mastered
+                                      ? "取消标熟，后续可重新安排学习或复习"
+                                      : "标熟后不再安排学习或复习，仍可测试"
+                                  }
+                                  onClick={() => toggleWordMastered(w.id)}
+                                >
+                                  <Icon name="check" size={12} />
+                                  {s.progress[w.id]?.mastered
+                                    ? "已标熟"
+                                    : "标熟"}
+                                </button>
+                                <IconButton
+                                  name="edit"
+                                  label={`编辑${w.text}`}
+                                  onClick={() => {
+                                    setAdding(false);
+                                    setError("");
+                                    setEditing(w);
+                                  }}
+                                />
+                                <IconButton
+                                  name="trash"
+                                  label={`删除${w.text}`}
+                                  onClick={() =>
+                                    a.confirm(
+                                      "删除单词并重置进度？",
+                                      `将从“${current.name}”删除“${w.text}”，并清空该词库正在进行的任务、全部学习与复习进度、历史记录，无法恢复。`,
+                                      () =>
+                                        resetData((x) => ({
+                                          ...x,
+                                          books: x.books.map((b) =>
+                                            b.id === current.id
+                                              ? { ...b, total: b.total - 1 }
+                                              : b,
+                                          ),
+                                          deletedWords: [
+                                            ...x.deletedWords,
+                                            w.id,
+                                          ],
+                                          extraWords: {
+                                            ...x.extraWords,
+                                            [current.id]: (
+                                              x.extraWords[current.id] || []
+                                            ).filter(
+                                              (item) => item.id !== w.id,
+                                            ),
+                                          },
+                                        })),
+                                    )
+                                  }
+                                />
+                              </div>
+                            </td>
+                          </tr>
+                        );
+                      })}
                   </tbody>
                 </table>
                 {visible.length === 0 ? (
                   <Empty title="暂无符合条件的单词" />
                 ) : null}
               </div>
-            ) : (
+            ) : !error ? (
               <div className="loading-state">
                 <span className="spinner" />
                 读取词库
               </div>
-            )}
+            ) : null}
             <div className="pagination">
-              <span>{number(visible.length)} 词</span>
+              <span>
+                <strong className="stat-number">
+                  {number(visible.length)}
+                </strong>{" "}
+                词
+              </span>
               <div>
+                <Select
+                  label="每页单词数量"
+                  value={String(pageSize)}
+                  options={[30, 90, 150].map((size) => ({
+                    value: String(size),
+                    label: `${size} 词 / 页`,
+                  }))}
+                  onChange={(value) => {
+                    setPageSize(Number(value));
+                    setPage(1);
+                    setJump(null);
+                    setPageError("");
+                  }}
+                />
                 <IconButton
                   name="back"
                   label="上一组单词"
-                  disabled={page === 1}
-                  onClick={() => setPage((x) => x - 1)}
+                  disabled={currentPage === 1}
+                  onClick={() => {
+                    setPage(currentPage - 1);
+                    setJump(null);
+                    setPageError("");
+                  }}
                 />
-                <span>
-                  {page} / {Math.max(1, Math.ceil(visible.length / 10))}
-                </span>
+                {jump === null ? (
+                  <button
+                    ref={pageButton}
+                    className="page-jump-trigger"
+                    aria-label={`当前第 ${currentPage} 页，共 ${pages} 页，点击跳转`}
+                    title="输入页码跳转"
+                    onClick={() => {
+                      setJump(String(currentPage));
+                      setPageError("");
+                    }}
+                  >
+                    {currentPage} / {pages}
+                  </button>
+                ) : (
+                  <form
+                    className="page-jump-form"
+                    onSubmit={(e) => {
+                      e.preventDefault();
+                      jumpToPage();
+                    }}
+                  >
+                    <input
+                      autoFocus
+                      type="text"
+                      inputMode="numeric"
+                      aria-label="跳转页码"
+                      aria-invalid={Boolean(pageError)}
+                      aria-describedby={
+                        pageError ? "word-page-error" : undefined
+                      }
+                      value={jump}
+                      onChange={(e) => {
+                        setJump(e.target.value);
+                        setPageError("");
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === "Escape") {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          setJump(null);
+                          setPageError("");
+                          requestAnimationFrame(() =>
+                            pageButton.current?.focus(),
+                          );
+                        }
+                      }}
+                    />
+                    <span>/ {pages}</span>
+                    <button type="submit" aria-label="确认跳转">
+                      前往
+                    </button>
+                  </form>
+                )}
                 <IconButton
                   name="chevron"
                   label="下一组单词"
-                  disabled={page * 10 >= visible.length}
-                  onClick={() => setPage((x) => x + 1)}
+                  disabled={currentPage >= pages}
+                  onClick={() => {
+                    setPage(currentPage + 1);
+                    setJump(null);
+                    setPageError("");
+                  }}
                 />
               </div>
             </div>
+            {pageError ? (
+              <p
+                id="word-page-error"
+                role="alert"
+                className="inline-error page-jump-error"
+              >
+                {pageError}
+              </p>
+            ) : null}
           </>
         )}
       </div>

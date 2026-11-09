@@ -10,6 +10,8 @@ export type Book = {
   tone: number;
 };
 export type Progress = {
+  mastered?: boolean;
+  reviewCount?: number;
   learned?: boolean;
   learnedAt?: number;
   reviewedAt?: number;
@@ -28,6 +30,7 @@ export type Answer = {
 };
 export type Question = { word: Word; direction: Direction };
 export type Session = {
+  excluded?: string[];
   id: string;
   bookId: string;
   bookName: string;
@@ -68,6 +71,7 @@ export type RecordItem = {
     kind: "new" | "review";
     stage: number;
     completed: boolean;
+    excluded?: boolean;
   }[];
 };
 export function reviewTime(
@@ -100,29 +104,29 @@ export function createSession(
 ): Session {
   const now = Date.now();
   const known = words.filter((w, i) => isLearned(w, i, book, progress));
-  const freshWords = words.filter((w, i) => !isLearned(w, i, book, progress));
-  const reviews = known.toSorted(
-    (a, b) =>
-      reviewTime(a, words.indexOf(a), book, progress) -
-      reviewTime(b, words.indexOf(b), book, progress),
+  const freshWords = words.filter(
+    (w, i) => !progress[w.id]?.mastered && !isLearned(w, i, book, progress),
   );
+  const reviews = known
+    .filter((w) => !progress[w.id]?.mastered)
+    .toSorted(
+      (a, b) =>
+        reviewTime(a, words.indexOf(a), book, progress) -
+        reviewTime(b, words.indexOf(b), book, progress),
+    );
   const all: Card[] =
     mode === "learn"
       ? [
-          ...freshWords
-            .slice(0, fresh)
-            .map((word) => ({
-              word,
-              kind: "new" as const,
-              stage: progress[word.id]?.learningStage ?? 0,
-            })),
-          ...reviews
-            .slice(0, old)
-            .map((word) => ({
-              word,
-              kind: "review" as const,
-              stage: progress[word.id]?.learningStage ?? 0,
-            })),
+          ...freshWords.slice(0, fresh).map((word) => ({
+            word,
+            kind: "new" as const,
+            stage: progress[word.id]?.learningStage ?? 0,
+          })),
+          ...reviews.slice(0, old).map((word) => ({
+            word,
+            kind: "review" as const,
+            stage: progress[word.id]?.learningStage ?? 0,
+          })),
         ]
       : [];
   const testWords = scope === "已学词汇" ? known : words;
@@ -188,12 +192,89 @@ export function rateCard(
   };
   if (queue.length === 0) {
     next.phase = "quiz";
-    next.questions = s.all.flatMap((c) => [
-      { word: c.word, direction: "foreign" as const },
-      { word: c.word, direction: "chinese" as const },
-    ]);
+    next.questions = s.all
+      .filter((c) => !s.excluded?.includes(c.word.id))
+      .flatMap((c) => [
+        { word: c.word, direction: "foreign" as const },
+        { word: c.word, direction: "chinese" as const },
+      ]);
   }
   return { session: next, completed: done ? card : undefined };
+}
+/** Remove future appearances in a learning task, keeping its original plan and completed work. */
+export function excludeMasteredWord(s: Session, wordId: string): Session {
+  if (
+    s.mode !== "learn" ||
+    s.phase === "done" ||
+    !s.all.some((c) => c.word.id === wordId)
+  )
+    return s;
+  const excluded = [...new Set([...(s.excluded || []), wordId])];
+  const queue = s.queue.filter((c) => c.word.id !== wordId);
+  let questions = s.questions.filter((q) => q.word.id !== wordId);
+  let phase: Session["phase"] = s.phase;
+  if (phase === "learn" && !queue.length) {
+    phase = "quiz";
+    questions = s.all
+      .filter((c) => !excluded.includes(c.word.id))
+      .flatMap((c) => [
+        { word: c.word, direction: "foreign" as const },
+        { word: c.word, direction: "chinese" as const },
+      ]);
+  }
+  if (phase === "quiz" && !questions.length) phase = "done";
+  return { ...s, excluded, queue, questions, phase };
+}
+/** Legacy progress can recover only reviews with an identifiable completed word. */
+export function reviewCountFor(
+  wordId: string,
+  progress: Record<string, Progress>,
+  records: RecordItem[],
+  session: Session | null = null,
+) {
+  if (progress[wordId]?.reviewCount !== undefined)
+    return progress[wordId].reviewCount!;
+  const tasks = new Set(
+    records
+      .filter(
+        (r) =>
+          r.mode === "learn" &&
+          r.words?.some(
+            (c) => c.word.id === wordId && c.kind === "review" && c.completed,
+          ),
+      )
+      .map((r) => r.id),
+  );
+  if (
+    session?.mode === "learn" &&
+    session.completed.includes(wordId) &&
+    session.all.some((c) => c.word.id === wordId && c.kind === "review")
+  )
+    tasks.add(session.id);
+  return tasks.size;
+}
+export function bookReviewCount(
+  bookId: string,
+  progress: Record<string, Progress>,
+  records: RecordItem[],
+  session: Session | null = null,
+) {
+  const ids = new Set(
+    Object.keys(progress).filter((id) => id.startsWith(bookId + ":")),
+  );
+  for (const record of records) {
+    if (record.bookId === bookId && record.mode === "learn")
+      for (const card of record.words || [])
+        if (card.kind === "review" && card.completed) ids.add(card.word.id);
+  }
+  if (session?.bookId === bookId && session.mode === "learn")
+    for (const card of session.all)
+      if (card.kind === "review" && session.completed.includes(card.word.id))
+        ids.add(card.word.id);
+  return [...ids].reduce(
+    (sum, id) => sum + reviewCountFor(id, progress, records, session),
+    0,
+  );
 }
 export function answerQuestion(s: Session, answer: Answer): Session {
   if (s.phase !== "quiz" || !s.questions.length) return s;
@@ -247,6 +328,7 @@ export function finishRecord(s: Session): RecordItem {
     phase: s.phase,
     words: s.all.map((card) => ({
       ...card,
+      ...(s.excluded?.includes(card.word.id) ? { excluded: true } : {}),
       stage:
         s.queue.find((item) => item.word.id === card.word.id)?.stage ??
         card.stage,

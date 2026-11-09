@@ -4,6 +4,7 @@ import {
   choicesFor,
   finishRecord,
   rateCard,
+  reviewCountFor,
   type Word,
   type Answer,
   type Session,
@@ -23,6 +24,9 @@ import {
   playAnswer,
 } from "./learning-motion";
 function LearningStages({ session }: { session: Session }) {
+  const included = session.all.filter(
+    (card) => !session.excluded?.includes(card.word.id),
+  );
   const completed = new Set(session.completed);
   const active =
     session.phase === "learn"
@@ -32,7 +36,7 @@ function LearningStages({ session }: { session: Session }) {
       : 2;
   const stages = [
     ...(["new", "review"] as const).map((kind, i) => {
-      const cards = session.all.filter((card) => card.kind === kind);
+      const cards = included.filter((card) => card.kind === kind);
       return {
         name: i ? "旧词复习" : "学习新词",
         total: cards.length,
@@ -41,8 +45,8 @@ function LearningStages({ session }: { session: Session }) {
     }),
     {
       name: "双向巩固",
-      total: session.all.length * 2,
-      passed: session.all.length * 2 - session.questions.length,
+      total: included.length * 2,
+      passed: included.length * 2 - session.questions.length,
     },
   ];
   return (
@@ -95,6 +99,7 @@ function LearningStages({ session }: { session: Session }) {
 }
 export default function Mini() {
   const s = useStore();
+  const excludedKey = JSON.stringify(s.session?.excluded || []);
   const [reaction, setReaction] = useState<{
     source: Session;
     index: number;
@@ -102,7 +107,9 @@ export default function Mini() {
     kind: typeof s.learningMotion.answer;
   } | null>(null);
   const session =
-    reaction && reaction.source.id === s.session?.id
+    reaction &&
+    reaction.source.id === s.session?.id &&
+    JSON.stringify(reaction.source.excluded || []) === excludedKey
       ? reaction.source
       : s.session;
   const [words, setWords] = useState<Word[]>([]),
@@ -113,6 +120,11 @@ export default function Mini() {
     answerBar = useRef<HTMLDivElement>(null);
   const started = useRef(performance.now()),
     lock = useRef(false);
+  useEffect(() => {
+    setReaction(null);
+    setFeedback(null);
+    lock.current = false;
+  }, [excludedKey]);
   useEffect(() => {
     let live = true;
     setFeedback(null);
@@ -165,7 +177,7 @@ export default function Mini() {
       clearTimeout(timer);
       cancel();
     };
-  }, [reaction, s.session?.id]);
+  }, [reaction, s.session?.id, excludedKey]);
   useEffect(() => {
     started.current = performance.now();
     lock.current = false;
@@ -215,7 +227,16 @@ export default function Mini() {
                 learned: true,
                 ...(card.kind === "new"
                   ? { learnedAt: Date.now() }
-                  : { reviewedAt: Date.now() }),
+                  : {
+                      reviewedAt: Date.now(),
+                      reviewCount:
+                        reviewCountFor(
+                          card.word.id,
+                          x.progress,
+                          x.records,
+                          current,
+                        ) + 1,
+                    }),
               }
             : {}),
         },
@@ -516,11 +537,19 @@ export default function Mini() {
                 ) : (
                   <>
                     <strong className="stat-number">
-                      {session.completed.length}
+                      {
+                        session.completed.filter(
+                          (id) => !session.excluded?.includes(id),
+                        ).length
+                      }
                     </strong>{" "}
                     /{" "}
                     <strong className="stat-number">
-                      {session.all.length}
+                      {
+                        session.all.filter(
+                          (card) => !session.excluded?.includes(card.word.id),
+                        ).length
+                      }
                     </strong>{" "}
                     词已完成
                   </>
