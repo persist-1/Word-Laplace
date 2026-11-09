@@ -239,6 +239,21 @@ export function Modal({
   );
 }
 export const number = (n: number) => new Intl.NumberFormat("en-US").format(n);
+export function ShimmerNumber({
+  value,
+  kind,
+}: {
+  value: number;
+  kind?: string;
+}) {
+  const text = number(value);
+  return (
+    <strong className="stat-number shimmer-number" data-stat={kind}>
+      {text}
+      <span className="type-glint" aria-hidden="true" data-text={text} />
+    </strong>
+  );
+}
 export function Badge({
   children,
   tone = "neutral",

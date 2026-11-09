@@ -11,6 +11,7 @@ import {
   migrateShortcuts,
   themes,
   fontSizes,
+  chineseFonts,
   type WindowAppearance,
   type LearningMotion,
 } from "./preferences";
@@ -61,8 +62,18 @@ const defaults: State = {
   records: [],
   windowPins: { main: false, mini: false },
   windowAppearance: {
-    main: { theme: "default", opacity: 1, fontSize: "medium" },
-    mini: { theme: "default", opacity: 1, fontSize: "medium" },
+    main: {
+      theme: "default",
+      opacity: 1,
+      fontSize: "medium",
+      chineseFont: "system",
+    },
+    mini: {
+      theme: "default",
+      opacity: 1,
+      fontSize: "medium",
+      chineseFont: "system",
+    },
   },
   learningMotion: { transition: "fade", answer: "glow" },
   collapsed: false,
@@ -83,12 +94,7 @@ function syncAppearance() {
   document.documentElement.dataset.desktop = window.desktop ? "true" : "false";
   document.documentElement.dataset.theme = appearance.theme;
   document.documentElement.dataset.fontSize = appearance.fontSize;
-  document.documentElement.style.setProperty(
-    "--font-scale",
-    String(
-      fontSizes.find((size) => size.id === appearance.fontSize)?.scale ?? 1,
-    ),
-  );
+  document.documentElement.dataset.chineseFont = appearance.chineseFont;
   document.documentElement.dataset.colorScheme =
     themes.find((theme) => theme.id === appearance.theme)?.group === "dark"
       ? "dark"
@@ -109,6 +115,9 @@ function normalize(saved: State): State {
       theme: themes.find((item) => item.id === theme)?.id ?? "default",
       fontSize:
         fontSizes.find((item) => item.id === value?.fontSize)?.id ?? "medium",
+      chineseFont:
+        chineseFonts.find((item) => item.id === value?.chineseFont)?.id ??
+        "system",
       opacity: Number.isFinite(opacity)
         ? Math.max(0.05, Math.min(1, opacity))
         : 1,

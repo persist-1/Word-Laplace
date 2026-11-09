@@ -14,7 +14,16 @@ import {
   type Book,
   type Word,
 } from "./model";
-import { Badge, Empty, Icon, IconButton, Modal, PageTitle, number } from "./ui";
+import {
+  Badge,
+  Empty,
+  Icon,
+  IconButton,
+  Modal,
+  PageTitle,
+  ShimmerNumber,
+  number,
+} from "./ui";
 import { useActions } from "./context";
 import { Select } from "./Select";
 import { parseWordbook, WordbookImportError } from "./wordbook-import";
@@ -328,22 +337,14 @@ export default function Library() {
                     <div className="book-progress">
                       <div className="book-statistics">
                         <span>
-                          已学{" "}
-                          <strong
-                            className="stat-number shimmer-number"
-                            data-stat="learned"
-                          >
-                            {number(learned)}
-                          </strong>
+                          已学 <ShimmerNumber value={learned} kind="learned" />
                         </span>
                         <span>
                           已复习{" "}
-                          <strong
-                            className="stat-number shimmer-number"
-                            data-stat="reviewed"
-                          >
-                            {number(reviewTotals.get(b.id) || 0)}
-                          </strong>
+                          <ShimmerNumber
+                            value={reviewTotals.get(b.id) || 0}
+                            kind="reviewed"
+                          />
                         </span>
                       </div>
                       <strong>{percent}%</strong>
@@ -580,24 +581,18 @@ export function BookDialog({
             </h3>
             <span className="muted book-detail-statistics">
               <span>
-                已学{" "}
-                <strong className="stat-number shimmer-number">
-                  {number(learnedCount(current))}
-                </strong>{" "}
-                词
+                已学 <ShimmerNumber value={learnedCount(current)} /> 词
               </span>
               <span>
                 已复习{" "}
-                <strong className="stat-number shimmer-number">
-                  {number(
-                    bookReviewCount(
-                      current.id,
-                      s.progress,
-                      s.records,
-                      s.session,
-                    ),
+                <ShimmerNumber
+                  value={bookReviewCount(
+                    current.id,
+                    s.progress,
+                    s.records,
+                    s.session,
                   )}
-                </strong>{" "}
+                />{" "}
                 次
               </span>
             </span>
@@ -770,6 +765,13 @@ export function BookDialog({
                                 className={`word-text ${learned ? "word-learned" : ""} ${s.progress[w.id]?.mastered ? "word-mastered" : ""} ${reviews > 0 ? "word-reviewed" : ""}`}
                               >
                                 {w.text}
+                                {learned ? (
+                                  <span
+                                    className="type-glint"
+                                    aria-hidden="true"
+                                    data-text={w.text}
+                                  />
+                                ) : null}
                               </strong>
                               <small>{w.phone}</small>
                               {learned || s.progress[w.id]?.mastered ? (

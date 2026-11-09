@@ -1,10 +1,11 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { selectBook, update, useStore } from "./store";
 import {
   chordFromEvent,
   shortcutDefinitions,
   themes,
   fontSizes,
+  chineseFonts,
   type WindowKind,
 } from "./preferences";
 import { MotionSettings } from "./learning-motion";
@@ -24,6 +25,43 @@ export default function Settings({
     [windowTab, setWindowTab] = useState("主窗口");
   const windowKind: WindowKind = windowTab === "小窗口" ? "mini" : "main";
   const appearance = s.windowAppearance[windowKind];
+  const [fontStatus, setFontStatus] = useState<"idle" | "loading" | "error">(
+    "idle",
+  );
+  const fontRequest = useRef(0);
+  useEffect(() => {
+    fontRequest.current++;
+    setFontStatus("idle");
+    return () => {
+      fontRequest.current++;
+    };
+  }, [windowTab, tab]);
+  async function configureChineseFont(value: typeof appearance.chineseFont) {
+    const request = ++fontRequest.current;
+    const target = windowKind;
+    if (value === "zhuque") {
+      setFontStatus("loading");
+      try {
+        const loaded = await document.fonts.load(
+          '14px "Lapace Zhuque Chinese"',
+          "中文学习",
+        );
+        if (!loaded.length) throw new Error("Font unavailable");
+      } catch {
+        if (request === fontRequest.current) setFontStatus("error");
+        return;
+      }
+    }
+    if (request !== fontRequest.current) return;
+    update((state) => ({
+      ...state,
+      windowAppearance: {
+        ...state.windowAppearance,
+        [target]: { ...state.windowAppearance[target], chineseFont: value },
+      },
+    }));
+    setFontStatus("idle");
+  }
   useEffect(() => {
     if (windowConfigRequest > 0) {
       setTab("窗口配置");
@@ -73,72 +111,74 @@ export default function Settings({
       </div>
       {tab === "学习配置" ? (
         <div className="settings-panel learning-settings">
-          <div className="setting-row">
-            <div>
-              <strong>默认词库</strong>
+          <section className="learning-defaults" aria-label="默认学习配置">
+            <div className="setting-row">
+              <div>
+                <strong>默认词库</strong>
+              </div>
+              <Select
+                label="默认词库"
+                className="settings-book-select"
+                value={s.selected}
+                searchPlaceholder="搜索词库名称"
+                options={s.books.map((book) => ({
+                  value: book.id,
+                  label: book.name,
+                  keywords: `${book.cover} ${book.lang}`,
+                  meta: book.lang,
+                }))}
+                onChange={selectBook}
+              />
             </div>
-            <Select
-              label="默认词库"
-              className="settings-book-select"
-              value={s.selected}
-              searchPlaceholder="搜索词库名称"
-              options={s.books.map((book) => ({
-                value: book.id,
-                label: book.name,
-                keywords: `${book.cover} ${book.lang}`,
-                meta: book.lang,
-              }))}
-              onChange={selectBook}
-            />
-          </div>
-          <div className="setting-row">
-            <label htmlFor="default-new-count">
-              <strong>默认新词数量</strong>
-            </label>
-            <input
-              id="default-new-count"
-              type="number"
-              min="0"
-              step="1"
-              value={s.learningDefaults.newCount}
-              onChange={(event) =>
-                update((x) => ({
-                  ...x,
-                  learningDefaults: {
-                    ...x.learningDefaults,
-                    newCount: Math.max(
-                      0,
-                      Math.trunc(Number(event.target.value) || 0),
-                    ),
-                  },
-                }))
-              }
-            />
-          </div>
-          <div className="setting-row">
-            <label htmlFor="default-review-count">
-              <strong>默认复习数量</strong>
-            </label>
-            <input
-              id="default-review-count"
-              type="number"
-              min="0"
-              step="1"
-              value={s.learningDefaults.reviewCount}
-              onChange={(event) =>
-                update((x) => ({
-                  ...x,
-                  learningDefaults: {
-                    ...x.learningDefaults,
-                    reviewCount: Math.max(
-                      0,
-                      Math.trunc(Number(event.target.value) || 0),
-                    ),
-                  },
-                }))
-              }
-            />
-          </div>
+            <div className="setting-row">
+              <label htmlFor="default-new-count">
+                <strong>默认新词数量</strong>
+              </label>
+              <input
+                id="default-new-count"
+                type="number"
+                min="0"
+                step="1"
+                value={s.learningDefaults.newCount}
+                onChange={(event) =>
+                  update((x) => ({
+                    ...x,
+                    learningDefaults: {
+                      ...x.learningDefaults,
+                      newCount: Math.max(
+                        0,
+                        Math.trunc(Number(event.target.value) || 0),
+                      ),
+                    },
+                  }))
+                }
+              />
+            </div>
+            <div className="setting-row">
+              <label htmlFor="default-review-count">
+                <strong>默认复习数量</strong>
+              </label>
+              <input
+                id="default-review-count"
+                type="number"
+                min="0"
+                step="1"
+                value={s.learningDefaults.reviewCount}
+                onChange={(event) =>
+                  update((x) => ({
+                    ...x,
+                    learningDefaults: {
+                      ...x.learningDefaults,
+                      reviewCount: Math.max(
+                        0,
+                        Math.trunc(Number(event.target.value) || 0),
+                      ),
+                    },
+                  }))
+                }
+              />
+            </div>
+          </section>
           <MotionSettings
             value={s.learningMotion}
             onChange={(learningMotion) =>
@@ -218,57 +258,105 @@ export default function Settings({
                       <output>{Math.round(appearance.opacity * 100)}%</output>
                     </div>
                   </div>
-                  <div className="setting-row">
-                    <label htmlFor={`font-size-${windowKind}`}>
-                      <strong>字体大小</strong>
-                    </label>
-                    <div className="font-size-control">
-                      <input
-                        id={`font-size-${windowKind}`}
-                        aria-label="字体大小"
-                        aria-valuetext={
-                          fontSizes.find(
+                  <div className="setting-row typography-row">
+                    <div className="typography-field">
+                      <label htmlFor={`font-size-${windowKind}`}>
+                        <strong>字体大小</strong>
+                      </label>
+                      <div className="font-size-control">
+                        <input
+                          id={`font-size-${windowKind}`}
+                          aria-label="字体大小"
+                          aria-valuetext={
+                            fontSizes.find(
+                              (size) => size.id === appearance.fontSize,
+                            )?.name
+                          }
+                          type="range"
+                          min="0"
+                          max="2"
+                          step="1"
+                          style={
+                            {
+                              "--range-progress": `${fontSizes.findIndex((size) => size.id === appearance.fontSize) * 50}%`,
+                            } as CSSProperties
+                          }
+                          value={fontSizes.findIndex(
                             (size) => size.id === appearance.fontSize,
-                          )?.name
-                        }
-                        type="range"
-                        min="0"
-                        max="2"
-                        step="1"
-                        style={
-                          {
-                            "--range-progress": `${fontSizes.findIndex((size) => size.id === appearance.fontSize) * 50}%`,
-                          } as CSSProperties
-                        }
-                        value={fontSizes.findIndex(
-                          (size) => size.id === appearance.fontSize,
-                        )}
-                        onChange={(event) => {
-                          const fontSize =
-                            fontSizes[Number(event.target.value)].id;
-                          update((x) => ({
-                            ...x,
-                            windowAppearance: {
-                              ...x.windowAppearance,
-                              [windowKind]: {
-                                ...x.windowAppearance[windowKind],
-                                fontSize,
+                          )}
+                          onChange={(event) => {
+                            const fontSize =
+                              fontSizes[Number(event.target.value)].id;
+                            update((x) => ({
+                              ...x,
+                              windowAppearance: {
+                                ...x.windowAppearance,
+                                [windowKind]: {
+                                  ...x.windowAppearance[windowKind],
+                                  fontSize,
+                                },
                               },
-                            },
-                          }));
-                        }}
-                      />
-                      <div className="font-size-stops" aria-hidden="true">
-                        {fontSizes.map((size) => (
-                          <span
-                            className={
-                              appearance.fontSize === size.id ? "active" : ""
-                            }
-                            key={size.id}
+                            }));
+                          }}
+                        />
+                        <div className="font-size-stops" aria-hidden="true">
+                          {fontSizes.map((size) => (
+                            <span
+                              className={
+                                appearance.fontSize === size.id ? "active" : ""
+                              }
+                              key={size.id}
+                            >
+                              {size.name}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="typography-field">
+                      <strong>中文字体</strong>
+                      <div className="chinese-font-control">
+                        <Select
+                          label="中文字体"
+                          value={appearance.chineseFont}
+                          options={chineseFonts.map((font) => ({
+                            value: font.id,
+                            label: font.name,
+                          }))}
+                          onChange={(value) =>
+                            void configureChineseFont(
+                              value as typeof appearance.chineseFont,
+                            )
+                          }
+                        />
+                        {fontStatus === "loading" ? (
+                          <div className="font-load-status" role="status">
+                            <span className="spinner" />
+                            <span>载入字体</span>
+                            <button
+                              onClick={() => {
+                                fontRequest.current++;
+                                setFontStatus("idle");
+                              }}
+                            >
+                              取消
+                            </button>
+                          </div>
+                        ) : fontStatus === "error" ? (
+                          <div
+                            className="font-load-status error-text"
+                            role="alert"
                           >
-                            {size.name}
-                          </span>
-                        ))}
+                            <span>字体载入失败</span>
+                            <button
+                              onClick={() =>
+                                void configureChineseFont("zhuque")
+                              }
+                            >
+                              重试
+                            </button>
+                          </div>
+                        ) : null}
                       </div>
                     </div>
                   </div>

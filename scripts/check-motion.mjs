@@ -76,8 +76,18 @@ try {
   await launch();
   const migrated = await saved();
   assert.deepEqual(migrated.windowAppearance, {
-    main: { theme: "lake", opacity: 0.65, fontSize: "medium" },
-    mini: { theme: "lake", opacity: 0.65, fontSize: "medium" },
+    main: {
+      theme: "lake",
+      opacity: 0.65,
+      fontSize: "medium",
+      chineseFont: "system",
+    },
+    mini: {
+      theme: "lake",
+      opacity: 0.65,
+      fontSize: "medium",
+      chineseFont: "system",
+    },
   });
   assert.deepEqual(migrated.records, initial.records);
   assert.deepEqual(migrated.progress, initial.progress);
@@ -105,8 +115,18 @@ try {
   await opacity(0.5);
   await shot("02-mini-appearance");
   assert.deepEqual((await saved()).windowAppearance, {
-    main: { theme: "gilded", opacity: 0.8, fontSize: "medium" },
-    mini: { theme: "lake", opacity: 0.5, fontSize: "medium" },
+    main: {
+      theme: "gilded",
+      opacity: 0.8,
+      fontSize: "medium",
+      chineseFont: "system",
+    },
+    mini: {
+      theme: "lake",
+      opacity: 0.5,
+      fontSize: "medium",
+      chineseFont: "system",
+    },
   });
   assert.equal(await page.locator("html").getAttribute("data-theme"), "gilded");
   assert.equal(

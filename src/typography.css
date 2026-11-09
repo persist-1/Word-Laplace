@@ -1,0 +1,170 @@
+/* Three deliberate type scales; only calendar dates remain fluid. */
+:root[data-font-size="small"] {
+  --text-3: 3px;
+  --text-3-8: 3.8px;
+  --text-4-5: 4.5px;
+  --text-4-8: 4.8px;
+  --text-8: 10px;
+  --text-9: 10px;
+  --text-10: 11px;
+  --text-11: 11px;
+  --text-12: 12px;
+  --text-13: 13px;
+  --text-14: 13px;
+  --text-15: 14px;
+  --text-16: 15px;
+  --text-18: 17px;
+  --text-19: 18px;
+  --text-20: 19px;
+  --text-21: 20px;
+  --text-22: 21px;
+  --text-23: 22px;
+  --text-25: 24px;
+  --text-29: 28px;
+  --text-31: 30px;
+  --text-34: 32px;
+  --text-60: 57px;
+}
+:root,
+:root[data-font-size="medium"] {
+  --text-3: 3px;
+  --text-3-8: 3.8px;
+  --text-4-5: 4.5px;
+  --text-4-8: 4.8px;
+  --text-8: 10px;
+  --text-9: 11px;
+  --text-10: 12px;
+  --text-11: 12px;
+  --text-12: 13px;
+  --text-13: 14px;
+  --text-14: 14px;
+  --text-15: 15px;
+  --text-16: 16px;
+  --text-18: 18px;
+  --text-19: 19px;
+  --text-20: 20px;
+  --text-21: 21px;
+  --text-22: 22px;
+  --text-23: 24px;
+  --text-25: 26px;
+  --text-29: 30px;
+  --text-31: 32px;
+  --text-34: 34px;
+  --text-60: 60px;
+}
+:root[data-font-size="large"] {
+  --text-3: 3px;
+  --text-3-8: 3.8px;
+  --text-4-5: 4.5px;
+  --text-4-8: 4.8px;
+  --text-8: 11px;
+  --text-9: 12px;
+  --text-10: 13px;
+  --text-11: 14px;
+  --text-12: 15px;
+  --text-13: 16px;
+  --text-14: 16px;
+  --text-15: 17px;
+  --text-16: 18px;
+  --text-18: 20px;
+  --text-19: 21px;
+  --text-20: 22px;
+  --text-21: 24px;
+  --text-22: 25px;
+  --text-23: 27px;
+  --text-25: 29px;
+  --text-29: 34px;
+  --text-31: 36px;
+  --text-34: 38px;
+  --text-60: 67px;
+}
+
+@font-face {
+  font-family: "Lapace Zhuque Chinese";
+  src: url("/fonts/zhuque/ZhuqueFangsong-Regular.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range:
+    U+2E80-2EFF, U+2F00-2FDF, U+3001-3002, U+3007-3011, U+3400-4DBF,
+    U+4E00-9FFF, U+F900-FAFF, U+FF01, U+FF08-FF09, U+FF0C, U+FF1A-FF1B, U+FF1F,
+    U+20000-2FFFF, U+30000-323AF;
+}
+:root {
+  --font-chinese: "Microsoft YaHei UI";
+  --font-sans:
+    "Geist", var(--font-chinese), "Microsoft YaHei UI", "Microsoft YaHei",
+    system-ui, sans-serif;
+  --muted-foreground: #62685f;
+}
+:root[data-chinese-font="zhuque"] {
+  --font-chinese: "Lapace Zhuque Chinese";
+}
+:root[data-theme="lake"] {
+  --muted-foreground: #5c6b7f;
+}
+:root[data-theme="youth-sea"] {
+  --muted-foreground: #587078;
+}
+:root[data-theme="gilded"] {
+  --muted-foreground: #b1b2a6;
+}
+:root[data-theme="carbon"] {
+  --muted-foreground: #a7b3bd;
+}
+.typography-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.typography-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+.typography-field + .typography-field {
+  border-left: 1px solid var(--line);
+  padding-left: 24px;
+}
+.typography-field > label,
+.typography-field > strong {
+  white-space: nowrap;
+}
+.typography-field .font-size-control {
+  width: 165px;
+  flex-shrink: 0;
+}
+.chinese-font-control {
+  width: 165px;
+  min-width: 0;
+}
+.chinese-font-control .select-trigger {
+  width: 100%;
+}
+.font-load-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--text-9);
+  margin-top: 6px;
+}
+.font-load-status .spinner {
+  width: 12px;
+  height: 12px;
+}
+.font-load-status button {
+  font: inherit;
+  text-decoration: underline;
+  margin-left: auto;
+  white-space: nowrap;
+}
+.mini-meaning {
+  color: var(--ink);
+}
+.word-table td,
+.word-table th {
+  line-height: 1.6;
+}

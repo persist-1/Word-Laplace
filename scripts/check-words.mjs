@@ -121,9 +121,9 @@ try {
   assert.equal(await card.locator('[data-stat="reviewed"]').innerText(), "5");
   for (const stat of await card.locator(".shimmer-number").all()) {
     const style = await stat.evaluate((el) => {
-      const s = getComputedStyle(el);
+      const s = getComputedStyle(el.querySelector(".type-glint"), "::before");
       return {
-        weight: Number(s.fontWeight),
+        weight: Number(getComputedStyle(el).fontWeight),
         animation: s.animationName,
         duration: s.animationDuration,
         clip: s.backgroundClip,
@@ -154,14 +154,16 @@ try {
     .evaluate((el) => {
       const s = getComputedStyle(el);
       return {
-        clip: s.backgroundClip,
+        clip: getComputedStyle(el.querySelector(".type-glint"), "::before")
+          .backgroundClip,
         stroke: s.webkitTextStrokeWidth,
         animations: s.animationName,
+        color: s.color,
       };
     });
   assert.equal(effects.clip, "text");
-  assert.equal(effects.stroke, "0.3px");
-  assert.match(effects.animations, /word-ripple/);
+  assert.equal(effects.stroke, "0.18px");
+  assert.notEqual(effects.color, "rgba(0, 0, 0, 0)");
   assert.match(effects.animations, /word-halo/);
   const animation = await row("Apple")
     .locator(".word-text")
@@ -169,11 +171,12 @@ try {
       const s = getComputedStyle(el);
       return {
         names: s.animationName,
-        durations: s.animationDuration,
+        durations: getComputedStyle(el.querySelector(".type-glint"), "::before")
+          .animationDuration,
         breeze: getComputedStyle(el, "::after").animationName,
       };
     });
-  assert.match(animation.names, /word-sway/);
+  assert.ok(!animation.names.includes("word-sway"));
   assert.match(animation.durations, /1.6s/);
   assert.equal(animation.breeze, "word-gust");
   assert.ok(
@@ -183,12 +186,20 @@ try {
   );
   const before = await row("Aqua")
     .locator(".word-text")
-    .evaluate((el) => getComputedStyle(el).backgroundPosition);
+    .evaluate(
+      (el) =>
+        getComputedStyle(el.querySelector(".type-glint"), "::before")
+          .backgroundPosition,
+    );
   await page.waitForTimeout(250);
   assert.notEqual(
     await row("Aqua")
       .locator(".word-text")
-      .evaluate((el) => getComputedStyle(el).backgroundPosition),
+      .evaluate(
+        (el) =>
+          getComputedStyle(el.querySelector(".type-glint"), "::before")
+            .backgroundPosition,
+      ),
     before,
   );
   await shot("01-word-states-light");
@@ -224,7 +235,7 @@ try {
       await page.screenshot({
         path: path.join(out, `11-${theme}-wind-frame.png`),
       });
-      assert.notEqual(
+      assert.equal(
         await row("Apple")
           .locator(".word-text")
           .evaluate((el) => getComputedStyle(el).transform),
@@ -243,7 +254,7 @@ try {
   resetTheme.windowAppearance.main.theme = "default";
   await push(resetTheme);
   checks.push(
-    "卡片与行式统计均显示累计复习5次，数字默认1.6秒流光，五主题描边随主色变化，复习词独有风痕与摆动",
+    "卡片与行式统计均显示累计复习5次，实色数字叠加1.6秒流光，五主题轻描边随主色变化，复习词保留风痕且字形稳定",
   );
   await row("Amber")
     .getByRole("button", { name: "标熟Amber", exact: true })

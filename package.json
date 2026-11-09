@@ -17,6 +17,8 @@
     "check:layout": "node scripts/check-layout.mjs",
     "check:study": "node scripts/check-study.mjs",
     "check:words": "node scripts/check-words.mjs",
+    "check:typography": "node scripts/check-typography.mjs",
+    "check:resize": "node scripts/check-resize.mjs",
     "build:icons": "node scripts/build-icons.cjs",
     "package": "node scripts/package.mjs",
     "check:package": "node scripts/check-package.mjs"

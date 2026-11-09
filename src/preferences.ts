@@ -31,14 +31,19 @@ export function chordFromEvent(
 export type ThemeId = "default" | "lake" | "youth-sea" | "gilded" | "carbon";
 export type WindowKind = "main" | "mini";
 export const fontSizes = [
-  { id: "small", name: "小", scale: 0.9 },
-  { id: "medium", name: "中", scale: 1 },
-  { id: "large", name: "大", scale: 1.15 },
+  { id: "small", name: "小" },
+  { id: "medium", name: "中" },
+  { id: "large", name: "大" },
+] as const;
+export const chineseFonts = [
+  { id: "system", name: "系统黑体" },
+  { id: "zhuque", name: "朱雀仿宋" },
 ] as const;
 export type WindowAppearance = {
   theme: ThemeId;
   opacity: number;
   fontSize: (typeof fontSizes)[number]["id"];
+  chineseFont: (typeof chineseFonts)[number]["id"];
 };
 export type LearningMotion = {
   transition: "fade" | "drift" | "none";
