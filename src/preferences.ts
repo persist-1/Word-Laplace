@@ -28,7 +28,8 @@ export function chordFromEvent(
     key,
   ].join("+");
 }
-export type ThemeId = "default" | "lake" | "youth-sea" | "gilded" | "carbon";
+export type ThemeId =
+  "default" | "lake" | "youth-sea" | "gilded" | "carbon" | "harbor";
 export type WindowKind = "main" | "mini";
 export const fontSizes = [
   { id: "small", name: "小" },
@@ -108,5 +109,15 @@ export const themes: {
     secondary: "#44515D",
     tint: "#171B20",
     action: "#A7B9C8",
+  },
+  {
+    id: "harbor",
+    group: "dark",
+    name: "静泊",
+    description: "灰绿与浅暖白",
+    primary: "#ACBDA9",
+    secondary: "#536B5F",
+    tint: "#202A27",
+    action: "#C0D1BD",
   },
 ];

@@ -221,7 +221,7 @@ try {
 
   await settings("窗口配置");
   const group = page.getByRole("radiogroup", { name: "主题", exact: true });
-  assert.equal(await group.getByRole("radio").count(), 5);
+  assert.equal(await group.getByRole("radio").count(), 6);
   const columns = await page.locator(".theme-column").evaluateAll((items) =>
     items.map((el) => ({
       x: el.getBoundingClientRect().x,
@@ -233,7 +233,7 @@ try {
   assert.ok(columns[0].x < columns[1].x);
   assert.deepEqual(
     columns.map((column) => column.count),
-    [3, 2],
+    [3, 3],
   );
   await shot("08-themes-light-dark");
   await page.getByRole("button", { name: "词库管理", exact: true }).click();

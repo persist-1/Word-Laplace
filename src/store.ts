@@ -95,6 +95,13 @@ function syncAppearance() {
   document.documentElement.dataset.theme = appearance.theme;
   document.documentElement.dataset.fontSize = appearance.fontSize;
   document.documentElement.dataset.chineseFont = appearance.chineseFont;
+  // One continuous scale: opaque keeps the palette; 5% keeps full protection.
+  const readability = Math.max(0, Math.min(1, (1 - appearance.opacity) / 0.95));
+  document.documentElement.dataset.readability = "progressive";
+  document.documentElement.style.setProperty(
+    "--readability-strength",
+    String(readability),
+  );
   document.documentElement.dataset.colorScheme =
     themes.find((theme) => theme.id === appearance.theme)?.group === "dark"
       ? "dark"

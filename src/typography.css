@@ -95,22 +95,22 @@
   --font-sans:
     "Geist", var(--font-chinese), "Microsoft YaHei UI", "Microsoft YaHei",
     system-ui, sans-serif;
-  --muted-foreground: #62685f;
+  --palette-muted-foreground: #62685f;
 }
 :root[data-chinese-font="zhuque"] {
   --font-chinese: "Lapace Zhuque Chinese";
 }
 :root[data-theme="lake"] {
-  --muted-foreground: #5c6b7f;
+  --palette-muted-foreground: #5c6b7f;
 }
 :root[data-theme="youth-sea"] {
-  --muted-foreground: #587078;
+  --palette-muted-foreground: #587078;
 }
 :root[data-theme="gilded"] {
-  --muted-foreground: #b1b2a6;
+  --palette-muted-foreground: #b1b2a6;
 }
 :root[data-theme="carbon"] {
-  --muted-foreground: #a7b3bd;
+  --palette-muted-foreground: #a7b3bd;
 }
 .typography-row {
   display: grid;

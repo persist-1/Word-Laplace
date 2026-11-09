@@ -203,7 +203,14 @@ try {
     before,
   );
   await shot("01-word-states-light");
-  for (const theme of ["default", "lake", "youth-sea", "gilded", "carbon"]) {
+  for (const theme of [
+    "default",
+    "lake",
+    "youth-sea",
+    "gilded",
+    "carbon",
+    "harbor",
+  ]) {
     const current = await saved();
     current.windowAppearance.main.theme = theme;
     await push(current);
@@ -220,9 +227,20 @@ try {
         document.body.append(probe);
         const primary = getComputedStyle(probe).color;
         probe.remove();
-        return { primary, stroke: getComputedStyle(el).webkitTextStrokeColor };
+        // Color interpolation may serialize as color(srgb) instead of rgb().
+        const ctx = document.createElement("canvas").getContext("2d");
+        const rgba = (color) => {
+          ctx.clearRect(0, 0, 1, 1);
+          ctx.fillStyle = color;
+          ctx.fillRect(0, 0, 1, 1);
+          return [...ctx.getImageData(0, 0, 1, 1).data];
+        };
+        return {
+          primary: rgba(primary),
+          stroke: rgba(getComputedStyle(el).webkitTextStrokeColor),
+        };
       });
-    assert.equal(colors.stroke, colors.primary);
+    assert.deepEqual(colors.stroke, colors.primary);
     if (theme === "lake" || theme === "gilded") {
       await page.locator(".word-text").evaluateAll((els) =>
         els

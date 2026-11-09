@@ -1,0 +1,410 @@
+/* A normal dark palette. It never changes the user's surface alpha. */
+:root[data-theme="harbor"] {
+  --canvas: #202a27;
+  --card: #293631;
+  --palette-ink: #e5e9e2;
+  --palette-muted-foreground: #c0cbc2;
+  --line: #566d60;
+  --primary: #c0d1bd;
+  --palette-primary-foreground: #20291f;
+  --ring: #d1dfc8;
+  --accent-blue: #b6cdbb;
+  --theme-accent: #acbda9;
+  --theme-soft: #34433b;
+  --theme-selected: #3d5145;
+  --theme-border: #91a58e;
+  --theme-text: #d0ddc7;
+  --theme-hover: #384b40;
+  --theme-mini: #202c26;
+  --theme-muted: #c0cbc2;
+  --theme-primary-hover: #cddcc8;
+}
+
+/* One linear scale, 0 at opaque and 1 at 5%. No mode/threshold switch. */
+:root[data-readability="progressive"] {
+  --readability-mix: calc(var(--readability-strength, 0) * 100%);
+  --readability-normal: calc(100% - var(--readability-mix));
+  --readability-width: calc(1.6px * var(--readability-strength, 0));
+  --readability-ink: #f4f3eb;
+  --readability-edge: rgb(16 25 21 / var(--readability-strength, 0));
+  --readability-light-edge: rgb(244 243 235 / var(--readability-strength, 0));
+  --ink: color-mix(
+    in srgb,
+    var(--palette-ink) var(--readability-normal),
+    #f4f3eb var(--readability-mix)
+  );
+  --muted-foreground: color-mix(
+    in srgb,
+    var(--palette-muted-foreground) var(--readability-normal),
+    #ebece5 var(--readability-mix)
+  );
+  --primary-foreground: color-mix(
+    in srgb,
+    var(--palette-primary-foreground) var(--readability-normal),
+    #f4f3eb var(--readability-mix)
+  );
+  --success: color-mix(
+    in srgb,
+    var(--palette-success) var(--readability-normal),
+    #c3eed0 var(--readability-mix)
+  );
+  --destructive: color-mix(
+    in srgb,
+    var(--palette-destructive) var(--readability-normal),
+    #ffd1c7 var(--readability-mix)
+  );
+  --warning: color-mix(
+    in srgb,
+    var(--palette-warning) var(--readability-normal),
+    #ffe6b3 var(--readability-mix)
+  );
+  --unanswered: color-mix(
+    in srgb,
+    var(--palette-unanswered) var(--readability-normal),
+    #ebece5 var(--readability-mix)
+  );
+  color: var(--ink);
+  -webkit-text-stroke: var(--readability-width) #101915;
+  paint-order: stroke fill;
+  text-shadow:
+    0 calc(1px * var(--readability-strength)) 0 var(--readability-edge),
+    0 0 calc(2px * var(--readability-strength)) var(--readability-edge);
+}
+/* Follow the slider directly; hover animations must not lag behind its value. */
+:root[data-readability="progressive"]
+  :is(button, input, textarea, a, .book-card) {
+  transition-property: transform, translate;
+}
+:root[data-readability="progressive"] :is(.app-shell, .mini-shell)::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  border: 1px solid var(--readability-light-edge);
+  box-shadow: inset 0 0 0 1px var(--readability-edge);
+  pointer-events: none;
+  z-index: 10000;
+}
+:root[data-readability="progressive"] button:disabled {
+  opacity: calc(0.4 + 0.6 * var(--readability-strength));
+}
+:root[data-readability="progressive"] .card-select:disabled {
+  opacity: calc(0.8 + 0.2 * var(--readability-strength));
+}
+:root[data-readability="progressive"] .select-trigger:disabled {
+  opacity: 1;
+}
+:root[data-readability="progressive"] input:disabled {
+  opacity: calc(0.5 + 0.5 * var(--readability-strength));
+}
+:root[data-readability="progressive"] .mini-word-line .phonetic {
+  color: color-mix(
+    in srgb,
+    #818679 var(--readability-normal),
+    #f4f3eb var(--readability-mix)
+  );
+}
+:root[data-readability="progressive"] .mini-progress-line {
+  color: color-mix(
+    in srgb,
+    #818879 var(--readability-normal),
+    #f4f3eb var(--readability-mix)
+  );
+}
+:root[data-readability="progressive"]
+  :is(.mini-word-line h1, .feedback-word, .mini-complete h1) {
+  -webkit-text-stroke-width: calc(var(--readability-width) * 1.5);
+}
+:root[data-readability="progressive"] .word-table td .word-text {
+  -webkit-text-stroke: var(--readability-width) #101915;
+  text-shadow:
+    0 calc(1px * var(--readability-strength)) 0 var(--readability-edge),
+    0 0 calc(2px * var(--readability-strength)) var(--readability-edge);
+  animation: none;
+}
+:root[data-readability="progressive"] .type-glint {
+  opacity: calc(1 - 0.78 * var(--readability-strength));
+}
+:root[data-readability="progressive"] .word-reviewed::after {
+  filter: opacity(calc(1 - 0.4 * var(--readability-strength)));
+}
+:root[data-readability="progressive"] .word-table td .word-text.word-mastered {
+  -webkit-text-stroke-width: calc(
+    0.18px + 1.42px * var(--readability-strength)
+  );
+  -webkit-text-stroke-color: color-mix(
+    in srgb,
+    var(--primary) var(--readability-normal),
+    #101915 var(--readability-mix)
+  );
+  animation: word-halo 3.2s ease-in-out infinite;
+}
+@keyframes word-halo {
+  0%,
+  100% {
+    text-shadow:
+      0 0 1px
+        color-mix(
+          in srgb,
+          var(--primary) calc(15% * (1 - var(--readability-strength))),
+          transparent
+        ),
+      0 0 3px
+        color-mix(
+          in srgb,
+          var(--primary) calc(12% * (1 - var(--readability-strength))),
+          transparent
+        ),
+      0 calc(1px * var(--readability-strength)) 0 var(--readability-edge),
+      0 0 calc(2px * var(--readability-strength)) var(--readability-edge);
+    filter: drop-shadow(
+      0 0 0.6px
+        color-mix(
+          in srgb,
+          var(--theme-accent, #8e9e7e) var(--readability-mix),
+          transparent
+        )
+    );
+  }
+  50% {
+    text-shadow:
+      0 0 1px
+        color-mix(
+          in srgb,
+          var(--primary) calc(22% * (1 - var(--readability-strength))),
+          transparent
+        ),
+      0 0 3px
+        color-mix(
+          in srgb,
+          var(--primary) calc(18% * (1 - var(--readability-strength))),
+          transparent
+        ),
+      0 calc(1px * var(--readability-strength)) 0 var(--readability-edge),
+      0 0 calc(2px * var(--readability-strength)) var(--readability-edge);
+    filter: drop-shadow(
+      0 0 1.2px
+        color-mix(
+          in srgb,
+          var(--theme-accent, #8e9e7e) var(--readability-mix),
+          transparent
+        )
+    );
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-readability="progressive"]
+    .word-table
+    td
+    .word-text.word-mastered {
+    animation: none;
+  }
+}
+:root[data-readability="progressive"] :is(input, textarea)::placeholder {
+  color: var(--muted-foreground);
+  opacity: 1;
+}
+:root[data-readability="progressive"]
+  :is(.rate-button kbd, .answer-option kbd) {
+  opacity: calc(0.6 + 0.4 * var(--readability-strength));
+}
+:root[data-readability="progressive"] svg {
+  filter: drop-shadow(
+      calc(0.7px * var(--readability-strength)) 0 0 var(--readability-edge)
+    )
+    drop-shadow(
+      calc(-0.7px * var(--readability-strength)) 0 0 var(--readability-edge)
+    )
+    drop-shadow(
+      0 calc(0.7px * var(--readability-strength)) 0 var(--readability-edge)
+    )
+    drop-shadow(
+      0 calc(-0.7px * var(--readability-strength)) 0 var(--readability-edge)
+    );
+}
+/* Preserve each component's normal edge and interpolate toward the double edge. */
+:root[data-readability="progressive"]
+  :is(
+    .button,
+    .icon-button,
+    .select-trigger,
+    input:not([type="range"]):not([type="checkbox"]),
+    textarea,
+    .rate-button,
+    .answer-option,
+    .word-mastery-toggle,
+    .page-jump-trigger,
+    .theme-option,
+    .motion-option,
+    .shortcut,
+    .mini-book,
+    .book-card
+  ) {
+  border-color: color-mix(
+    in srgb,
+    var(--readability-base-border, var(--line)) var(--readability-normal),
+    #f4f3eb var(--readability-mix)
+  );
+  box-shadow:
+    var(--readability-base-shadow, 0 0 0 transparent),
+    0 0 0 1px var(--readability-edge);
+}
+:root[data-readability="progressive"] .icon-button:not(.pin-toggle) {
+  --readability-base-border: transparent;
+  border-style: solid;
+  border-width: calc(1px * var(--readability-strength));
+}
+:root[data-readability="progressive"] .button.primary {
+  --readability-base-border: var(--primary);
+}
+:root[data-readability="progressive"] .button.subtle {
+  --readability-base-border: transparent;
+}
+:root[data-readability="progressive"] .pin-toggle {
+  --readability-base-border: var(--control-line, #cbd1c4);
+}
+:root[data-readability="progressive"] .rate-button {
+  --readability-base-border: var(--control-line, #e0e4d8);
+}
+:root[data-readability="progressive"] .shortcut {
+  --readability-base-border: transparent;
+}
+:root[data-readability="progressive"] .book-card:hover {
+  --readability-base-border: #c1c7b9;
+}
+:root[data-readability="progressive"] .select-trigger:hover:not(:disabled) {
+  --readability-base-border: #bcc4b3;
+}
+:root[data-readability="progressive"] .rate-button:hover {
+  --readability-base-border: #bdc6af;
+}
+:root[data-readability="progressive"] .answer-option:hover {
+  --readability-base-border: #bbc7aa;
+}
+:root[data-readability="progressive"]
+  :is(.rate-button.rate-3, .word-mastery-toggle[aria-pressed="true"]) {
+  --readability-base-border: var(--primary);
+}
+:root[data-readability="progressive"]
+  :is(.select-trigger[aria-expanded="true"], .shortcut.editing) {
+  --readability-base-border: var(--ring);
+}
+:root[data-readability="progressive"] .book-card.selected {
+  --readability-base-border: var(--theme-border, #b5c1ac);
+  --readability-base-shadow: inset 0 0 0 calc(2px * var(--readability-strength))
+    var(--theme-accent, #8e9e7e);
+}
+:root[data-readability="progressive"]
+  :is(.theme-option.selected, .motion-option.selected) {
+  --readability-base-border: var(--primary);
+  --readability-base-shadow: inset 0 0 0
+    calc(1px + var(--readability-strength) * 1px) var(--primary);
+}
+:root[data-readability="progressive"]
+  :is(
+    .button:hover,
+    .icon-button:hover,
+    .select-option:hover,
+    .select-option.highlighted,
+    .rate-button:hover,
+    .answer-option:hover,
+    .nav-item:hover
+  ) {
+  background: color-mix(
+    in srgb,
+    color-mix(
+        in srgb,
+        var(--readability-hover-base, var(--surface-hover, #eef1e7))
+          calc(var(--surface-opacity) * 100%),
+        transparent
+      )
+      var(--readability-normal),
+    rgb(20 31 25 / 72%) var(--readability-mix)
+  );
+}
+:root[data-readability="progressive"] .primary:hover {
+  --readability-hover-base: var(--theme-primary-hover, #3b3e37);
+}
+:root[data-readability="progressive"] .select-option.highlighted {
+  --readability-hover-base: var(--theme-selected, #eef2e7);
+}
+:root[data-readability="progressive"]
+  :is(.segmented button.active, .nav-item.active) {
+  background: color-mix(
+    in srgb,
+    color-mix(
+        in srgb,
+        var(--readability-selected-base, var(--control-surface, #fff))
+          calc(var(--surface-opacity) * 100%),
+        transparent
+      )
+      var(--readability-normal),
+    rgb(20 31 25 / 78%) var(--readability-mix)
+  );
+}
+:root[data-readability="progressive"] .nav-item.active {
+  --readability-selected-base: var(--primary);
+}
+:root[data-readability="progressive"] .pin-toggle.active {
+  --readability-base-border: var(--primary);
+  --readability-base-shadow: inset 0 0 0 calc(2px * var(--readability-strength))
+    #101915;
+  background: color-mix(
+    in srgb,
+    var(--primary)
+      calc(
+        (
+            var(--surface-opacity) + (1 - var(--surface-opacity)) *
+              var(--readability-strength)
+          ) *
+          100%
+      ),
+    transparent
+  );
+}
+:root[data-readability="progressive"] :focus-visible {
+  outline-color: color-mix(
+    in srgb,
+    var(--ring) var(--readability-normal),
+    var(--primary) var(--readability-mix)
+  );
+}
+:root[data-readability="progressive"] input[type="range"] {
+  --range-track: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--palette-muted-foreground) 25%, transparent)
+      var(--readability-normal),
+    #c4cdc6 var(--readability-mix)
+  );
+  filter: drop-shadow(
+      0 calc(1px * var(--readability-strength)) 0 var(--readability-edge)
+    )
+    drop-shadow(
+      0 calc(-1px * var(--readability-strength)) 0 var(--readability-edge)
+    );
+}
+:root[data-readability="progressive"] .book-cover {
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+}
+:root[data-readability="progressive"] .book-cover strong {
+  color: color-mix(
+    in srgb,
+    currentColor var(--readability-normal),
+    #f4f3eb var(--readability-mix)
+  );
+  -webkit-text-stroke: calc(0.9px * var(--readability-strength)) #101915;
+}
+@supports not (paint-order: stroke fill) {
+  :root[data-readability="progressive"] {
+    -webkit-text-stroke: 0;
+    text-shadow:
+      -1px -1px 0 var(--readability-edge),
+      0 calc(-1px * var(--readability-strength)) 0 var(--readability-edge),
+      1px -1px 0 var(--readability-edge),
+      -1px 0 0 var(--readability-edge),
+      1px 0 0 var(--readability-edge),
+      -1px 1px 0 var(--readability-edge),
+      0 calc(1px * var(--readability-strength)) 0 var(--readability-edge),
+      1px 1px 0 var(--readability-edge);
+  }
+}
