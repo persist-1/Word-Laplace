@@ -149,7 +149,7 @@ try {
   await app.evaluate(({ BrowserWindow }) =>
     BrowserWindow.getAllWindows()[0].setSize(1120, 630),
   );
-  await page.getByRole("button", { name: "开始学习", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
   await page.getByLabel("新词数量", { exact: true }).fill("1");
   await page.getByLabel("复习数量", { exact: true }).fill("0");
   await page.screenshot({
@@ -244,7 +244,7 @@ try {
     await blocked;
     await route.abort().catch(() => {});
   });
-  await page.getByRole("button", { name: "开始学习", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
   await page
     .getByRole("dialog")
     .getByRole("button", { name: "开始学习", exact: true })
@@ -264,7 +264,7 @@ try {
     .fill("日常英语");
   await page.getByRole("option", { name: "日常英语", exact: true }).click();
   await page.route("**/data/Daliy_Words.json", (route) => route.abort());
-  await page.getByRole("button", { name: "开始学习", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
   await page
     .getByRole("dialog")
     .getByRole("button", { name: "开始学习", exact: true })

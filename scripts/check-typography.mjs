@@ -130,12 +130,14 @@ async function layout() {
 try {
   await launch();
   const initial = await saved();
-  assert.equal(initial.windowAppearance.main.chineseFont, "system");
-  assert.equal(initial.windowAppearance.mini.chineseFont, "system");
-  fontEvidence.system = await fonts(page);
-  await shot("01-system-library");
+  assert.equal(initial.windowAppearance.main.chineseFont, "zhuque");
+  assert.equal(initial.windowAppearance.mini.chineseFont, "zhuque");
+  fontEvidence.zhuque = await fonts(page);
+  await shot("01-zhuque-library");
   await settings();
   await layout();
+  await choose("系统黑体");
+  fontEvidence.system = await fonts(page);
   await shot("02-font-controls-system");
   await choose("朱雀仿宋");
   await page.waitForFunction(
@@ -153,7 +155,7 @@ try {
   const beforeMini = await saved();
   for (const field of ["progress", "records", "session"])
     assert.deepEqual(beforeMini[field], initial[field]);
-  assert.equal(beforeMini.windowAppearance.mini.chineseFont, "system");
+  assert.equal(beforeMini.windowAppearance.mini.chineseFont, "zhuque");
   await shot("03-font-controls-zhuque");
   const miniReady = app.waitForEvent("window");
   await page.evaluate(() => window.desktop.command("mini"));
@@ -161,19 +163,15 @@ try {
   await mini.locator(".mini-shell").waitFor();
   assert.equal(
     await mini.locator("html").getAttribute("data-chinese-font"),
-    "system",
+    "zhuque",
   );
   await page.getByRole("tab", { name: "小窗口", exact: true }).click();
-  await choose("朱雀仿宋");
-  await mini.waitForFunction(
-    () => document.documentElement.dataset.chineseFont === "zhuque",
-  );
   fontEvidence.mini = await fonts(mini);
   assert.ok(
     fontEvidence.mini.han.some((font) => /zhuque/i.test(font.familyName)),
   );
   await shot("04-mini-zhuque", mini);
-  await page.getByRole("button", { name: "开始学习", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
   const start = page.getByRole("dialog", { name: "开始一轮学习", exact: true });
   await start.getByLabel("新词数量", { exact: true }).fill("1");
   await start.getByLabel("复习数量", { exact: true }).fill("0");

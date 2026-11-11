@@ -237,7 +237,7 @@ try {
   );
   await shot("08-themes-light-dark");
   await page.getByRole("button", { name: "词库管理", exact: true }).click();
-  await page.getByRole("button", { name: "开始学习", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
   await page.getByLabel("新词数量", { exact: true }).fill("1");
   await page.getByLabel("复习数量", { exact: true }).fill("0");
   const opened = app.waitForEvent("window");

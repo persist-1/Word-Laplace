@@ -165,6 +165,34 @@ try {
   assert.equal(effects.stroke, "0.18px");
   assert.notEqual(effects.color, "rgba(0, 0, 0, 0)");
   assert.match(effects.animations, /word-halo/);
+  const wave = await row("Aqua")
+    .locator(".word-text")
+    .evaluate((el) => {
+      const glyphs = [...el.querySelectorAll(".ripple-glyph")];
+      const baseline = glyphs.map((node) => node.offsetTop);
+      for (const animation of el.getAnimations({ subtree: true })) {
+        animation.pause();
+        animation.currentTime = 192;
+      }
+      const rises = glyphs.map(
+        (node) => new DOMMatrix(getComputedStyle(node).transform).m42,
+      );
+      const halo = el
+        .getAnimations()
+        .find((animation) => animation.animationName === "word-halo");
+      halo.currentTime = 1400; // Third row starts 1.4s into each cycle.
+      const rest = getComputedStyle(el).textShadow;
+      halo.currentTime = 1400 + 392;
+      const flash = getComputedStyle(el).textShadow;
+      for (const animation of el.getAnimations({ subtree: true }))
+        animation.play();
+      return { text: el.innerText, baseline, rises, rest, flash };
+    });
+  assert.equal(wave.text, "Aqua");
+  assert.equal(new Set(wave.baseline).size, 1);
+  assert.ok(wave.rises[0] < wave.rises[1] && wave.rises[1] < wave.rises[2]);
+  assert.notEqual(wave.rest, wave.flash);
+  assert.match(wave.flash, /0px 0px 8px/);
   const animation = await row("Apple")
     .locator(".word-text")
     .evaluate((el) => {
@@ -184,24 +212,35 @@ try {
       "word-reviewed",
     ),
   );
-  const before = await row("Aqua")
-    .locator(".word-text")
-    .evaluate(
-      (el) =>
-        getComputedStyle(el.querySelector(".type-glint"), "::before")
-          .backgroundPosition,
-    );
-  await page.waitForTimeout(250);
-  assert.notEqual(
-    await row("Aqua")
-      .locator(".word-text")
-      .evaluate(
-        (el) =>
-          getComputedStyle(el.querySelector(".type-glint"), "::before")
-            .backgroundPosition,
-      ),
-    before,
-  );
+  const aqua = row("Aqua").locator(".word-text");
+  for (const peak of [false, true]) {
+    await aqua.evaluate((el, peak) => {
+      for (const animation of el.getAnimations({ subtree: true })) {
+        animation.pause();
+        animation.currentTime =
+          animation.animationName === "word-halo"
+            ? 1400 + (peak ? 392 : 0)
+            : peak
+              ? 192
+              : 0;
+      }
+    }, peak);
+    const word = await aqua.boundingBox();
+    await page.screenshot({
+      path: path.join(out, peak ? "11-halo-peak.png" : "11-halo-rest.png"),
+      clip: {
+        x: word.x - 10,
+        y: word.y - 8,
+        width: word.width + 20,
+        height: word.height + 16,
+      },
+      scale: "device",
+    });
+  }
+  await aqua.evaluate((el) => {
+    for (const animation of el.getAnimations({ subtree: true }))
+      animation.play();
+  });
   await shot("01-word-states-light");
   for (const theme of [
     "default",
@@ -272,7 +311,7 @@ try {
   resetTheme.windowAppearance.main.theme = "default";
   await push(resetTheme);
   checks.push(
-    "卡片与行式统计均显示累计复习5次，实色数字叠加1.6秒流光，五主题轻描边随主色变化，复习词保留风痕且字形稳定",
+    "卡片与行式统计均显示累计复习5次，数字和已学词每1.6秒逐字起伏并叠加流光，六主题描边和闪烁光晕随主题色变化，复习词保留风痕",
   );
   await row("Amber")
     .getByRole("button", { name: "标熟Amber", exact: true })
@@ -382,6 +421,8 @@ try {
   assert.equal(
     await card
       .locator('[data-stat="reviewed"]')
+      .locator(".ripple-glyph")
+      .first()
       .evaluate((el) => getComputedStyle(el).animationName),
     "none",
   );
@@ -423,7 +464,7 @@ try {
   await page.getByRole("heading", { name: "词库", exact: true }).waitFor();
   checks.push("深色/大字号/最小窗口实际渲染，减少动态效果，等待及读取失败状态");
   // Start an actual learning task and mark a pending word while it is active.
-  await page.getByRole("button", { name: "开始学习", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
   const start = page.getByRole("dialog", { name: "开始一轮学习", exact: true });
   await start.getByLabel("新词数量").fill("1");
   await start.getByLabel("复习数量").fill("1");

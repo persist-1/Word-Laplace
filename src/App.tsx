@@ -11,10 +11,10 @@ import { ActionContext, type Actions } from "./context";
 import Library, { BookDialog, Cover } from "./Library";
 import { RecordDialog, displayRecords } from "./Records";
 import Mini from "./Mini";
+import MiniFrame from "./MiniFrame";
 import { createSession, type Book, type RecordItem } from "./model";
 import {
   beginSession,
-  endLearning,
   getState,
   loadWords,
   openMini,
@@ -159,16 +159,15 @@ export default function App() {
   ) : null;
   if (isMini)
     return (
-      <>
+      <MiniFrame>
         <Mini />
         {saveNotice}
-      </>
+      </MiniFrame>
     );
   const selected = s.books.find((b) => b.id === s.selected) || s.books[0];
-  const activeLearning =
-    s.session?.mode === "learn" && s.session.phase !== "done"
-      ? s.session
-      : null;
+  const activeTask = s.session?.phase !== "done" ? s.session : null;
+  const activeLearning = activeTask?.mode === "learn" ? activeTask : null;
+  const taskName = activeTask?.mode === "test" ? "测试" : "学习";
   return (
     <ActionContext value={actions}>
       <div className={`app-shell ${s.collapsed ? "sidebar-collapsed" : ""}`}>
@@ -189,23 +188,12 @@ export default function App() {
                 onClick={() => start("test")}
               >
                 <Icon name="test" size={15} />
-                测试
+                {activeTask?.mode === "test" ? "继续测试" : "测试"}
               </button>
               <button className="button primary" onClick={() => start("learn")}>
                 <Icon name="play" size={14} />
-                {activeLearning ? "继续学习" : "开始学习"}
+                {activeLearning ? "继续学习" : "学习"}
               </button>
-              {activeLearning ? (
-                <button
-                  className="button secondary"
-                  onClick={() => {
-                    if (endLearning(activeLearning.id))
-                      notify("本轮学习已结束");
-                  }}
-                >
-                  结束学习
-                </button>
-              ) : null}
             </div>
             <Select
               className="current-book-select"
@@ -255,14 +243,25 @@ export default function App() {
               </nav>
             </div>
             <div className="sidebar-bottom">
-              {s.session && s.session.phase !== "done" ? (
-                <button className="ongoing-task" onClick={openMini}>
-                  <span className="pulse-dot" />
-                  <span>
-                    <strong>任务进行中</strong>
-                    <small>{s.session.bookName}</small>
+              {activeTask ? (
+                <button
+                  className="ongoing-task"
+                  aria-label={taskName + "进行中，打开小窗口"}
+                  title={taskName + "进行中 · " + activeTask.bookName}
+                  onClick={openMini}
+                >
+                  <Icon
+                    name={activeTask.mode === "test" ? "test" : "play"}
+                    size={16}
+                  />
+                  <span className="ongoing-task-copy">
+                    <strong>{taskName}</strong>
+                    <span className="ongoing-task-status">进行中</span>
+                    <small>{activeTask.bookName}</small>
                   </span>
-                  <Icon name="arrow" size={15} />
+                  <span className="ongoing-task-arrow">
+                    <Icon name="arrow" size={15} />
+                  </span>
                 </button>
               ) : null}
               <button

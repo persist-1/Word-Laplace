@@ -1,4 +1,10 @@
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 const paths: Record<string, ReactNode> = {
   import: (
     <>
@@ -266,6 +272,25 @@ export function Modal({
   );
 }
 export const number = (n: number) => new Intl.NumberFormat("en-US").format(n);
+const graphemes = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+export function ShimmerText({ text }: { text: string }) {
+  const characters = [...graphemes.segment(text)];
+  const step = Math.min(55, 1000 / Math.max(1, characters.length - 1));
+  return characters.map(({ segment, index }, i) =>
+    /^\s$/u.test(segment) ? (
+      segment
+    ) : (
+      <span
+        key={index}
+        className="ripple-glyph"
+        style={{ "--ripple-delay": i * step + "ms" } as CSSProperties}
+      >
+        {segment}
+        <span className="type-glint" aria-hidden="true" data-text={segment} />
+      </span>
+    ),
+  );
+}
 export function ShimmerNumber({
   value,
   kind,
@@ -276,8 +301,7 @@ export function ShimmerNumber({
   const text = number(value);
   return (
     <strong className="stat-number shimmer-number" data-stat={kind}>
-      {text}
-      <span className="type-glint" aria-hidden="true" data-text={text} />
+      <ShimmerText text={text} />
     </strong>
   );
 }

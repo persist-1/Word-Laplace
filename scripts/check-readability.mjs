@@ -277,7 +277,7 @@ try {
   assert.equal((await saved()).windowAppearance.mini.opacity, 1);
   await shot("01-harbor-normal-theme-low-alpha");
   const opened = app.waitForEvent("window");
-  await page.getByRole("button", { name: "开始学习", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
   const start = page.getByRole("dialog", { name: "开始一轮学习", exact: true });
   await start.getByLabel("新词数量").fill("1");
   await start.getByLabel("复习数量").fill("0");
@@ -495,7 +495,7 @@ try {
   await native("04-settings-white", mainId);
   await page.getByRole("combobox", { name: "中文字体", exact: true }).click();
   await native("05-dropdown-white", mainId);
-  await page.keyboard.press("Escape");
+  await page.getByRole("option", { name: "系统黑体", exact: true }).click();
   await page.evaluate(() => {
     window.originalFontLoad = document.fonts.load.bind(document.fonts);
     document.fonts.load = () =>

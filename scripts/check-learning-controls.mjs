@@ -83,7 +83,7 @@ async function launch() {
 }
 async function start(mode, fresh = 0, review = 0, all = false) {
   const opened = mini ? null : app.waitForEvent("window");
-  await button(page, mode === "learn" ? "开始学习" : "测试").click();
+  await button(page, mode === "learn" ? "学习" : "测试").click();
   const dialog = page.getByRole("dialog", {
     name: mode === "learn" ? "开始一轮学习" : "开始独立测试",
   });
@@ -161,12 +161,9 @@ const strength = (target) =>
 try {
   await launch();
   await start("learn", 3, 2);
-  const endMain = button(page, "结束学习"),
-    endMini = button(mini, "结束学习");
-  const nextButton = await button(page, "继续学习").evaluate((el) =>
-    el.nextElementSibling.textContent.trim(),
-  );
-  assert.equal(nextButton, "结束学习");
+  const endMini = button(mini, "结束学习");
+  await button(page, "继续学习").waitFor();
+  assert.equal(await button(page, "结束学习").count(), 0);
   assert.equal(
     await endMini.evaluate((el) =>
       el.nextElementSibling.getAttribute("aria-label"),
@@ -203,7 +200,7 @@ try {
       "true",
     );
   await button(page, "关闭弹窗").click();
-  await endMain.click();
+  await endMini.click();
   await mini.getByRole("heading", { name: "本轮学习已结束" }).waitFor();
   const ended = await until((s) => s.session.phase === "done");
   assert.equal(ended.records.length, 1);
@@ -222,7 +219,7 @@ try {
   await shot(page, "03-early-record");
   await button(page, "关闭弹窗").click();
   checks.push(
-    "小窗新词与复习标熟立即剔除，词库同步；主窗提前结算保留学习阶段、原计划、已完成与跳过",
+    "小窗新词与复习标熟立即剔除，词库同步；小窗提前结算保留学习阶段、原计划、已完成与跳过",
   );
 
   await start("learn", 2);
@@ -281,7 +278,7 @@ try {
         app = null;
         await launch();
         const opened = app.waitForEvent("window");
-        await button(page, "测试").click();
+        await button(page, "继续测试").click();
         mini = await opened;
         mini.on("pageerror", (error) => errors.push(error.message));
         assert.deepEqual((await question()).options, current.options);
@@ -370,6 +367,7 @@ try {
   const opened = app.waitForEvent("window");
   await page.evaluate(() => window.desktop.command("mini"));
   mini = await opened;
+  await mini.locator(".mini-shell").waitFor();
   await mini.evaluate((id) => {
     const original = window.fetch.bind(window);
     window.fetch = (input, ...rest) =>
@@ -383,8 +381,19 @@ try {
         : original(input, ...rest);
   }, builtin.id);
   await button(page, "选择" + builtin.name).click();
+  await until((s) => s.selected === builtin.id);
   await start("test", 0, 0, true);
   await mini.getByText("正在准备选项", { exact: true }).waitFor();
+  await app.evaluate(({ BrowserWindow }) => {
+    const window = BrowserWindow.getAllWindows().find((win) =>
+      win.webContents.getURL().endsWith("#mini"),
+    );
+    const { x, y } = window.getBounds();
+    window.setBounds({ x, y, width: 350, height: 150 });
+  });
+  await mini.waitForFunction(() => innerWidth === 350, undefined, {
+    timeout: 7000,
+  });
   await shot(mini, "06-options-waiting");
   await mini.evaluate(() => window.rejectChoiceLoad());
   await mini.getByRole("alert").filter({ hasText: "词库读取失败" }).waitFor();

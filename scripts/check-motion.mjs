@@ -80,13 +80,13 @@ try {
       theme: "lake",
       opacity: 0.65,
       fontSize: "medium",
-      chineseFont: "system",
+      chineseFont: "zhuque",
     },
     mini: {
       theme: "lake",
       opacity: 0.65,
       fontSize: "medium",
-      chineseFont: "system",
+      chineseFont: "zhuque",
     },
   });
   assert.deepEqual(migrated.records, initial.records);
@@ -119,13 +119,13 @@ try {
       theme: "gilded",
       opacity: 0.8,
       fontSize: "medium",
-      chineseFont: "system",
+      chineseFont: "zhuque",
     },
     mini: {
       theme: "lake",
       opacity: 0.5,
       fontSize: "medium",
-      chineseFont: "system",
+      chineseFont: "zhuque",
     },
   });
   assert.equal(await page.locator("html").getAttribute("data-theme"), "gilded");
@@ -211,7 +211,7 @@ try {
   );
 
   await page.getByRole("button", { name: "词库管理", exact: true }).click();
-  await page.getByRole("button", { name: "开始学习", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
   await page.getByLabel("新词数量", { exact: true }).fill("2");
   await page.getByLabel("复习数量", { exact: true }).fill("0");
   const opened = app.waitForEvent("window");

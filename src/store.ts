@@ -17,6 +17,7 @@ import {
   themes,
   fontSizes,
   chineseFonts,
+  defaultChineseFont,
   type WindowAppearance,
   type LearningMotion,
 } from "./preferences";
@@ -72,13 +73,13 @@ const defaults: State = {
       theme: "default",
       opacity: 1,
       fontSize: "medium",
-      chineseFont: "system",
+      chineseFont: defaultChineseFont,
     },
     mini: {
       theme: "default",
       opacity: 1,
       fontSize: "medium",
-      chineseFont: "system",
+      chineseFont: defaultChineseFont,
     },
   },
   learningMotion: { transition: "fade", answer: "glow" },
@@ -133,7 +134,7 @@ function normalize(saved: State): State {
         fontSizes.find((item) => item.id === value?.fontSize)?.id ?? "medium",
       chineseFont:
         chineseFonts.find((item) => item.id === value?.chineseFont)?.id ??
-        "system",
+        defaultChineseFont,
       opacity: Number.isFinite(opacity)
         ? Math.max(0.05, Math.min(1, opacity))
         : 1,
@@ -188,18 +189,21 @@ const emit = () => {
   listeners.forEach((f) => f());
 };
 export async function bootstrap() {
-  try {
-    const saved = window.desktop
-      ? await window.desktop.load()
-      : JSON.parse(localStorage.getItem(KEY) || "null");
-    if (saved?.version === 1) state = normalize(saved);
-  } catch {
-    state = defaults;
-  }
-  window.desktop?.onState((s) => {
+  const desktop = window.desktop;
+  let receivedUpdate = false;
+  desktop?.onState((s) => {
+    receivedUpdate = true;
     state = normalize(s);
     emit();
   });
+  try {
+    const saved = desktop
+      ? await desktop.load()
+      : JSON.parse(localStorage.getItem(KEY) || "null");
+    if (!receivedUpdate && saved?.version === 1) state = normalize(saved);
+  } catch {
+    if (!receivedUpdate) state = defaults;
+  }
   window.addEventListener("storage", (e) => {
     if (e.key === KEY && e.newValue) {
       state = normalize(JSON.parse(e.newValue));
@@ -207,8 +211,10 @@ export async function bootstrap() {
     }
   });
   syncAppearance();
-  if (window.desktop)
-    await window.desktop
+  // The main window persists the initial migration. Opening the mini window
+  // must not write back a snapshot taken before a simultaneous task change.
+  if (desktop && location.hash !== "#mini" && !receivedUpdate)
+    await desktop
       .save(state)
       .catch(() => window.dispatchEvent(new CustomEvent("save-error")));
 }

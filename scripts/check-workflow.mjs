@@ -104,7 +104,7 @@ async function start(mode, fresh = 2, review = 0) {
   await page.getByRole("button", { name: "词库管理", exact: true }).click();
   await page
     .getByRole("button", {
-      name: mode === "learn" ? "开始学习" : "测试",
+      name: mode === "learn" ? "学习" : "测试",
       exact: true,
     })
     .click();

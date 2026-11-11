@@ -107,6 +107,7 @@ export default function Mini() {
     s.session?.mode === "learn" && s.session.phase !== "done"
       ? s.session
       : null;
+  const activeTest = s.session?.mode === "test" && s.session.phase !== "done";
   const endedLearning =
     s.session?.mode === "learn" &&
     s.session.phase === "done" &&
@@ -409,9 +410,14 @@ export default function Mini() {
   }
   function endTest() {
     const current = getState().session;
-    if (current?.mode !== "test" || current.phase === "done" || reaction)
+    if (
+      current?.mode !== "test" ||
+      current.id !== session?.id ||
+      current.phase === "done"
+    )
       return;
     const record = finishRecord(current);
+    setReaction(null);
     update((x) => ({
       ...x,
       session: { ...current, phase: "done" },
@@ -478,12 +484,14 @@ export default function Mini() {
                   : "选择对应词汇"}
             </span>
           ) : null}
-          {activeLearning ? (
+          {activeLearning || activeTest ? (
             <button
-              className="button secondary mini-end-learning"
-              onClick={() => endLearning(activeLearning.id)}
+              className="button secondary mini-end-task"
+              onClick={() =>
+                activeLearning ? endLearning(activeLearning.id) : endTest()
+              }
             >
-              结束学习
+              {activeLearning ? "结束学习" : "结束测试"}
             </button>
           ) : null}
           <IconButton
@@ -617,11 +625,7 @@ export default function Mini() {
                 </>
               )}
             </span>
-            {session.mode === "test" ? (
-              <button aria-disabled={Boolean(reaction)} onClick={endTest}>
-                结束测试
-              </button>
-            ) : (
+            {session.mode === "learn" && (
               <span>
                 {isQuiz ? (
                   "两个方向各答对一次"

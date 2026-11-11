@@ -68,7 +68,7 @@ async function noHorizontalOverflow(target = page) {
 async function header() {
   const title = page.locator(".titlebar");
   assert.equal(
-    await title.getByRole("button", { name: /开始学习|继续学习/ }).count(),
+    await title.getByRole("button", { name: /^(继续)?学习$/ }).count(),
     1,
   );
   assert.equal(
@@ -222,7 +222,7 @@ try {
   await noHorizontalOverflow();
   await settings();
   const opened = app.waitForEvent("window");
-  await page.getByRole("button", { name: "开始学习", exact: true }).click();
+  await page.getByRole("button", { name: "学习", exact: true }).click();
   await page.getByLabel("新词数量", { exact: true }).fill("2");
   await page.getByLabel("复习数量", { exact: true }).fill("0");
   await page

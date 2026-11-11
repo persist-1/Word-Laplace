@@ -23,6 +23,7 @@ import {
   Modal,
   PageTitle,
   ShimmerNumber,
+  ShimmerText,
   number,
 } from "./ui";
 import { useActions } from "./context";
@@ -768,14 +769,11 @@ export function BookDialog({
                               <strong
                                 className={`word-text ${learned ? "word-learned" : ""} ${s.progress[w.id]?.mastered ? "word-mastered" : ""} ${reviews > 0 ? "word-reviewed" : ""}`}
                               >
-                                {w.text}
                                 {learned ? (
-                                  <span
-                                    className="type-glint"
-                                    aria-hidden="true"
-                                    data-text={w.text}
-                                  />
-                                ) : null}
+                                  <ShimmerText text={w.text} />
+                                ) : (
+                                  w.text
+                                )}
                               </strong>
                               <small>{w.phone}</small>
                               {learned || s.progress[w.id]?.mastered ? (

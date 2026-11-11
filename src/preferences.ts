@@ -40,6 +40,7 @@ export const chineseFonts = [
   { id: "system", name: "系统黑体" },
   { id: "zhuque", name: "朱雀仿宋" },
 ] as const;
+export const defaultChineseFont = "zhuque";
 export type WindowAppearance = {
   theme: ThemeId;
   opacity: number;

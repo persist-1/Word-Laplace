@@ -13,6 +13,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const { readState, writeState } = require("./state-file.cjs");
+const miniSize = require("../shared/mini-window.json");
 const root = path.resolve(__dirname, "..");
 const appDirectory = app.isPackaged ? path.dirname(process.execPath) : root;
 const checkId = process.argv
@@ -57,6 +58,7 @@ if (!state && !app.isPackaged && process.env.LAPACE_TEST_SEED === "1")
   state = require("../tests/fixtures/state.cjs")();
 const iconPath = path.join(root, "dist/app-icon.png");
 let main, mini, tray;
+let miniResize;
 let quitting = false;
 app.on("second-instance", () => {
   if (!app.isReady()) {
@@ -116,12 +118,62 @@ function showMain() {
     main.focus();
   }
 }
+function miniResizeOrigin(corner) {
+  const bounds = mini.getBounds();
+  const area = screen.getDisplayMatching(bounds).workArea;
+  const sx = corner.endsWith("e") ? 1 : -1;
+  const sy = corner.startsWith("s") ? 1 : -1;
+  const x = bounds.x + (sx < 0 ? bounds.width : 0);
+  const y = bounds.y + (sy < 0 ? bounds.height : 0);
+  return {
+    sx,
+    sy,
+    x,
+    y,
+    scale: bounds.width / miniSize.width,
+    max: Math.min(
+      miniSize.maxScale,
+      (sx > 0 ? area.x + area.width - x : x - area.x) / miniSize.width,
+      (sy > 0 ? area.y + area.height - y : y - area.y) / miniSize.height,
+    ),
+  };
+}
+function resizeMini(origin, scale) {
+  // Each step is 7 × 3 DIPs, so both dimensions always retain the same ratio.
+  const unit = Math.max(
+    Math.round(miniSize.minScale * 80),
+    Math.min(Math.floor(origin.max * 80), Math.round(scale * 80)),
+  );
+  const width = unit * 7;
+  const height = unit * 3;
+  const x = origin.x - (origin.sx < 0 ? width : 0);
+  const y = origin.y - (origin.sy < 0 ? height : 0);
+  const current = mini.getBounds();
+  if (
+    current.width !== width ||
+    current.height !== height ||
+    current.x !== x ||
+    current.y !== y
+  )
+    mini.setBounds({ x, y, width, height });
+}
+function dragMini() {
+  if (!miniResize) return;
+  const point = screen.getCursorScreenPoint();
+  const dx = (point.x - miniResize.point.x) * miniResize.sx;
+  const dy = (point.y - miniResize.point.y) * miniResize.sy;
+  const { width, height } = miniSize;
+  resizeMini(
+    miniResize,
+    miniResize.scale + (dx * width + dy * height) / (width ** 2 + height ** 2),
+  );
+}
 function openMini() {
   if (!mini || mini.isDestroyed()) {
     const bounds = screen.getPrimaryDisplay().workArea;
     mini = new BrowserWindow({
-      width: 560,
-      height: 240,
+      width: miniSize.width,
+      height: miniSize.height,
       x: Math.max(bounds.x, bounds.x + bounds.width - 600),
       y: Math.max(bounds.y, bounds.y + bounds.height - 290),
       frame: false,
@@ -139,6 +191,10 @@ function openMini() {
       },
     });
     setPinned(mini, pins().mini);
+    for (const event of ["blur", "hide", "minimize", "closed"])
+      mini.on(event, () => {
+        miniResize = null;
+      });
     keepInTray(mini);
     mini.once("ready-to-show", () => mini.show());
     load(mini, "#mini");
@@ -305,6 +361,34 @@ ipcMain.handle("state:save", (event, value) => {
       win.webContents.send("state:update", state);
 });
 ipcMain.handle("window:command", (event, name, value) => {
+  if (typeof name === "string" && name.startsWith("mini-resize-")) {
+    if (
+      !mini ||
+      mini.isDestroyed() ||
+      event.sender !== mini.webContents ||
+      !mini.isVisible() ||
+      mini.isMinimized()
+    )
+      return;
+    if (
+      name === "mini-resize-start" &&
+      ["se", "sw", "ne", "nw"].includes(value)
+    )
+      miniResize = {
+        ...miniResizeOrigin(value),
+        point: screen.getCursorScreenPoint(),
+      };
+    if (name === "mini-resize-move" || name === "mini-resize-end") dragMini();
+    if (name === "mini-resize-end" || name === "mini-resize-cancel")
+      miniResize = null;
+    if (name === "mini-resize-step" && [-1, 0, 1].includes(value)) {
+      const origin = ["se", "sw", "ne", "nw"]
+        .map(miniResizeOrigin)
+        .reduce((best, item) => (item.max > best.max ? item : best));
+      resizeMini(origin, value === 0 ? 1 : origin.scale + value * 0.05);
+    }
+    return;
+  }
   if (name === "mini") openMini();
   if (name === "minimize")
     BrowserWindow.fromWebContents(event.sender)?.minimize();

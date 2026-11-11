@@ -116,13 +116,14 @@
 }
 :root[data-readability="progressive"] .word-table td .word-text {
   -webkit-text-stroke: var(--readability-width) #101915;
+}
+:root[data-readability="progressive"]
+  .word-table
+  td
+  .word-text:not(.word-mastered) {
   text-shadow:
     0 calc(1px * var(--readability-strength)) 0 var(--readability-edge),
     0 0 calc(2px * var(--readability-strength)) var(--readability-edge);
-  animation: none;
-}
-:root[data-readability="progressive"] .type-glint {
-  opacity: calc(1 - 0.78 * var(--readability-strength));
 }
 :root[data-readability="progressive"] .word-reviewed::after {
   filter: opacity(calc(1 - 0.4 * var(--readability-strength)));
@@ -136,68 +137,6 @@
     var(--primary) var(--readability-normal),
     #101915 var(--readability-mix)
   );
-  animation: word-halo 3.2s ease-in-out infinite;
-}
-@keyframes word-halo {
-  0%,
-  100% {
-    text-shadow:
-      0 0 1px
-        color-mix(
-          in srgb,
-          var(--primary) calc(15% * (1 - var(--readability-strength))),
-          transparent
-        ),
-      0 0 3px
-        color-mix(
-          in srgb,
-          var(--primary) calc(12% * (1 - var(--readability-strength))),
-          transparent
-        ),
-      0 calc(1px * var(--readability-strength)) 0 var(--readability-edge),
-      0 0 calc(2px * var(--readability-strength)) var(--readability-edge);
-    filter: drop-shadow(
-      0 0 0.6px
-        color-mix(
-          in srgb,
-          var(--theme-accent, #8e9e7e) var(--readability-mix),
-          transparent
-        )
-    );
-  }
-  50% {
-    text-shadow:
-      0 0 1px
-        color-mix(
-          in srgb,
-          var(--primary) calc(22% * (1 - var(--readability-strength))),
-          transparent
-        ),
-      0 0 3px
-        color-mix(
-          in srgb,
-          var(--primary) calc(18% * (1 - var(--readability-strength))),
-          transparent
-        ),
-      0 calc(1px * var(--readability-strength)) 0 var(--readability-edge),
-      0 0 calc(2px * var(--readability-strength)) var(--readability-edge);
-    filter: drop-shadow(
-      0 0 1.2px
-        color-mix(
-          in srgb,
-          var(--theme-accent, #8e9e7e) var(--readability-mix),
-          transparent
-        )
-    );
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  :root[data-readability="progressive"]
-    .word-table
-    td
-    .word-text.word-mastered {
-    animation: none;
-  }
 }
 :root[data-readability="progressive"] :is(input, textarea)::placeholder {
   color: var(--muted-foreground);
@@ -321,7 +260,7 @@
     rgb(20 31 25 / 72%) var(--readability-mix)
   );
 }
-:root[data-readability="progressive"] .primary:hover {
+:root[data-readability="progressive"] :is(.primary, .rate-button.rate-3):hover {
   --readability-hover-base: var(--theme-primary-hover, #3b3e37);
 }
 :root[data-readability="progressive"] .select-option.highlighted {
