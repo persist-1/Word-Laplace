@@ -29,7 +29,9 @@ export type Answer = {
   ms: number;
 };
 export type Question = { word: Word; direction: Direction };
+export type ChoiceOffer = { wordId: string; turn: number; options: string[] };
 export type Session = {
+  offers?: Partial<Record<Direction, ChoiceOffer>>;
   excluded?: string[];
   id: string;
   bookId: string;
@@ -131,12 +133,7 @@ export function createSession(
       : [];
   const testWords = scope === "已学词汇" ? known : words;
   const ordered =
-    order === "乱序测试"
-      ? testWords
-          .map((word) => ({ word, rank: Math.random() }))
-          .toSorted((a, b) => a.rank - b.rank)
-          .map((x) => x.word)
-      : testWords;
+    mode === "test" && order === "乱序测试" ? shuffle(testWords) : testWords;
   return {
     id: crypto.randomUUID(),
     bookId: book.id,
@@ -284,6 +281,7 @@ export function answerQuestion(s: Session, answer: Answer): Session {
     s.mode === "learn" && answer.result !== "correct" ? [...rest, q] : rest;
   return {
     ...s,
+    offers: undefined,
     questions,
     answers: [...s.answers, answer],
     phase: questions.length === 0 ? "done" : s.phase,
@@ -343,14 +341,94 @@ export function finishRecord(s: Session): RecordItem {
 export function stopRecord(session: Session, reason: string): RecordItem {
   return { ...finishRecord(session), status: "已中止", reason };
 }
-export function choicesFor(q: Question, words: Word[]): string[] {
-  const get = (w: Word) => (q.direction === "foreign" ? w.meaning : w.text);
-  const right = get(q.word);
-  const values = [...new Set(words.map(get).filter((x) => x !== right))].slice(
-    (q.word.text.length * 7) % Math.max(1, words.length - 4),
+function shuffle<T>(items: readonly T[], random = Math.random): T[] {
+  const result = [...items];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+
+const choiceKey = (value: string) =>
+  value.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
+const recentChoiceLimit = 24;
+export type ChoicePool = Record<
+  Direction,
+  { prompt: string; label: string; key: string }[]
+>;
+export function buildChoicePool(words: Word[]): ChoicePool {
+  return {
+    foreign: words.map((w) => ({
+      prompt: choiceKey(w.text),
+      label: w.meaning,
+      key: choiceKey(w.meaning),
+    })),
+    chinese: words.map((w) => ({
+      prompt: choiceKey(w.meaning),
+      label: w.text,
+      key: choiceKey(w.text),
+    })),
+  };
+}
+
+export function choicesFor(
+  q: Question,
+  pool: ChoicePool,
+  history: readonly string[][],
+  random = Math.random,
+): string[] {
+  const foreign = q.direction === "foreign";
+  const right = foreign ? q.word.meaning : q.word.text;
+  const prompt = choiceKey(foreign ? q.word.text : q.word.meaning);
+  const candidates = pool[q.direction];
+  // Another entry for the same prompt can have a valid alternative answer.
+  const used = new Set(["", choiceKey(right)]);
+  for (const candidate of candidates)
+    if (candidate.prompt === prompt) used.add(candidate.key);
+  const lastSeen = new Map<string, number>();
+  history.forEach((offer, i) =>
+    offer.forEach((key) => lastSeen.set(key, i + 1)),
   );
-  const choices = [right, ...values.slice(0, 2)];
-  while (choices.length < 3) choices.push(`选项 ${choices.length + 1}`);
-  const shift = q.word.text.length % 3;
-  return [...choices.slice(shift), ...choices.slice(0, shift)];
+  const buckets = Array.from(
+    { length: history.length + 1 },
+    () => [] as string[],
+  );
+  for (const { key, label } of candidates) {
+    if (used.has(key)) continue;
+    used.add(key);
+    buckets[lastSeen.get(key) ?? 0].push(label);
+  }
+  const choices = [right];
+  // Prefer unseen options; when a small pool runs out, reuse the oldest first.
+  for (const bucket of buckets) {
+    while (bucket.length && choices.length < 3) {
+      const i = Math.floor(random() * bucket.length);
+      choices.push(bucket[i]);
+      bucket[i] = bucket[bucket.length - 1];
+      bucket.pop();
+    }
+    if (choices.length === 3) break;
+  }
+  return shuffle(choices, random);
+}
+
+export function rememberChoices(
+  history: readonly string[][],
+  options: string[],
+): string[][] {
+  return [...history.slice(1 - recentChoiceLimit), options.map(choiceKey)];
+}
+
+export function offeredChoices(session: Session): string[] | undefined {
+  const question = session.questions[0];
+  if (session.phase !== "quiz" || !question) return;
+  const direction =
+    session.mode === "test" ? session.direction : question.direction;
+  const offer = session.offers?.[direction];
+  if (
+    offer?.wordId === question.word.id &&
+    offer.turn === session.answers.length
+  )
+    return offer.options;
 }

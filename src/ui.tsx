@@ -195,6 +195,33 @@ export function IconButton({
     </button>
   );
 }
+export function MasteryButton({
+  word,
+  mastered,
+  onClick,
+}: {
+  word: string;
+  mastered: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      className="word-mastery-toggle"
+      aria-label={`${mastered ? "取消标熟" : "标熟"}${word}`}
+      aria-pressed={mastered}
+      title={
+        mastered
+          ? "取消标熟，后续可重新安排学习或复习"
+          : "标熟后不再安排学习或复习，仍可测试"
+      }
+      onClick={onClick}
+    >
+      <Icon name="check" size={12} />
+      {mastered ? "已标熟" : "标熟"}
+    </button>
+  );
+}
 export function Modal({
   title,
   children,

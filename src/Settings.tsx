@@ -233,29 +233,54 @@ export default function Settings({
             {windowTab !== "通用" ? (
               <>
                 <section>
-                  <div className="setting-row">
+                  <div className="setting-row opacity-setting-row">
                     <div>
                       <strong>窗口透明度</strong>
                       <small>仅背景与组件底色，文字保持清晰</small>
                     </div>
-                    <div className="range-control">
-                      <input
-                        aria-label="窗口透明度"
-                        type="range"
-                        min=".05"
-                        max="1"
-                        step=".05"
-                        value={appearance.opacity}
-                        style={
-                          {
-                            "--range-progress": `${((appearance.opacity - 0.05) / 0.95) * 100}%`,
-                          } as CSSProperties
+                    <div className="opacity-setting-controls">
+                      <div className="range-control">
+                        <input
+                          aria-label="窗口透明度"
+                          type="range"
+                          min=".05"
+                          max="1"
+                          step=".05"
+                          value={appearance.opacity}
+                          style={
+                            {
+                              "--range-progress": `${((appearance.opacity - 0.05) / 0.95) * 100}%`,
+                            } as CSSProperties
+                          }
+                          onChange={(e) =>
+                            configureOpacity(Number(e.target.value))
+                          }
+                        />
+                        <output>{Math.round(appearance.opacity * 100)}%</output>
+                      </div>
+                      <button
+                        type="button"
+                        className="readability-switch"
+                        role="switch"
+                        aria-checked={appearance.readabilityEnabled !== false}
+                        onClick={() =>
+                          update((state) => ({
+                            ...state,
+                            windowAppearance: {
+                              ...state.windowAppearance,
+                              [windowKind]: {
+                                ...state.windowAppearance[windowKind],
+                                readabilityEnabled:
+                                  state.windowAppearance[windowKind]
+                                    .readabilityEnabled === false,
+                              },
+                            },
+                          }))
                         }
-                        onChange={(e) =>
-                          configureOpacity(Number(e.target.value))
-                        }
-                      />
-                      <output>{Math.round(appearance.opacity * 100)}%</output>
+                      >
+                        低透明度增强{" "}
+                        <span className="switch-track" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
                   <div className="setting-row typography-row">

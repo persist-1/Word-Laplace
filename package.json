@@ -20,6 +20,7 @@
     "check:typography": "node scripts/check-typography.mjs",
     "check:resize": "node scripts/check-resize.mjs",
     "check:readability": "node scripts/check-readability.mjs",
+    "check:learning-controls": "node scripts/check-learning-controls.mjs",
     "build:icons": "node scripts/build-icons.cjs",
     "package": "node scripts/package.mjs",
     "check:package": "node scripts/check-package.mjs"

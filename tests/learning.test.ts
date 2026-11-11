@@ -9,6 +9,9 @@ import {
   excludeMasteredWord,
   reviewCountFor,
   bookReviewCount,
+  buildChoicePool,
+  choicesFor,
+  rememberChoices,
   type Book,
   type Word,
 } from "../src/model.ts";
@@ -29,6 +32,72 @@ const words: Word[] = Array.from({ length: 8 }, (_, i) => ({
   meaning: `释义${i}`,
   phone: "",
 }));
+test("同长度词连续出题及切换轮次时，候选充足则不复用最近见过的干扰项", () => {
+  const list = Array.from({ length: 180 }, (_, i) => ({
+    id: `large:${i}`,
+    text: `word${String(i).padStart(3, "0")}`,
+    meaning: `释义${i}`,
+    phone: "",
+  }));
+  const pool = buildChoicePool(list);
+  let history: string[][] = [];
+  for (const direction of ["foreign", "foreign", "chinese"] as const) {
+    for (const word of list.slice(120, 150)) {
+      const right = direction === "foreign" ? word.meaning : word.text;
+      // Even with the same random draw every time, recent choices do not recycle.
+      const options = choicesFor({ word, direction }, pool, history, () => 0);
+      assert.equal(new Set(options).size, 3);
+      assert.equal(options.filter((label) => label === right).length, 1);
+      for (const label of options.filter((label) => label !== right))
+        assert.ok(
+          !history.some((offer) => offer.includes(label)),
+          `reused ${label}`,
+        );
+      history = rememberChoices(history, options);
+      assert.ok(history.length <= 24);
+    }
+  }
+});
+test("候选不足时优先复用最早的真实选项，排除重复释义和同词异义", () => {
+  const [word, ...rest] = words;
+  const pool = buildChoicePool([
+    word,
+    { ...word, id: "variant", text: " ＷＯＲＤ０ ", meaning: "另一义项" },
+    ...rest.slice(0, 3),
+    { ...rest[0], id: "same-answer", text: "other", meaning: " 释义１ " },
+  ]);
+  const options = choicesFor(
+    { word, direction: "foreign" },
+    pool,
+    [["释义2"], ["释义3"], ["释义1"]],
+    () => 0,
+  );
+  assert.deepEqual(new Set(options), new Set([word.meaning, "释义2", "释义3"]));
+  assert.deepEqual(
+    choicesFor({ word, direction: "foreign" }, buildChoicePool([word]), []),
+    [word.meaning],
+  );
+});
+test("同一个题目的正确选项可落在所有三个位置", () => {
+  const pool = buildChoicePool(words);
+  const positions = [0, 0, 0];
+  let seed = 12345;
+  const random = () =>
+    (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 2 ** 32;
+  for (let i = 0; i < 600; i++) {
+    const options = choicesFor(
+      { word: words[0], direction: "foreign" },
+      pool,
+      [],
+      random,
+    );
+    positions[options.indexOf(words[0].meaning)]++;
+  }
+  assert.ok(
+    positions.every((count) => count > 150 && count < 250),
+    String(positions),
+  );
+});
 test("标熟独立于已学，排除新词和旧词，保留两种测试范围", () => {
   const progress = { "b:0": { mastered: true }, "b:2": { mastered: true } };
   const learning = createSession(

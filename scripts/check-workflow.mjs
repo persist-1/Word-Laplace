@@ -136,7 +136,17 @@ try {
   mini = await opened;
   mini.on("pageerror", (error) => errors.push(error.message));
   await mini.locator(".mini-word-line h1").waitFor();
-  assert.equal(await mini.locator(".mini-actions button").count(), 2);
+  assert.deepEqual(
+    await mini
+      .locator(".mini-actions button")
+      .evaluateAll((buttons) =>
+        buttons.map(
+          (button) =>
+            button.getAttribute("aria-label") || button.textContent.trim(),
+        ),
+      ),
+    ["结束学习", "切换小窗口置顶", "最小化小窗口"],
+  );
   await page
     .getByRole("button", { name: "切换主窗口置顶", exact: true })
     .click();

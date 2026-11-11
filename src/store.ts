@@ -5,6 +5,11 @@ import {
   excludeMasteredWord,
   finishRecord,
   reviewCountFor,
+  choicesFor,
+  offeredChoices,
+  rememberChoices,
+  type ChoicePool,
+  type Direction,
 } from "./model";
 import {
   defaultShortcuts,
@@ -23,6 +28,7 @@ export type State = {
   learningDefaults: { newCount: number; reviewCount: number };
   progress: Record<string, Progress>;
   session: Session | null;
+  choiceHistory?: Record<string, string[][]>;
   records: RecordItem[];
   windowPins: { main: boolean; mini: boolean };
   windowAppearance: { main: WindowAppearance; mini: WindowAppearance };
@@ -96,7 +102,10 @@ function syncAppearance() {
   document.documentElement.dataset.fontSize = appearance.fontSize;
   document.documentElement.dataset.chineseFont = appearance.chineseFont;
   // One continuous scale: opaque keeps the palette; 5% keeps full protection.
-  const readability = Math.max(0, Math.min(1, (1 - appearance.opacity) / 0.95));
+  const readability =
+    appearance.readabilityEnabled === false
+      ? 0
+      : Math.max(0, Math.min(1, (1 - appearance.opacity) / 0.95));
   document.documentElement.dataset.readability = "progressive";
   document.documentElement.style.setProperty(
     "--readability-strength",
@@ -128,6 +137,9 @@ function normalize(saved: State): State {
       opacity: Number.isFinite(opacity)
         ? Math.max(0.05, Math.min(1, opacity))
         : 1,
+      ...(typeof value?.readabilityEnabled === "boolean"
+        ? { readabilityEnabled: value.readabilityEnabled }
+        : {}),
     };
   }
   return {
@@ -214,11 +226,11 @@ export function update(fn: (s: State) => State) {
     localStorage.setItem(KEY, JSON.stringify(state));
   }
 }
-function stopActive(current: State, reason: string): State {
+function settleActive(current: State, reason?: string): State {
   const session = current.session;
   if (!session || session.phase === "done")
     return { ...current, session: null };
-  const record = stopRecord(session, reason);
+  const record = reason ? stopRecord(session, reason) : finishRecord(session);
   const progress = { ...current.progress };
   if (session.mode === "learn")
     for (const card of session.queue)
@@ -228,7 +240,7 @@ function stopActive(current: State, reason: string): State {
       };
   return {
     ...current,
-    session: null,
+    session: reason ? null : { ...session, phase: "done", offers: undefined },
     progress,
     records: [
       record,
@@ -239,18 +251,67 @@ function stopActive(current: State, reason: string): State {
 export function selectBook(id: string) {
   if (id === state.selected || !state.books.some((book) => book.id === id))
     return;
-  update((current) => ({ ...stopActive(current, "切换词库"), selected: id }));
+  update((current) => ({ ...settleActive(current, "切换词库"), selected: id }));
 }
 export function beginSession(session: Session) {
   update((current) => ({
-    ...stopActive(current, "开始新任务"),
+    ...settleActive(current, "开始新任务"),
     selected: session.bookId,
     session,
   }));
 }
+export function endLearning(id: string) {
+  if (
+    state.session?.id !== id ||
+    state.session.mode !== "learn" ||
+    state.session.phase === "done"
+  )
+    return false;
+  update((current) => settleActive(current));
+  return true;
+}
+
+export function offerQuizChoices(
+  id: string,
+  turn: number,
+  wordId: string,
+  direction: Direction,
+  pool: ChoicePool,
+) {
+  const current = state.session;
+  const question = current?.questions[0];
+  if (
+    !current ||
+    current.id !== id ||
+    current.phase !== "quiz" ||
+    current.answers.length !== turn ||
+    question?.word.id !== wordId ||
+    (current.mode === "test" ? current.direction : question.direction) !==
+      direction ||
+    offeredChoices(current)
+  )
+    return;
+  const history = state.choiceHistory?.[current.bookId] || [];
+  const options = choicesFor({ ...question, direction }, pool, history);
+  update((value) => ({
+    ...value,
+    session: {
+      ...current,
+      offers: { ...current.offers, [direction]: { wordId, turn, options } },
+    },
+    choiceHistory: {
+      ...value.choiceHistory,
+      [current.bookId]: rememberChoices(history, options),
+    },
+  }));
+}
+
 export function toggleWordMastered(id: string) {
+  setWordMastered(id, !state.progress[id]?.mastered);
+}
+export function setWordMastered(id: string, mastered: boolean) {
+  if (Boolean(state.progress[id]?.mastered) === mastered) return;
   update((current) => {
-    const mastered = !current.progress[id]?.mastered;
     const session =
       mastered && current.session
         ? excludeMasteredWord(current.session, id)

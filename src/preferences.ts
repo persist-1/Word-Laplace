@@ -43,6 +43,7 @@ export const chineseFonts = [
 export type WindowAppearance = {
   theme: ThemeId;
   opacity: number;
+  readabilityEnabled?: boolean;
   fontSize: (typeof fontSizes)[number]["id"];
   chineseFont: (typeof chineseFonts)[number]["id"];
 };

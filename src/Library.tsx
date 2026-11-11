@@ -19,6 +19,7 @@ import {
   Empty,
   Icon,
   IconButton,
+  MasteryButton,
   Modal,
   PageTitle,
   ShimmerNumber,
@@ -515,8 +516,11 @@ export function BookDialog({
   function resetData(fn: (x: typeof s) => typeof s) {
     update((x) => {
       const next = fn(x);
+      const choiceHistory = { ...next.choiceHistory };
+      delete choiceHistory[current.id];
       return {
         ...next,
+        choiceHistory,
         progress: Object.fromEntries(
           Object.entries(next.progress).filter(
             ([id]) => !id.startsWith(current.id + ":"),
@@ -796,24 +800,11 @@ export function BookDialog({
                             <td>{w.meaning}</td>
                             <td>
                               <div className="row-actions">
-                                <button
-                                  className="word-mastery-toggle"
-                                  aria-label={`${s.progress[w.id]?.mastered ? "取消标熟" : "标熟"}${w.text}`}
-                                  aria-pressed={Boolean(
-                                    s.progress[w.id]?.mastered,
-                                  )}
-                                  title={
-                                    s.progress[w.id]?.mastered
-                                      ? "取消标熟，后续可重新安排学习或复习"
-                                      : "标熟后不再安排学习或复习，仍可测试"
-                                  }
+                                <MasteryButton
+                                  word={w.text}
+                                  mastered={Boolean(s.progress[w.id]?.mastered)}
                                   onClick={() => toggleWordMastered(w.id)}
-                                >
-                                  <Icon name="check" size={12} />
-                                  {s.progress[w.id]?.mastered
-                                    ? "已标熟"
-                                    : "标熟"}
-                                </button>
+                                />
                                 <IconButton
                                   name="edit"
                                   label={`编辑${w.text}`}

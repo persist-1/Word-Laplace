@@ -14,6 +14,7 @@ import Mini from "./Mini";
 import { createSession, type Book, type RecordItem } from "./model";
 import {
   beginSession,
+  endLearning,
   getState,
   loadWords,
   openMini,
@@ -137,8 +138,37 @@ export default function App() {
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
   }, []);
-  if (isMini) return <Mini />;
+  const saveNotice = saveError ? (
+    <div
+      className={`save-error${isMini ? " mini-save-error" : ""}`}
+      role="alert"
+    >
+      进度保存失败
+      <button
+        onClick={() => {
+          update((x) => ({ ...x }));
+          setSaveError(false);
+        }}
+      >
+        重试
+      </button>
+      <details>
+        <summary>详情</summary>请检查应用的数据目录是否可写。
+      </details>
+    </div>
+  ) : null;
+  if (isMini)
+    return (
+      <>
+        <Mini />
+        {saveNotice}
+      </>
+    );
   const selected = s.books.find((b) => b.id === s.selected) || s.books[0];
+  const activeLearning =
+    s.session?.mode === "learn" && s.session.phase !== "done"
+      ? s.session
+      : null;
   return (
     <ActionContext value={actions}>
       <div className={`app-shell ${s.collapsed ? "sidebar-collapsed" : ""}`}>
@@ -163,10 +193,19 @@ export default function App() {
               </button>
               <button className="button primary" onClick={() => start("learn")}>
                 <Icon name="play" size={14} />
-                {s.session?.mode === "learn" && s.session.phase !== "done"
-                  ? "继续学习"
-                  : "开始学习"}
+                {activeLearning ? "继续学习" : "开始学习"}
               </button>
+              {activeLearning ? (
+                <button
+                  className="button secondary"
+                  onClick={() => {
+                    if (endLearning(activeLearning.id))
+                      notify("本轮学习已结束");
+                  }}
+                >
+                  结束学习
+                </button>
+              ) : null}
             </div>
             <Select
               className="current-book-select"
@@ -313,22 +352,7 @@ export default function App() {
             {toast}
           </div>
         ) : null}
-        {saveError ? (
-          <div className="save-error" role="alert">
-            进度保存失败
-            <button
-              onClick={() => {
-                update((x) => ({ ...x }));
-                setSaveError(false);
-              }}
-            >
-              重试
-            </button>
-            <details>
-              <summary>详情</summary>请检查应用的数据目录是否可写。
-            </details>
-          </div>
-        ) : null}
+        {saveNotice}
       </div>
       {modal === "learn" || modal === "test" ? (
         <StartDialog

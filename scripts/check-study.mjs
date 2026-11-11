@@ -357,8 +357,9 @@ try {
   await shot("13-mini-consolidation", mini);
   const current = (await saved()).session,
     correct = current.questions[0].word.meaning;
-  const options = mini.locator(".answer-option"),
-    texts = await options.allTextContents();
+  const options = mini.locator(".answer-option");
+  await options.first().waitFor();
+  const texts = await options.allTextContents();
   await options
     .nth(texts.findIndex((text) => text.slice(1).trim() === correct))
     .click();

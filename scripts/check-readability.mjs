@@ -314,7 +314,8 @@ try {
       const result = {};
       for (const [name, id, x, y] of [
         ["main", mainId, 900, 90],
-        ["mini", miniId, 520, 95],
+        // Sample the blank left padding; the right side now contains 标熟.
+        ["mini", miniId, 8, 95],
       ]) {
         const w = BrowserWindow.fromId(id),
           im = await w.webContents.capturePage();
