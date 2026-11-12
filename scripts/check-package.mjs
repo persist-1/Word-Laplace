@@ -176,13 +176,28 @@ try {
   await mini.locator(".mini-word-line h1").waitFor();
   await mini.getByRole("button", { name: "4 已经牢记", exact: false }).click();
   await mini.locator(".quiz-answers").waitFor();
-  const hint = mini.locator(".mini-task-prompt"),
-    pin = mini.getByRole("button", { name: "切换小窗口置顶", exact: true });
-  const hintBox = await hint.boundingBox(),
-    pinBox = await pin.boundingBox();
+  const header = mini.locator(".mini-header");
+  const hint = header.locator(".mini-task-prompt");
+  const end = header.getByRole("button", { name: "结束学习", exact: true });
+  const pin = header.getByRole("button", { name: "切换小窗口置顶", exact: true });
+  const [hintBox, endBox, pinBox] = await Promise.all([
+    hint.boundingBox(),
+    end.boundingBox(),
+    pin.boundingBox(),
+  ]);
   assert.ok(
-    hintBox.x + hintBox.width <= pinBox.x &&
-      pinBox.x - hintBox.x - hintBox.width < 16,
+    hintBox && endBox && pinBox,
+    "小窗顶栏应显示答题提示、结束学习和置顶",
+  );
+  const hintGap = endBox.x - (hintBox.x + hintBox.width);
+  const pinGap = pinBox.x - (endBox.x + endBox.width);
+  assert.ok(
+    hintGap >= 0 && hintGap < 16,
+    `答题提示应位于结束学习左侧，实际间距 ${hintGap}px`,
+  );
+  assert.ok(
+    pinGap >= 0 && pinGap < 16,
+    `结束学习应紧邻置顶左侧，实际间距 ${pinGap}px`,
   );
   const border = await hint.evaluate((el) => {
     const c = getComputedStyle(el);
@@ -273,13 +288,12 @@ try {
       ),
     true,
   );
-  const stored = await saved();
   await app.close();
   app = null;
-  fs.writeFileSync(
-    path.join(runtime, "state.json"),
-    "damaged-json-for-recovery-check",
-  );
+  // Compare with what was actually persisted. JSON omits undefined fields.
+  const stateFile = path.join(runtime, "state.json");
+  const stored = JSON.parse(fs.readFileSync(stateFile, "utf8"));
+  fs.writeFileSync(stateFile, "damaged-json-for-recovery-check");
   await launch();
   const recovered = await saved();
   assert.deepEqual(recovered.session, stored.session);
@@ -295,7 +309,7 @@ try {
     .filter({ hasText: "已从备份恢复学习数据" })
     .waitFor();
   checks.push(
-    "learning/dual-direction quiz/report work in standalone app; main/mini share state; prompt geometry and borders are correct; long real definition stays scrollable with fixed progress/actions; valid backup restores damaged JSON without losing task/history",
+    "learning/dual-direction quiz/report work in standalone app; main/mini share state; underlined prompt, end learning, and pin appear in order; long real definition stays scrollable with fixed progress/actions; valid backup restores damaged JSON without losing task/history",
   );
   assert.deepEqual(errors, []);
   assert.equal(fs.existsSync(path.join(appDir, "data")), false);
