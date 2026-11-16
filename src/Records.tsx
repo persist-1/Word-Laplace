@@ -12,6 +12,7 @@ import { Badge, Empty, Icon, IconButton, Modal, PageTitle, number } from "./ui";
 import {
   finishRecord,
   type Answer,
+  type Direction,
   type RecordItem,
   type Result,
 } from "./model";
@@ -335,14 +336,21 @@ function Donut({ record }: { record: RecordItem }) {
     </div>
   );
 }
+export type RetestSelection = {
+  wordIds: string[];
+  filter: string;
+  direction: Direction;
+};
 export function RecordDialog({
   record,
   onClose,
   onLocate,
+  onRetest,
 }: {
   record: RecordItem;
   onClose: () => void;
   onLocate?: () => void;
+  onRetest?: (selection: RetestSelection) => void;
 }) {
   const [filter, setFilter] = useState("全部单词"),
     [layout, setLayout] = useState("list"),
@@ -483,6 +491,22 @@ export function RecordDialog({
               />
               <span className="muted">{list.length} 条</span>
               <div className="toolbar-spacer" />
+              {record.mode === "test" && onRetest ? (
+                <button
+                  className="button primary"
+                  disabled={!list.length}
+                  onClick={() =>
+                    onRetest({
+                      wordIds: [...new Set(list.map(({ word }) => word.id))],
+                      filter,
+                      direction: list[0].direction,
+                    })
+                  }
+                >
+                  <Icon name="test" size={15} />
+                  测试筛选词
+                </button>
+              ) : null}
               <div className="segmented">
                 <IconButton
                   name="grid"

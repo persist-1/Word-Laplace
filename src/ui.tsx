@@ -97,7 +97,8 @@ const paths: Record<string, ReactNode> = {
   info: (
     <>
       <circle cx="12" cy="12" r="9" />
-      <path d="M12 11v6M12 7h.01" />
+      <circle cx="12" cy="7.5" r="1" fill="currentColor" stroke="none" />
+      <path d="M12 11.5v5" />
     </>
   ),
   expand: (

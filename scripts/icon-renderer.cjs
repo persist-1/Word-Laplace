@@ -1,6 +1,11 @@
 const { app, BrowserWindow } = require("electron");
 const fs = require("node:fs"),
   path = require("node:path");
+const themeSecondary = require("../shared/theme-secondary.json");
+const colors = Object.values(themeSecondary);
+// End the sweep inside the rounded corners so both end colors stay visible.
+const stops = colors.map((color, i) => `${color} ${8 + (84 * i) / (colors.length - 1)}%`);
+const gradient = `linear-gradient(135deg, ${stops.join(", ")})`;
 const root = path.resolve(__dirname, ".."),
   profile = path.join(root, ".cache/icons/profile");
 fs.mkdirSync(profile, { recursive: true });
@@ -29,7 +34,26 @@ app
     await win.loadURL(
       "data:text/html;charset=utf-8," +
         encodeURIComponent(
-          `<style>@font-face{font-family:mark;src:url(data:font/woff2;base64,${font})}*{box-sizing:border-box}html,body{margin:0;width:512px;height:512px;overflow:hidden;background:transparent}.mark{width:512px;height:512px;border-radius:128px;background:#c5a36b;color:#242622;display:flex;align-items:center;justify-content:center;font-family:mark,serif;font-size:410px;line-height:1;letter-spacing:-32px;padding:0 32px 43px 0}</style><div class=mark>W.</div>`,
+          `<style>
+            @font-face { font-family: mark; src: url(data:font/woff2;base64,${font}); }
+            * { box-sizing: border-box; }
+            html, body { margin: 0; width: 512px; height: 512px; overflow: hidden; background: transparent; }
+            .mark {
+              width: 512px;
+              height: 512px;
+              border-radius: 128px;
+              background: ${gradient};
+              color: #202625;
+              -webkit-text-stroke: 14px #f1f3eb;
+              paint-order: stroke fill;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              font: 410px/1 mark, serif;
+              letter-spacing: -32px;
+              padding: 0 32px 43px 0;
+            }
+          </style><div class="mark">W.</div>`,
         ),
     );
     await win.webContents.executeJavaScript(

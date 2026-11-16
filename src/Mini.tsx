@@ -1,4 +1,11 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import {
   answerQuestion,
   buildChoicePool,
@@ -101,6 +108,41 @@ function LearningStages({ session }: { session: Session }) {
     </ol>
   );
 }
+function TestProgress({ session }: { session: Session }) {
+  const answered = session.answers.length;
+  const total = answered + session.questions.length;
+  return (
+    <div
+      className="mini-test-progress"
+      role="progressbar"
+      aria-label="测试进度"
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={answered}
+      aria-valuetext={`已答 ${answered} / ${total} 题`}
+    >
+      <span className="phase-track">
+        <i style={{ width: (total ? (answered / total) * 100 : 0) + "%" }} />
+      </span>
+    </div>
+  );
+}
+
+function scrollAnswer(event: ReactKeyboardEvent<HTMLButtonElement>) {
+  const text = event.currentTarget.querySelector(".answer-text");
+  if (!text || text.scrollHeight <= text.clientHeight) return;
+  const line = parseFloat(getComputedStyle(text).lineHeight);
+  const offset = {
+    ArrowUp: -line,
+    ArrowDown: line,
+    PageUp: -text.clientHeight,
+    PageDown: text.clientHeight,
+  }[event.key];
+  if (offset === undefined) return;
+  event.preventDefault();
+  text.scrollTop += offset;
+}
+
 export default function Mini() {
   const s = useStore();
   const activeLearning =
@@ -512,6 +554,7 @@ export default function Mini() {
       {session?.mode === "learn" && !endedLearning ? (
         <LearningStages session={session} />
       ) : null}
+      {s.session?.mode === "test" ? <TestProgress session={s.session} /> : null}
       {!session ? (
         <div className="mini-complete">
           <Icon name="book" size={30} />
@@ -584,10 +627,10 @@ export default function Mini() {
             </div>
             {!isQuiz ? <p className="mini-meaning">{word?.meaning}</p> : null}
           </div>
-          <div className="mini-progress-line">
-            <span>
-              {session.mode === "learn" ? (
-                isQuiz ? (
+          {session.mode === "learn" ? (
+            <div className="mini-progress-line">
+              <span>
+                {isQuiz ? (
                   <>
                     待通过{" "}
                     <strong className="stat-number">
@@ -612,20 +655,8 @@ export default function Mini() {
                       }
                     </strong>
                   </>
-                )
-              ) : (
-                <>
-                  <strong className="stat-number">
-                    {session.answers.length + 1}
-                  </strong>{" "}
-                  /{" "}
-                  <strong className="stat-number">
-                    {session.answers.length + session.questions.length}
-                  </strong>
-                </>
-              )}
-            </span>
-            {session.mode === "learn" && (
+                )}
+              </span>
               <span>
                 {isQuiz ? (
                   "两个方向各答对一次"
@@ -650,8 +681,20 @@ export default function Mini() {
                   </>
                 )}
               </span>
-            )}
-          </div>
+            </div>
+          ) : (
+            <div className="mini-progress-line">
+              <span>
+                <strong className="stat-number">
+                  {session.answers.length + 1}
+                </strong>{" "}
+                /{" "}
+                <strong className="stat-number">
+                  {session.answers.length + session.questions.length}
+                </strong>
+              </span>
+            </div>
+          )}
           <div
             ref={answerBar}
             className={`mini-answer-bar ${isQuiz ? "quiz-answers" : ""}`}
@@ -677,17 +720,18 @@ export default function Mini() {
               <>
                 {options?.map((text, i) => (
                   <button
-                    key={`${q?.word.id}-${direction}-${i}`}
+                    key={`${session.id}-${session.answers.length}-${q?.word.id}-${direction}-${i}`}
                     className={`answer-option ${reaction?.index === i ? "answer-selected" : ""}`}
                     data-result={
                       reaction?.index === i ? reaction.answer.result : undefined
                     }
                     aria-disabled={Boolean(reaction)}
                     aria-label={`选项${i + 1}：${text}`}
+                    onKeyDown={scrollAnswer}
                     onClick={() => answer(text, i)}
                   >
                     <kbd>{i + 1}</kbd>
-                    <span>{text}</span>
+                    <span className="answer-text">{text}</span>
                     {reaction?.index === i ? (
                       <AnswerEffect
                         kind={reaction.kind}
@@ -707,7 +751,7 @@ export default function Mini() {
                     onClick={() => answer("不知道", 3)}
                   >
                     <kbd>4</kbd>
-                    <span>不知道</span>
+                    <span className="answer-text">不知道</span>
                     {reaction?.index === 3 ? (
                       <AnswerEffect kind={reaction.kind} result="unknown" />
                     ) : null}

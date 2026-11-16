@@ -411,6 +411,9 @@ try {
     .getByText("选择对应词汇", { exact: true })
     .waitFor();
   assert.equal((await saved()).session.direction, "chinese");
+  const testProgress = mini.getByRole("progressbar", { name: "测试进度" });
+  assert.equal(await testProgress.getAttribute("aria-valuenow"), "0");
+  assert.equal(await testProgress.innerText(), "");
   await bold(mini.locator(".mini-progress-line .stat-number"));
   await shot("15-mini-independent-test", mini);
   const persisted = await saved();
@@ -423,7 +426,7 @@ try {
   assert.deepEqual(restored.extraWords, persisted.extraWords);
   assert.deepEqual(restored.session, persisted.session);
   checks.push(
-    "mini counts and book name bold, pin immediately before minimize, header-only prompts, truthful interleaved phase completion, independently styled large dark mini and imported book task persistence",
+    "mini counts and book name bold, pin immediately before minimize, header-only prompts, truthful learning stages and test progress, independently styled large dark mini and imported book task persistence",
   );
   assert.deepEqual(errors, []);
   fs.rmSync(path.join(out, "failure.png"), { force: true });

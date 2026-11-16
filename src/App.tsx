@@ -9,7 +9,7 @@ import {
 } from "react";
 import { ActionContext, type Actions } from "./context";
 import Library, { BookDialog, Cover } from "./Library";
-import { RecordDialog, displayRecords } from "./Records";
+import { RecordDialog, displayRecords, type RetestSelection } from "./Records";
 import Mini from "./Mini";
 import MiniFrame from "./MiniFrame";
 import { createSession, type Book, type RecordItem } from "./model";
@@ -44,6 +44,7 @@ export default function App() {
     [modal, setModal] = useState<"learn" | "test" | "about" | null>(null),
     [book, setBook] = useState<Book | null>(null),
     [record, setRecord] = useState<RecordItem | null>(null),
+    [retest, setRetest] = useState<(RetestSelection & { book: Book }) | null>(null),
     [locatedRecordId, setLocatedRecordId] = useState(""),
     [confirm, setConfirm] = useState<{
       title: string;
@@ -60,6 +61,7 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(""), 2600);
   }
   function start(mode: "learn" | "test") {
+    if (document.querySelector("dialog:modal > .retest-form")) return;
     const current = getState().session;
     if (current && current.phase !== "done") {
       if (current.mode === mode) {
@@ -165,6 +167,7 @@ export default function App() {
       </MiniFrame>
     );
   const selected = s.books.find((b) => b.id === s.selected) || s.books[0];
+  const reportBook = s.books.find((b) => b.id === record?.bookId);
   const activeTask = s.session?.phase !== "done" ? s.session : null;
   const activeLearning = activeTask?.mode === "learn" ? activeTask : null;
   const taskName = activeTask?.mode === "test" ? "测试" : "学习";
@@ -384,6 +387,11 @@ export default function App() {
         <RecordDialog
           record={displayRecords(s).find((r) => r.id === record.id) || record}
           onClose={() => setRecord(null)}
+          onRetest={
+            reportBook
+              ? (selection) => setRetest({ ...selection, book: reportBook })
+              : undefined
+          }
           onLocate={
             page === "calendar"
               ? () => {
@@ -394,6 +402,16 @@ export default function App() {
                 }
               : undefined
           }
+        />
+      ) : null}
+      {retest ? (
+        <StartDialog
+          mode="test"
+          book={retest.book}
+          retest={retest}
+          onClose={() => setRetest(null)}
+          onStarted={() => setRecord(null)}
+          notify={notify}
         />
       ) : null}
       {confirm ? (
@@ -431,30 +449,41 @@ export default function App() {
 function StartDialog({
   mode,
   book,
+  retest,
   onClose,
+  onStarted,
   notify,
 }: {
   mode: "learn" | "test";
   book: Book;
+  retest?: RetestSelection;
   onClose: () => void;
+  onStarted?: () => void;
   notify: (text: string) => void;
 }) {
   const s = useStore(),
     [fresh, setFresh] = useState(s.learningDefaults.newCount),
     [review, setReview] = useState(s.learningDefaults.reviewCount),
     [scope, setScope] = useState("已学词汇"),
-    [order, setOrder] = useState("乱序测试"),
-    [direction, setDirection] = useState<"foreign" | "chinese">("foreign"),
+    [order, setOrder] = useState(mode === "learn" ? "顺序学习" : "乱序测试"),
+    [direction, setDirection] = useState(retest?.direction ?? "foreign"),
     [loading, setLoading] = useState(false),
     [error, setError] = useState("");
   const cancel = useRef(false);
-  const current = s.books.find((b) => b.id === s.selected) || book;
+  const active = s.session?.phase === "done" ? null : s.session;
+  const current = retest
+    ? book
+    : s.books.find((b) => b.id === s.selected) || book;
+  const title = retest
+    ? "测试筛选词"
+    : mode === "learn" ? "开始一轮学习" : "开始独立测试";
   function close() {
     cancel.current = true;
     onClose();
   }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (loading) return;
     setError("");
     if (mode === "learn" && fresh + review === 0) {
       setError("请至少选择 1 个新词或复习词");
@@ -462,23 +491,43 @@ function StartDialog({
     }
     setLoading(true);
     try {
-      const words = current.id.startsWith("custom-")
-        ? s.extraWords[current.id] || []
-        : await loadWords(current.id);
+      let words = await loadWords(current.id);
       if (cancel.current) return;
-      if (getState().selected !== current.id) {
+      const latest = getState();
+      if (!retest && latest.selected !== current.id) {
         setLoading(false);
         setError("词库已切换，请重新开始");
         return;
       }
+      if (retest) {
+        const currentWords = new Map(words.map((word) => [word.id, word]));
+        words = retest.wordIds.flatMap((id) => currentWords.get(id) ?? []);
+        if (
+          !latest.books.some((item) => item.id === current.id) ||
+          words.length !== retest.wordIds.length
+        ) {
+          setError("原词库的词汇已变动，请返回报告重新筛选");
+          setLoading(false);
+          return;
+        }
+        if (
+          latest.session &&
+          latest.session.phase !== "done" &&
+          latest.session.id !== active?.id
+        ) {
+          setError("当前任务已变更，请确认后重新开始");
+          setLoading(false);
+          return;
+        }
+      }
       const session = createSession(
         current,
         words,
-        getState().progress,
+        latest.progress,
         mode,
         fresh,
         review,
-        scope,
+        retest ? `报告筛选 · ${retest.filter}` : scope,
         order,
         direction,
       );
@@ -492,6 +541,7 @@ function StartDialog({
       }
       beginSession(session);
       onClose();
+      onStarted?.();
       openMini();
       notify(mode === "learn" ? "学习已开始" : "测试已开始");
     } catch {
@@ -502,39 +552,42 @@ function StartDialog({
     }
   }
   return (
-    <Modal
-      title={mode === "learn" ? "开始一轮学习" : "开始独立测试"}
-      onClose={close}
-    >
-      <form onSubmit={submit}>
+    <Modal title={title} onClose={close}>
+      <form onSubmit={submit} className={retest ? "retest-form" : undefined}>
         <div className="modal-body form-stack">
           <div className="start-book-preview">
             <Cover book={current} small />
             <div>
               <strong>{current.name}</strong>
               <small>
-                {mode === "learn" ? "新词与旧词一起巩固" : "每个词只作答一次"}
+                {retest
+                  ? `${retest.filter} · ${retest.wordIds.length} 词`
+                  : mode === "learn"
+                    ? "新词与旧词一起巩固"
+                    : "每个词只作答一次"}
               </small>
             </div>
           </div>
-          <label>
-            词库
-            <Select
-              label="词库"
-              disabled={loading}
-              value={s.selected}
-              searchPlaceholder="搜索词库名称"
-              onChange={selectBook}
-              options={s.books.map((b) => ({
-                value: b.id,
-                label: b.name,
-                keywords: `${b.cover} ${b.lang}`,
-                meta: b.lang,
-              }))}
-            />
-          </label>
+          {!retest ? (
+            <label>
+              词库
+              <Select
+                label="词库"
+                disabled={loading}
+                value={s.selected}
+                searchPlaceholder="搜索词库名称"
+                onChange={selectBook}
+                options={s.books.map((b) => ({
+                  value: b.id,
+                  label: b.name,
+                  keywords: `${b.cover} ${b.lang}`,
+                  meta: b.lang,
+                }))}
+              />
+            </label>
+          ) : null}
           {mode === "learn" ? (
-            <div className="form-columns">
+            <div className="form-columns learning-start-fields">
               <label>
                 新词数量
                 <input
@@ -557,19 +610,31 @@ function StartDialog({
                   onChange={(e) => setReview(Number(e.target.value))}
                 />
               </label>
+              <label>
+                新词顺序
+                <Select
+                  label="新词顺序"
+                  disabled={loading || fresh === 0}
+                  value={order}
+                  onChange={setOrder}
+                  options={["顺序学习", "乱序学习"]}
+                />
+              </label>
             </div>
           ) : (
             <>
-              <label>
-                词汇范围
-                <Select
-                  label="词汇范围"
-                  disabled={loading}
-                  value={scope}
-                  onChange={setScope}
-                  options={["已学词汇", "全部词汇"]}
-                />
-              </label>
+              {!retest ? (
+                <label>
+                  词汇范围
+                  <Select
+                    label="词汇范围"
+                    disabled={loading}
+                    value={scope}
+                    onChange={setScope}
+                    options={["已学词汇", "全部词汇"]}
+                  />
+                </label>
+              ) : null}
               <div className="form-columns">
                 <label>
                   出题顺序
@@ -599,6 +664,11 @@ function StartDialog({
               </div>
             </>
           )}
+          {retest && active ? (
+            <p className="retest-notice">
+              开始后会中止当前{active.mode === "learn" ? "学习" : "测试"}，已完成的进度和作答会保存。
+            </p>
+          ) : null}
           {error ? (
             <div role="alert" className="inline-error">
               {error}

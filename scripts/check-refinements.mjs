@@ -80,6 +80,10 @@ try {
   );
   await page.getByLabel("默认新词数量", { exact: true }).fill("7");
   await page.getByLabel("默认复习数量", { exact: true }).fill("4");
+  const newCount = await page.getByLabel("默认新词数量", { exact: true }).boundingBox();
+  const reviewCount = await page.getByLabel("默认复习数量", { exact: true }).boundingBox();
+  assert.equal(newCount.y, reviewCount.y);
+  assert.ok(newCount.x + newCount.width < reviewCount.x);
   await screenshot("03-learning-defaults.png");
   await choose("当前词库", "日常英语", "日常");
   assert.equal(

@@ -130,53 +130,51 @@ export default function Settings({
                 onChange={selectBook}
               />
             </div>
-            <div className="setting-row">
+            <div className="setting-row learning-counts">
               <label htmlFor="default-new-count">
                 <strong>默认新词数量</strong>
+                <input
+                  id="default-new-count"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value={s.learningDefaults.newCount}
+                  onChange={(event) =>
+                    update((x) => ({
+                      ...x,
+                      learningDefaults: {
+                        ...x.learningDefaults,
+                        newCount: Math.max(
+                          0,
+                          Math.trunc(Number(event.target.value) || 0),
+                        ),
+                      },
+                    }))
+                  }
+                />
               </label>
-              <input
-                id="default-new-count"
-                type="number"
-                min="0"
-                step="1"
-                value={s.learningDefaults.newCount}
-                onChange={(event) =>
-                  update((x) => ({
-                    ...x,
-                    learningDefaults: {
-                      ...x.learningDefaults,
-                      newCount: Math.max(
-                        0,
-                        Math.trunc(Number(event.target.value) || 0),
-                      ),
-                    },
-                  }))
-                }
-              />
-            </div>
-            <div className="setting-row">
               <label htmlFor="default-review-count">
                 <strong>默认复习数量</strong>
+                <input
+                  id="default-review-count"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value={s.learningDefaults.reviewCount}
+                  onChange={(event) =>
+                    update((x) => ({
+                      ...x,
+                      learningDefaults: {
+                        ...x.learningDefaults,
+                        reviewCount: Math.max(
+                          0,
+                          Math.trunc(Number(event.target.value) || 0),
+                        ),
+                      },
+                    }))
+                  }
+                />
               </label>
-              <input
-                id="default-review-count"
-                type="number"
-                min="0"
-                step="1"
-                value={s.learningDefaults.reviewCount}
-                onChange={(event) =>
-                  update((x) => ({
-                    ...x,
-                    learningDefaults: {
-                      ...x.learningDefaults,
-                      reviewCount: Math.max(
-                        0,
-                        Math.trunc(Number(event.target.value) || 0),
-                      ),
-                    },
-                  }))
-                }
-              />
             </div>
           </section>
           <MotionSettings

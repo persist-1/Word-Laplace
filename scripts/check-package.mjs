@@ -50,6 +50,13 @@ const archive = path.join(appDir, "resources/app.asar"),
   packed = asar.listPackage(archive).map(name => name.replaceAll("\\", "/"));
 assert.ok(packed.includes("/electron/main.cjs"));
 assert.ok(packed.includes("/dist/index.html"));
+for (const iconName of ["app-icon.png", "tray.png"]) {
+  assert.deepEqual(
+    asar.extractFile(archive, `dist/${iconName}`),
+    fs.readFileSync(path.join(root, "public", iconName)),
+    `${iconName} must match the generated gradient artwork`,
+  );
+}
 assert.equal(
   packed.some((name) =>
     /^\/(?:demo_v1|data|tests|scripts|node_modules|\.runtime|\.cache|evidence)(?:\/|$)/.test(
@@ -108,6 +115,7 @@ async function shot(name, target = page) {
 try {
   await launch();
   assert.equal(await app.evaluate(({ app }) => app.isPackaged), true);
+  assert.equal(await app.evaluate(({ app }) => app.getVersion()), manifest.version);
   runtime = path.dirname(
     await app.evaluate(({ app }) => app.getPath("userData")),
   );
@@ -122,6 +130,9 @@ try {
   const about = page.getByRole("dialog");
   assert.doesNotMatch(await about.textContent(), /原型|示例|demo_v1/);
   assert.equal(await about.locator("details").getAttribute("open"), null);
+  await about.locator("summary").click();
+  await about.getByText(`版本 ${manifest.version}`, { exact: true }).waitFor();
+  await about.locator("summary").click();
   await shot("02-about-application");
   await page.getByRole("button", { name: "关闭弹窗", exact: true }).click();
   const mainId = await app.evaluate(

@@ -87,9 +87,13 @@ async function header() {
     "no-drag",
   );
   const infoBox = await info.boundingBox(),
-    brand = await title.locator(".title-brand > span").last().boundingBox();
+    brand = await title.locator(".title-brand > span").last().boundingBox(),
+    infoSvg = await info.locator("svg").boundingBox();
   assert.ok(infoBox.x >= brand.x + brand.width);
   assert.ok(infoBox.x + infoBox.width < actions.x);
+  assert.equal(infoSvg.x + infoSvg.width / 2, infoBox.x + infoBox.width / 2);
+  assert.equal(infoSvg.y + infoSvg.height / 2, infoBox.y + infoBox.height / 2);
+  assert.ok(Math.abs(infoBox.y + infoBox.height / 2 - (brand.y + brand.height / 2)) < 1);
   assert.equal(
     await page
       .locator(".sidebar")
@@ -201,6 +205,10 @@ try {
   await alpha.press("Home");
   for (let i = 0; i < 9; i++) await alpha.press("ArrowRight");
   assert.equal(await meter(), "50%");
+  assert.equal(
+    await page.locator(".opacity-meter").evaluate((el) => getComputedStyle(el, "::before").content),
+    "none",
+  );
   await shot("12-opacity-meter-half");
   await alpha.press("End");
   await page.getByRole("button", { name: /^调整主窗口透明度/ }).click();

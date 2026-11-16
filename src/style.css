@@ -654,10 +654,10 @@ small {
 }
 .title-brand > .icon-button {
   -webkit-app-region: no-drag;
-  width: 25px;
-  height: 25px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
   color: var(--muted-foreground);
-  margin-left: 1px;
 }
 .title-brand > .icon-button svg {
   width: 16px;
@@ -1444,17 +1444,16 @@ small {
   );
 }
 .statusbar-controls .opacity-status {
-  gap: 10px;
+  gap: 7px;
   padding: 4px 0;
 }
 .opacity-status strong {
   font-weight: 600;
 }
 .opacity-meter {
-  position: relative;
   display: inline-block;
   width: 42px;
-  height: 8px;
+  height: 6px;
   padding: 1px;
   border: 1px solid var(--control-line, #cbd1c4);
   border-radius: 20px;
@@ -1467,17 +1466,6 @@ small {
   border-radius: inherit;
   background: var(--theme-accent, #8e9e7e);
   transition: width 0.15s ease;
-}
-.opacity-meter::before {
-  content: "";
-  position: absolute;
-  left: -4px;
-  top: -2px;
-  width: 10px;
-  height: 10px;
-  border: 1px solid var(--control-line, #cbd1c4);
-  border-radius: 50%;
-  background: var(--theme-accent, #8e9e7e);
 }
 .preview-mini-link {
   margin-left: 10px;
@@ -1574,6 +1562,10 @@ small {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
+}
+.learning-start-fields {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 .start-book-preview {
   display: flex;
@@ -2476,6 +2468,7 @@ small {
   border-top: 1px solid var(--line);
   padding-top: 16px;
   margin-bottom: 12px;
+  flex-wrap: wrap;
 }
 .report-toolbar .muted {
   font-size: var(--text-10);
@@ -2814,6 +2807,28 @@ small {
 }
 .learning-defaults .setting-row {
   gap: 14px;
+}
+.learning-defaults .learning-counts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.learning-counts label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.learning-counts label + label {
+  border-left: 1px solid var(--line);
+  padding-left: 14px;
+}
+.learning-counts input {
+  width: min(105px, 41%);
+  min-width: 0;
+  padding-inline: 8px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 .learning-defaults .settings-book-select {
   width: 238px;
@@ -3469,6 +3484,23 @@ small {
   background: var(--theme-accent, #8e9e7e);
   transition: width 0.2s ease;
 }
+.mini-test-progress {
+  display: flex;
+  align-items: center;
+  padding: 0 21px;
+  height: 20px;
+  flex-shrink: 0;
+}
+.mini-test-progress .phase-track {
+  position: static;
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.mini-test-progress .phase-track i {
+  border-radius: inherit;
+}
 .mini-word-area {
   padding: 11px 21px 6px;
   flex: 1;
@@ -3625,8 +3657,6 @@ small {
 }
 .quiz-answers {
   gap: 6px;
-  max-height: 93px;
-  overflow-y: auto;
   padding: 8px 12px;
   min-height: 56px;
 }
@@ -3636,13 +3666,13 @@ small {
   display: flex;
   gap: 6px;
   justify-content: center;
-  align-items: flex-start;
+  align-items: center;
   border: 1px solid var(--line);
   border-radius: 7px;
   padding: 8px 7px;
   font-size: var(--text-10);
-  line-height: 1.55;
-  overflow-wrap: anywhere;
+  line-height: 1.5;
+  height: calc(3em + 18px);
   background: color-mix(
     in srgb,
     var(--theme-hover, #fafbf7) calc(var(--surface-opacity, 1) * 100%),
@@ -3650,10 +3680,22 @@ small {
   );
 }
 .answer-option kbd {
-  margin-top: 5px;
+  flex: none;
 }
-.answer-option > span {
+.answer-option .answer-text {
+  display: block;
   min-width: 0;
+  max-height: 3em;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  overscroll-behavior: contain;
+}
+.answer-text::-webkit-scrollbar {
+  width: 5px;
+}
+.answer-text::-webkit-scrollbar-thumb {
+  border: 0;
 }
 .answer-option:hover {
   background: color-mix(
@@ -4044,10 +4086,10 @@ small {
 .settings-panel .settings-book-select {
   width: 238px;
 }
-.learning-settings .setting-row > input {
-  width: 105px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+.retest-notice {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--text-11);
 }
 .select-popover,
 .month-popover {

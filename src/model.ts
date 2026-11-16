@@ -109,6 +109,10 @@ export function createSession(
   const freshWords = words.filter(
     (w, i) => !progress[w.id]?.mastered && !isLearned(w, i, book, progress),
   );
+  const selectedFresh =
+    mode === "learn" && order === "乱序学习" && fresh > 0
+      ? shuffle(freshWords)
+      : freshWords;
   const reviews = known
     .filter((w) => !progress[w.id]?.mastered)
     .toSorted(
@@ -119,7 +123,7 @@ export function createSession(
   const all: Card[] =
     mode === "learn"
       ? [
-          ...freshWords.slice(0, fresh).map((word) => ({
+          ...selectedFresh.slice(0, fresh).map((word) => ({
             word,
             kind: "new" as const,
             stage: progress[word.id]?.learningStage ?? 0,

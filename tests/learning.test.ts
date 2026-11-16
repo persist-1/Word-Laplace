@@ -32,6 +32,43 @@ const words: Word[] = Array.from({ length: 8 }, (_, i) => ({
   meaning: `释义${i}`,
   phone: "",
 }));
+test("顺序与乱序只改变新词抽取，已学、标熟和旧词复习顺序照常处理", (t) => {
+  t.mock.method(Math, "random", () => 0);
+  const progress = {
+    "b:0": { learned: true, reviewedAt: 2 },
+    "b:1": { learned: true, reviewedAt: 1 },
+    "b:2": { mastered: true },
+    "b:3": { learningStage: 2 },
+  };
+  const create = (order: string) =>
+    createSession(book, words, progress, "learn", 2, 2, "", order, "foreign");
+  assert.deepEqual(
+    create("顺序学习").queue.map(({ word }) => word.id),
+    ["b:3", "b:4", "b:1", "b:0"],
+  );
+  const random = create("乱序学习");
+  assert.equal(random.order, "乱序学习");
+  assert.deepEqual(
+    random.queue.map(({ word }) => word.id),
+    ["b:4", "b:5", "b:1", "b:0"],
+  );
+  const all = createSession(
+    book,
+    words,
+    progress,
+    "learn",
+    99,
+    0,
+    "",
+    "乱序学习",
+    "foreign",
+  );
+  assert.deepEqual(
+    all.queue.map(({ word }) => word.id).sort(),
+    words.slice(3).map(({ id }) => id),
+  );
+  assert.equal(all.queue.find(({ word }) => word.id === "b:3")?.stage, 2);
+});
 test("同长度词连续出题及切换轮次时，候选充足则不复用最近见过的干扰项", () => {
   const list = Array.from({ length: 180 }, (_, i) => ({
     id: `large:${i}`,

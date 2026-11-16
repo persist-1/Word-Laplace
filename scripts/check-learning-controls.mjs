@@ -12,7 +12,10 @@ const id = "custom-quiz-variety";
 const words = Array.from({ length: 180 }, (_, i) => ({
   id: `${id}:${i}`,
   text: `term-${String(i).padStart(3, "0")}`,
-  meaning: `释义 ${i}`,
+  meaning:
+    i === 0
+      ? "超长释义：" + "取消原有安排并重新确认下一次约定。".repeat(10)
+      : `释义 ${i}`,
   phone: "",
 }));
 const seed = require("../tests/fixtures/state.cjs")();
@@ -81,7 +84,13 @@ async function launch() {
   );
   mini = null;
 }
-async function start(mode, fresh = 0, review = 0, all = false) {
+async function start(
+  mode,
+  fresh = 0,
+  review = 0,
+  all = false,
+  randomLearning = false,
+) {
   const opened = mini ? null : app.waitForEvent("window");
   await button(page, mode === "learn" ? "学习" : "测试").click();
   const dialog = page.getByRole("dialog", {
@@ -90,6 +99,13 @@ async function start(mode, fresh = 0, review = 0, all = false) {
   if (mode === "learn") {
     await dialog.getByLabel("新词数量").fill(String(fresh));
     await dialog.getByLabel("复习数量").fill(String(review));
+    const order = dialog.getByRole("combobox", { name: "新词顺序" });
+    assert.match(await order.innerText(), /顺序学习/);
+    if (randomLearning) {
+      await order.click();
+      await page.getByRole("option", { name: "乱序学习", exact: true }).click();
+      await shot(page, "09-random-learning");
+    }
   } else {
     await dialog.getByRole("combobox", { name: "出题顺序" }).click();
     await page.getByRole("option", { name: "顺序测试", exact: true }).click();
@@ -254,9 +270,74 @@ try {
     assert.equal(await mini.locator(".word-mastery-toggle").count(), 0);
     for (let i = 0; i < 5; i++) {
       const current = await question();
+      const progressBar = mini.getByRole("progressbar", { name: "测试进度" });
+      assert.equal(await progressBar.innerText(), "");
+      assert.equal(
+        await mini.locator(".mini-progress-line").innerText(),
+        `${i + 1} / ${current.s.session.questions.length + i}`,
+      );
+      assert.equal(await progressBar.getAttribute("aria-valuenow"), String(i));
+      assert.equal(
+        await progressBar.getAttribute("aria-valuemax"),
+        String(current.s.session.questions.length + i),
+      );
       if (i === 0) {
         assert.equal(current.q.word.id, words[0].id);
         assert.equal(current.s.progress[words[0].id].mastered, true);
+        if (round === 0) {
+          const answer = mini
+            .locator(".answer-option")
+            .filter({ hasText: words[0].meaning });
+          const body = answer.locator(".answer-text");
+          assert.equal(
+            await body
+              .evaluate((el) => ({
+                lines: Math.round(
+                  el.clientHeight / parseFloat(getComputedStyle(el).lineHeight),
+                ),
+                scrollable: el.scrollHeight > el.clientHeight,
+              }))
+              .then(({ lines, scrollable }) => lines === 2 && scrollable),
+            true,
+          );
+          assert.equal(
+            new Set(
+              await mini
+                .locator(".answer-option")
+                .evaluateAll((buttons) =>
+                  buttons.map((el) => el.getBoundingClientRect().height),
+                ),
+            ).size,
+            1,
+          );
+          await shot(mini, "10-long-option");
+          const rect = await body.boundingBox();
+          await mini.mouse.move(rect.x + rect.width - 2, rect.y + 3);
+          await mini.mouse.down();
+          await mini.mouse.move(
+            rect.x + rect.width - 2,
+            rect.y + rect.height - 3,
+            {
+              steps: 4,
+            },
+          );
+          await mini.mouse.up();
+          assert.ok((await body.evaluate((el) => el.scrollTop)) > 0);
+          assert.equal((await saved()).session.answers.length, 0);
+          await body.evaluate((el) => {
+            el.scrollTop = 0;
+          });
+          await answer.press("PageDown");
+          assert.ok((await body.evaluate((el) => el.scrollTop)) > 0);
+          await body.hover();
+          await mini.mouse.wheel(0, 120);
+          await mini.waitForFunction(() =>
+            [...document.querySelectorAll(".answer-text")].some(
+              (el) => el.scrollTop > el.clientHeight,
+            ),
+          );
+          assert.equal((await saved()).session.answers.length, 0);
+        }
       }
       assert.equal(current.options.length, 3);
       assert.equal(new Set(current.options).size, 3);
@@ -282,6 +363,12 @@ try {
         mini = await opened;
         mini.on("pageerror", (error) => errors.push(error.message));
         assert.deepEqual((await question()).options, current.options);
+        assert.equal(
+          await mini
+            .getByRole("progressbar", { name: "测试进度" })
+            .getAttribute("aria-valuenow"),
+          String(i),
+        );
         assert.deepEqual((await saved()).choiceHistory[id], recent);
         const direction = button(mini, "切换出题方向");
         await direction.click();
@@ -296,17 +383,49 @@ try {
         assert.deepEqual((await saved()).choiceHistory[id], recent);
       }
       const position = current.options.indexOf(current.correct);
-      await mini.keyboard.press(String(position + 1));
+      await mini.keyboard.press(
+        round === 0 && i === 0 ? "4" : String(position + 1),
+      );
       await until((s) => s.session.answers.length === i + 1);
+      if (round === 0 && i === 0) {
+        assert.equal((await saved()).session.answers[0].result, "unknown");
+        assert.equal(await progressBar.getAttribute("aria-valuenow"), "1");
+      }
     }
     await idle();
+    if (round === 0) await shot(mini, "11-test-progress");
     await mini.getByRole("button", { name: "结束测试", exact: true }).click();
     await mini.getByRole("heading", { name: "本次测试已结束" }).waitFor();
+    assert.equal(
+      await mini
+        .getByRole("progressbar", { name: "测试进度" })
+        .getAttribute("aria-valuenow"),
+      "5",
+    );
     recent = (await saved()).choiceHistory[id];
   }
   checks.push(
     "独立测试两轮各连续5题，同长度词且候选充足时干扰项零近期重复；标熟词仍可测试，按键与显示一致，重启与方向往返保持选项",
   );
+  await button(mini, "查看测试报告").click();
+  const report = () => page.getByRole("dialog", { name: "测试报告" });
+  const openRetest = () => button(report(), "测试筛选词");
+  const retest = () => page.getByRole("dialog", { name: "测试筛选词" });
+  const filter = () => report().getByRole("combobox", { name: "筛选测试结果" });
+  await filter().click();
+  await page.getByRole("option", { name: "错误", exact: true }).click();
+  assert.ok(await openRetest().isDisabled());
+  await filter().click();
+  await page.getByRole("option", { name: "正确", exact: true }).click();
+  const source = (await saved()).records[0];
+  await openRetest().click();
+  await retest().getByText("正确 · 5 词", { exact: true }).waitFor();
+  await shot(page, "12-retest-setup");
+  await button(retest(), "取消").click();
+  assert.equal(await filter().innerText(), "正确");
+  assert.ok(await openRetest().evaluate((el) => el === document.activeElement));
+  assert.deepEqual((await saved()).records[0], source);
+  await button(report(), "关闭弹窗").click();
 
   await button(page, "设置").click();
   await button(page, "窗口配置").click();
@@ -402,6 +521,82 @@ try {
   await question();
   await shot(mini, "08-options-recovered");
   checks.push("词库加载等待与失败均无占位假选项，重试后恢复真实选项");
+  await button(page, "选择" + book.name).click();
+  await until((s) => s.selected === id);
+  const builtinSource = (await saved()).records[0];
+  assert.equal(builtinSource.bookId, builtin.id);
+  await button(page, "设置").click();
+  await button(page, "窗口配置").click();
+  await page
+    .getByRole("slider", { name: "窗口透明度", exact: true })
+    .press("End");
+  await start("learn", 3, 2, false, true);
+  const randomized = (await saved()).session;
+  assert.equal(randomized.order, "乱序学习");
+  assert.equal(
+    randomized.queue.filter((card) => card.kind === "new").length,
+    3,
+  );
+  assert.equal(
+    randomized.queue.filter((card) => card.kind === "review").length,
+    2,
+  );
+  checks.push(
+    "新词顺序可在开始弹窗切换，任务保存抽取结果；长选项仅滚动自身，测试按实际作答填充并可重启续做",
+  );
+  await app.close();
+  app = null;
+  await launch();
+  await button(page, "任务记录").click();
+  await page.locator(`[id="record-${builtinSource.id}"]`).click();
+  await filter().click();
+  await page.getByRole("option", { name: "未答", exact: true }).click();
+  const unanswered = builtinSource.answers.filter((a) => a.result === "unanswered");
+  assert.ok(unanswered.length > 30);
+  await shot(page, "13-report-filtered");
+  await button(report(), "下一页结果").click();
+  await openRetest().click();
+  await retest().getByText(`未答 · ${unanswered.length} 词`, { exact: true }).waitFor();
+  await retest().getByText(/开始后会中止当前学习/).waitFor();
+  await retest().getByRole("combobox", { name: "出题顺序" }).click();
+  await page.getByRole("option", { name: "顺序测试", exact: true }).click();
+  await retest().getByRole("combobox", { name: "出题方向" }).click();
+  await page.getByRole("option", { name: "中文 → 词汇", exact: true }).click();
+  await page.evaluate((bookId) => {
+    const original = window.fetch.bind(window);
+    window.fetch = (input, ...rest) =>
+      String(input).endsWith(`/${bookId}.json`)
+        ? new Promise((_, reject) => {
+            window.rejectRetestLoad = () => {
+              window.fetch = original;
+              reject(new Error("Simulated report source failure"));
+            };
+          })
+        : original(input, ...rest);
+  }, builtin.id);
+  await button(retest(), "开始测试").click();
+  await retest().getByRole("status").filter({ hasText: "正在读取词库" }).waitFor();
+  await shot(page, "14-retest-waiting");
+  await page.evaluate(() => window.rejectRetestLoad());
+  await retest().getByRole("alert").filter({ hasText: "无法读取词库" }).waitFor();
+  await shot(page, "15-retest-error");
+  assert.equal((await saved()).session.id, randomized.id);
+  const retestOpened = app.waitForEvent("window");
+  await button(retest(), "开始测试").click();
+  mini = await retestOpened;
+  mini.on("pageerror", (error) => errors.push(error.message));
+  const replay = await question();
+  assert.equal(replay.s.session.mode, "test");
+  assert.equal(replay.s.session.bookId, builtin.id);
+  assert.equal(replay.s.session.direction, "chinese");
+  assert.deepEqual(
+    replay.s.session.questions.map((q) => q.word.id),
+    unanswered.map((a) => a.word.id),
+  );
+  assert.equal(replay.s.session.answers.length, 0);
+  assert.deepEqual(replay.s.records.find((r) => r.id === builtinSource.id), builtinSource);
+  assert.equal(replay.s.records.find((r) => r.id === randomized.id)?.status, "已中止");
+  checks.push("测试进度条与题号分离；测试报告按完整筛选范围重测，空筛选、取消、读取失败及重试行为正确");
   assert.deepEqual(errors, []);
   fs.writeFileSync(
     path.join(out, "results.json"),

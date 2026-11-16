@@ -1,4 +1,5 @@
 import shortcuts from "../shared/shortcuts.json";
+import themeSecondary from "../shared/theme-secondary.json";
 export const shortcutDefinitions = shortcuts;
 export const defaultShortcuts = Object.fromEntries(
   shortcuts.map((item) => [item.id, item.keys]),
@@ -28,8 +29,7 @@ export function chordFromEvent(
     key,
   ].join("+");
 }
-export type ThemeId =
-  "default" | "lake" | "youth-sea" | "gilded" | "carbon" | "harbor";
+export type ThemeId = keyof typeof themeSecondary;
 export type WindowKind = "main" | "mini";
 export const fontSizes = [
   { id: "small", name: "小" },
@@ -68,7 +68,7 @@ export const themes: {
     name: "素野",
     description: "默认 · 黑白与鼠尾草",
     primary: "#8E9E7E",
-    secondary: "#E7EBDD",
+    secondary: themeSecondary.default,
     tint: "#F8F8F6",
     action: "#242622",
   },
@@ -78,7 +78,7 @@ export const themes: {
     name: "湖中影",
     description: "安静的蓝灰",
     primary: "#8BA0BD",
-    secondary: "#C8DEF3",
+    secondary: themeSecondary.lake,
     tint: "#F5F6FA",
     action: "#374D69",
   },
@@ -88,7 +88,7 @@ export const themes: {
     name: "青春海",
     description: "清爽的海绿",
     primary: "#6FB9BA",
-    secondary: "#587A83",
+    secondary: themeSecondary["youth-sea"],
     tint: "#BFD8DD",
     action: "#285E61",
   },
@@ -98,7 +98,7 @@ export const themes: {
     name: "鎏金影",
     description: "暖黑与柔金",
     primary: "#C8A66C",
-    secondary: "#65563D",
+    secondary: themeSecondary.gilded,
     tint: "#181917",
     action: "#C8A66C",
   },
@@ -108,7 +108,7 @@ export const themes: {
     name: "碳纤维",
     description: "石墨与冷银",
     primary: "#A7B9C8",
-    secondary: "#44515D",
+    secondary: themeSecondary.carbon,
     tint: "#171B20",
     action: "#A7B9C8",
   },
@@ -118,7 +118,7 @@ export const themes: {
     name: "静泊",
     description: "灰绿与浅暖白",
     primary: "#ACBDA9",
-    secondary: "#536B5F",
+    secondary: themeSecondary.harbor,
     tint: "#202A27",
     action: "#C0D1BD",
   },
