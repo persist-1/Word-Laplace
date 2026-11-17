@@ -299,16 +299,34 @@ try {
       ),
     true,
   );
+  // Give this recovery scenario a backup of the exact checkpoint being checked.
+  await page.evaluate(async () => {
+    const checkpoint = await window.desktop.load();
+    await window.desktop.save(checkpoint);
+    await window.desktop.save(checkpoint);
+  });
   await app.close();
   app = null;
   // Compare with what was actually persisted. JSON omits undefined fields.
   const stateFile = path.join(runtime, "state.json");
   const stored = JSON.parse(fs.readFileSync(stateFile, "utf8"));
+  assert.deepEqual(
+    JSON.parse(fs.readFileSync(stateFile + ".backup", "utf8")),
+    stored,
+  );
+  // This fixture has no completed reviews. A missing count migrates to zero;
+  // explicit counts and every other persisted field must still match exactly.
+  const expectedProgress = Object.fromEntries(
+    Object.entries(stored.progress).map(([id, progress]) => [
+      id,
+      { reviewCount: 0, ...progress },
+    ]),
+  );
   fs.writeFileSync(stateFile, "damaged-json-for-recovery-check");
   await launch();
   const recovered = await saved();
   assert.deepEqual(recovered.session, stored.session);
-  assert.deepEqual(recovered.progress, stored.progress);
+  assert.deepEqual(recovered.progress, expectedProgress);
   assert.deepEqual(recovered.records, stored.records);
   assert.ok(
     fs
