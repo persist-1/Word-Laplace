@@ -2,10 +2,17 @@ const { app, BrowserWindow } = require("electron");
 const fs = require("node:fs"),
   path = require("node:path");
 const themeSecondary = require("../shared/theme-secondary.json");
-const colors = Object.values(themeSecondary);
-// End the sweep inside the rounded corners so both end colors stay visible.
-const stops = colors.map((color, i) => `${color} ${8 + (84 * i) / (colors.length - 1)}%`);
-const gradient = `linear-gradient(135deg, ${stops.join(", ")})`;
+const themePrimary = require("../shared/theme-primary.json");
+const themeIds = Object.keys(themeSecondary);
+function stripes(palette) {
+  const stops = themeIds.map((id, index) => {
+    if (!palette[id]) throw new Error(`Missing icon theme color: ${id}`);
+    const start = (index / themeIds.length) * 100;
+    const end = ((index + 1) / themeIds.length) * 100;
+    return `${palette[id]} ${start}% ${end}%`;
+  });
+  return `linear-gradient(135deg, ${stops.join(", ")})`;
+}
 const root = path.resolve(__dirname, ".."),
   profile = path.join(root, ".cache/icons/profile");
 fs.mkdirSync(profile, { recursive: true });
@@ -42,8 +49,16 @@ app
               width: 512px;
               height: 512px;
               border-radius: 128px;
-              background: ${gradient};
-              color: #202625;
+              overflow: hidden;
+              background: ${stripes(themeSecondary)};
+            }
+            .glyph {
+              width: 512px;
+              height: 512px;
+              background: ${stripes(themePrimary)};
+              background-clip: text;
+              -webkit-background-clip: text;
+              color: transparent;
               -webkit-text-stroke: 14px #f1f3eb;
               paint-order: stroke fill;
               display: flex;
@@ -53,7 +68,7 @@ app
               letter-spacing: -32px;
               padding: 0 32px 43px 0;
             }
-          </style><div class="mark">W.</div>`,
+          </style><div class="mark"><span class="glyph">W.</span></div>`,
         ),
     );
     await win.webContents.executeJavaScript(

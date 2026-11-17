@@ -54,7 +54,7 @@ for (const iconName of ["app-icon.png", "tray.png"]) {
   assert.deepEqual(
     asar.extractFile(archive, `dist/${iconName}`),
     fs.readFileSync(path.join(root, "public", iconName)),
-    `${iconName} must match the generated gradient artwork`,
+    `${iconName} must match the generated W. artwork`,
   );
 }
 assert.equal(

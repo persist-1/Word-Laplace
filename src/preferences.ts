@@ -1,5 +1,6 @@
 import shortcuts from "../shared/shortcuts.json";
 import themeSecondary from "../shared/theme-secondary.json";
+import themePrimary from "../shared/theme-primary.json";
 export const shortcutDefinitions = shortcuts;
 export const defaultShortcuts = Object.fromEntries(
   shortcuts.map((item) => [item.id, item.keys]),
@@ -67,7 +68,7 @@ export const themes: {
     group: "light",
     name: "素野",
     description: "默认 · 黑白与鼠尾草",
-    primary: "#8E9E7E",
+    primary: themePrimary.default,
     secondary: themeSecondary.default,
     tint: "#F8F8F6",
     action: "#242622",
@@ -77,7 +78,7 @@ export const themes: {
     group: "light",
     name: "湖中影",
     description: "安静的蓝灰",
-    primary: "#8BA0BD",
+    primary: themePrimary.lake,
     secondary: themeSecondary.lake,
     tint: "#F5F6FA",
     action: "#374D69",
@@ -87,7 +88,7 @@ export const themes: {
     group: "light",
     name: "青春海",
     description: "清爽的海绿",
-    primary: "#6FB9BA",
+    primary: themePrimary["youth-sea"],
     secondary: themeSecondary["youth-sea"],
     tint: "#BFD8DD",
     action: "#285E61",
@@ -97,7 +98,7 @@ export const themes: {
     group: "dark",
     name: "鎏金影",
     description: "暖黑与柔金",
-    primary: "#C8A66C",
+    primary: themePrimary.gilded,
     secondary: themeSecondary.gilded,
     tint: "#181917",
     action: "#C8A66C",
@@ -107,7 +108,7 @@ export const themes: {
     group: "dark",
     name: "碳纤维",
     description: "石墨与冷银",
-    primary: "#A7B9C8",
+    primary: themePrimary.carbon,
     secondary: themeSecondary.carbon,
     tint: "#171B20",
     action: "#A7B9C8",
@@ -117,7 +118,7 @@ export const themes: {
     group: "dark",
     name: "静泊",
     description: "灰绿与浅暖白",
-    primary: "#ACBDA9",
+    primary: themePrimary.harbor,
     secondary: themeSecondary.harbor,
     tint: "#202A27",
     action: "#C0D1BD",
