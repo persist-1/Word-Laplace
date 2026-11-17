@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { assertIconCenters } from "./assert-icon-centers.mjs";
 
 const require = createRequire(import.meta.url);
 const root = path.resolve(import.meta.dirname, "..");
@@ -122,11 +123,13 @@ async function start(
   }
   await until((s) => s.session?.mode === mode && s.session.phase !== "done");
 }
-const shot = (target, name) =>
-  target.screenshot({
+const shot = async (target, name) => {
+  await assertIconCenters(target);
+  return target.screenshot({
     path: path.join(out, name + ".png"),
     animations: "disabled",
   });
+};
 const idle = () =>
   mini.locator('.mini-answer-bar[aria-busy="false"]').waitFor();
 async function rate(index) {
@@ -597,6 +600,80 @@ try {
   assert.deepEqual(replay.s.records.find((r) => r.id === builtinSource.id), builtinSource);
   assert.equal(replay.s.records.find((r) => r.id === randomized.id)?.status, "已中止");
   checks.push("测试进度条与题号分离；测试报告按完整筛选范围重测，空筛选、取消、读取失败及重试行为正确");
+  await button(mini, "结束测试").click();
+  await mini.getByRole("heading", { name: "本次测试已结束" }).waitFor();
+  await start("learn", 1, 0);
+  const beforeLearning = await saved();
+  const learnedWord = beforeLearning.session.queue[0].word;
+  await button(mini, "标熟" + learnedWord.text).waitFor();
+  await rate(3);
+  await until((s) => s.progress[learnedWord.id]?.learned);
+  // A main-window settings save can have been prepared before the mini answer arrived.
+  const delayedSettings = structuredClone(beforeLearning);
+  delayedSettings.learningDefaults.newCount = 17;
+  await page.evaluate(
+    ({ next, previous }) => window.desktop.save(next, previous),
+    { next: delayedSettings, previous: beforeLearning },
+  );
+  const afterSettings = await saved();
+  assert.equal(afterSettings.progress[learnedWord.id]?.learned, true);
+  assert.equal(afterSettings.session.phase, "quiz");
+  assert.equal(afterSettings.learningDefaults.newCount, 17);
+  checks.push("延迟到达的主窗设置写入保留小窗刚完成的新词和当前阶段");
+  const legacy = await saved();
+  delete legacy.addedBuiltinBooks;
+  await app.close();
+  app = null;
+  fs.writeFileSync(path.join(runtime, "state.json"), JSON.stringify(legacy));
+  await launch();
+  const migrated = await saved();
+  assert.equal(migrated.selected, legacy.selected);
+  assert.deepEqual(
+    migrated.progress,
+    Object.fromEntries(
+      Object.entries(legacy.progress).map(([id, progress]) => [
+        id,
+        { ...progress, reviewCount: progress.reviewCount ?? 0 },
+      ]),
+    ),
+  );
+  assert.deepEqual(migrated.session, legacy.session);
+  assert.deepEqual(migrated.records, legacy.records);
+  for (const kana of ["JapaneseHiragana", "JapaneseKatakana"]) {
+    const basicId = `${kana}_Basic`;
+    const name = kana === "JapaneseHiragana" ? "平假名基础版" : "片假名基础版";
+    assert.equal(migrated.books.find((book) => book.id === basicId)?.total, 14);
+    const source = JSON.parse(fs.readFileSync(path.join(root, `words-list/jp/${basicId}.json`), "utf8"));
+    const runtimeWords = JSON.parse(fs.readFileSync(path.join(root, `public/data/${basicId}.json`), "utf8"));
+    assert.equal(source.length, 14);
+    assert.equal(runtimeWords.length, 14);
+    assert.equal(source[0].name, "aiueo");
+    assert.equal(new Set(source.map((word) => [...word.notation].sort().join(""))).size, 14);
+    await page.getByRole("combobox", { name: "当前词库", exact: true }).click();
+    await page.getByRole("option", { name, exact: true }).click();
+    await button(page, "查看" + name).click();
+    const detail = page.getByRole("dialog", { name, exact: true });
+    assert.equal(await detail.locator(".word-table tbody tr").count(), 14);
+    await shot(page, `${kana}-basic`);
+    await button(detail, "关闭弹窗").click();
+    await start("learn", 14, 0);
+    const current = (await saved()).session;
+    assert.equal(current.all.length, 14);
+    assert.equal(current.all[0].word.meaning, "aiueo");
+    assert.equal(new Set(current.all.map((card) => card.word.id)).size, 14);
+    await mini.locator(".mini-word-line h1").filter({ hasText: source[0].notation }).waitFor();
+    await button(mini, "结束学习").click();
+    await mini.getByRole("heading", { name: "本轮学习已结束" }).waitFor();
+  }
+  await button(page, "查看片假名基础版").click();
+  await button(page.getByRole("dialog", { name: "片假名基础版", exact: true }), "删除词库").click();
+  await button(page.getByRole("dialog", { name: "删除整个词库？", exact: true }), "确认操作").click();
+  await app.close();
+  app = null;
+  await launch();
+  assert.equal((await saved()).books.filter((book) => book.id === "JapaneseHiragana_Basic").length, 1);
+  assert.equal((await saved()).books.filter((book) => book.id === "JapaneseKatakana_Basic").length, 0);
+  checks.push("两本假名基础版各14条标准音行，可在词库查看和学习；旧数据只补充新词库，重启去重且删除后不再添加");
   assert.deepEqual(errors, []);
   fs.writeFileSync(
     path.join(out, "results.json"),

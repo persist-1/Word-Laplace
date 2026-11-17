@@ -2,6 +2,7 @@ import { _electron as electron } from "playwright";
 import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
+import { assertIconCenters } from "./assert-icon-centers.mjs";
 
 const root = path.resolve(import.meta.dirname, ".."),
   runtime = `.runtime/layout-${Date.now()}`,
@@ -28,6 +29,7 @@ async function launch() {
 }
 async function shot(name, target = page) {
   await target.locator(".toast").waitFor({ state: "hidden" });
+  await assertIconCenters(target);
   await target.screenshot({
     path: path.join(out, `${name}.png`),
     animations: "disabled",

@@ -93,6 +93,45 @@ export function isLearned(
 ) {
   return progress[word.id]?.learned ?? index < book.learned;
 }
+function learningCandidates(
+  book: Book,
+  words: Word[],
+  progress: Record<string, Progress>,
+) {
+  const groups = new Map<
+    string,
+    { card: Card; learned: boolean; mastered: boolean; time: number }
+  >();
+  const seenIds = new Set<string>();
+  const normalize = (text: string) =>
+    text.normalize("NFKC").trim().replace(/\s+/gu, " ");
+  words.forEach((word, index) => {
+    if (seenIds.has(word.id)) return;
+    seenIds.add(word.id);
+    // Match written form and meaning. Homophones and distinct meanings remain separate.
+    const key = JSON.stringify([normalize(word.text), normalize(word.meaning)]);
+    const learned = isLearned(word, index, book, progress);
+    const mastered = Boolean(progress[word.id]?.mastered);
+    const stage = progress[word.id]?.learningStage ?? 0;
+    const time = reviewTime(word, index, book, progress);
+    const entry = groups.get(key);
+    const card: Card = { word, kind: learned ? "review" : "new", stage };
+    if (!entry) {
+      groups.set(key, { card, learned, mastered, time });
+      return;
+    }
+    if (
+      (learned && (!entry.learned || time > entry.time)) ||
+      (!learned && !entry.learned && stage > entry.card.stage)
+    ) {
+      entry.card = card;
+      entry.time = time;
+    }
+    entry.learned ||= learned;
+    entry.mastered ||= mastered;
+  });
+  return [...groups.values()].filter((entry) => !entry.mastered);
+}
 export function createSession(
   book: Book,
   words: Word[],
@@ -106,34 +145,22 @@ export function createSession(
 ): Session {
   const now = Date.now();
   const known = words.filter((w, i) => isLearned(w, i, book, progress));
-  const freshWords = words.filter(
-    (w, i) => !progress[w.id]?.mastered && !isLearned(w, i, book, progress),
-  );
+  const candidates =
+    mode === "learn" ? learningCandidates(book, words, progress) : [];
+  const freshCards = candidates
+    .filter((entry) => !entry.learned)
+    .map((entry) => entry.card);
   const selectedFresh =
     mode === "learn" && order === "乱序学习" && fresh > 0
-      ? shuffle(freshWords)
-      : freshWords;
-  const reviews = known
-    .filter((w) => !progress[w.id]?.mastered)
-    .toSorted(
-      (a, b) =>
-        reviewTime(a, words.indexOf(a), book, progress) -
-        reviewTime(b, words.indexOf(b), book, progress),
-    );
+      ? shuffle(freshCards)
+      : freshCards;
+  const reviews = candidates
+    .filter((entry) => entry.learned)
+    .toSorted((a, b) => a.time - b.time)
+    .map((entry) => entry.card);
   const all: Card[] =
     mode === "learn"
-      ? [
-          ...selectedFresh.slice(0, fresh).map((word) => ({
-            word,
-            kind: "new" as const,
-            stage: progress[word.id]?.learningStage ?? 0,
-          })),
-          ...reviews.slice(0, old).map((word) => ({
-            word,
-            kind: "review" as const,
-            stage: progress[word.id]?.learningStage ?? 0,
-          })),
-        ]
+      ? [...selectedFresh.slice(0, fresh), ...reviews.slice(0, old)]
       : [];
   const testWords = scope === "已学词汇" ? known : words;
   const ordered =

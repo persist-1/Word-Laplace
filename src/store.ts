@@ -25,6 +25,7 @@ import type { Book, Word, Session, RecordItem, Progress } from "./model";
 export type State = {
   version: 1;
   books: Book[];
+  addedBuiltinBooks?: string[];
   selected: string;
   learningDefaults: { newCount: number; reviewCount: number };
   progress: Record<string, Progress>;
@@ -50,7 +51,7 @@ declare global {
         | { status: "canceled" }
         | { status: "error"; reason: string }
       >;
-      save: (s: State) => Promise<void>;
+      save: (s: State, previous?: State) => Promise<State>;
       onState: (f: (s: State) => void) => () => void;
       command: (name: string, value?: unknown) => Promise<unknown>;
       onAction: (f: (a: string) => void) => () => void;
@@ -59,9 +60,11 @@ declare global {
   }
 }
 const KEY = "word-lapace-state-v1";
+const addedBuiltinBookIds = ["JapaneseHiragana_Basic", "JapaneseKatakana_Basic"];
 const defaults: State = {
   version: 1,
   books: initialBooks.map((book) => ({ ...book, learned: 0 })),
+  addedBuiltinBooks: addedBuiltinBookIds,
   selected: initialBooks[0].id,
   learningDefaults: { newCount: 10, reviewCount: 20 },
   progress: {},
@@ -90,6 +93,7 @@ const defaults: State = {
   extraWords: {},
 };
 let state = defaults;
+let pendingSaves = 0;
 const listeners = new Set<() => void>();
 function syncAppearance() {
   const appearance =
@@ -118,6 +122,13 @@ function syncAppearance() {
       : "light";
 }
 function normalize(saved: State): State {
+  const registeredBooks = new Set(saved.addedBuiltinBooks || []);
+  const additions = initialBooks.filter(
+    (book) =>
+      addedBuiltinBookIds.includes(book.id) &&
+      !registeredBooks.has(book.id) &&
+      !saved.books.some((existing) => existing.id === book.id),
+  );
   const {
     pin: legacyPin,
     theme: legacyTheme,
@@ -146,6 +157,8 @@ function normalize(saved: State): State {
   return {
     ...defaults,
     ...rest,
+    books: [...saved.books, ...additions],
+    addedBuiltinBooks: [...new Set([...registeredBooks, ...addedBuiltinBookIds])],
     progress: Object.fromEntries(
       Object.entries(saved.progress || {}).map(([id, p]) => [
         id,
@@ -191,8 +204,10 @@ const emit = () => {
 export async function bootstrap() {
   const desktop = window.desktop;
   let receivedUpdate = false;
+  let loaded: State | null = null;
   desktop?.onState((s) => {
     receivedUpdate = true;
+    if (pendingSaves) return;
     state = normalize(s);
     emit();
   });
@@ -200,6 +215,7 @@ export async function bootstrap() {
     const saved = desktop
       ? await desktop.load()
       : JSON.parse(localStorage.getItem(KEY) || "null");
+    loaded = saved;
     if (!receivedUpdate && saved?.version === 1) state = normalize(saved);
   } catch {
     if (!receivedUpdate) state = defaults;
@@ -214,20 +230,34 @@ export async function bootstrap() {
   // The main window persists the initial migration. Opening the mini window
   // must not write back a snapshot taken before a simultaneous task change.
   if (desktop && location.hash !== "#mini" && !receivedUpdate)
-    await desktop
-      .save(state)
-      .catch(() => window.dispatchEvent(new CustomEvent("save-error")));
+    await persistState(state, loaded || defaults);
 }
 export function getState() {
   return state;
 }
+async function persistState(next: State, previous: State) {
+  pendingSaves++;
+  let accepted: State;
+  try {
+    accepted = await window.desktop!.save(next, previous);
+  } catch {
+    pendingSaves--;
+    window.dispatchEvent(new CustomEvent("save-error"));
+    return;
+  }
+  pendingSaves--;
+  // An earlier response must not replace a later local edit still being saved.
+  if (!pendingSaves) {
+    state = normalize(accepted);
+    emit();
+  }
+}
 export function update(fn: (s: State) => State) {
-  state = fn(state);
+  const previous = state;
+  state = fn(previous);
   emit();
   if (window.desktop) {
-    void window.desktop
-      .save(state)
-      .catch(() => window.dispatchEvent(new CustomEvent("save-error")));
+    void persistState(state, previous);
   } else {
     localStorage.setItem(KEY, JSON.stringify(state));
   }

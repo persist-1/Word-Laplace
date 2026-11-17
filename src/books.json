@@ -70,12 +70,32 @@
     "tone": 4
   },
   {
+    "id": "JapaneseHiragana_Basic",
+    "name": "平假名基础版",
+    "cover": "かな",
+    "subtitle": "HIRAGANA BASIC",
+    "lang": "日语",
+    "total": 14,
+    "learned": 0,
+    "tone": 4
+  },
+  {
     "id": "JapaneseKatakana",
     "name": "片假名",
     "cover": "カナ",
     "subtitle": "KATAKANA",
     "lang": "日语",
     "total": 280,
+    "learned": 0,
+    "tone": 5
+  },
+  {
+    "id": "JapaneseKatakana_Basic",
+    "name": "片假名基础版",
+    "cover": "カナ",
+    "subtitle": "KATAKANA BASIC",
+    "lang": "日语",
+    "total": 14,
     "learned": 0,
     "tone": 5
   },

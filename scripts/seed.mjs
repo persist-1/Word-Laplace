@@ -14,6 +14,8 @@ const titles = {
   "JapVocabList.N5_zh": ["日语 N5 词汇", "N5", "日本語能力試験"],
   JapaneseKatakana: ["片假名", "カナ", "KATAKANA"],
   JapaneseHiragana: ["平假名", "かな", "HIRAGANA"],
+  JapaneseHiragana_Basic: ["平假名基础版", "かな", "HIRAGANA BASIC"],
+  JapaneseKatakana_Basic: ["片假名基础版", "カナ", "KATAKANA BASIC"],
 };
 fs.mkdirSync(path.join(root, "public/data"), { recursive: true });
 const books = [];

@@ -1,5 +1,10 @@
 module.exports = function initialState() {
   const state = structuredClone(require("./initial-state.json"));
+  const additions = require("../../src/books.json").filter((book) =>
+    ["JapaneseHiragana_Basic", "JapaneseKatakana_Basic"].includes(book.id),
+  );
+  state.books.push(...additions);
+  state.addedBuiltinBooks = additions.map((book) => book.id);
   state.records.forEach((record, i) => {
     const date = new Date();
     date.setDate(date.getDate() - (i % 7));

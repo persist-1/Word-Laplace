@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
+import { assertIconCenters } from "./assert-icon-centers.mjs";
 const require = createRequire(import.meta.url);
 const root = path.resolve(import.meta.dirname, ".."),
   runtime = path.join(root, `.runtime/words-${Date.now()}`),
@@ -90,6 +91,7 @@ async function push(state) {
   );
 }
 async function shot(name) {
+  await assertIconCenters(page);
   await page.screenshot({
     path: path.join(out, `${name}.png`),
     animations: "disabled",

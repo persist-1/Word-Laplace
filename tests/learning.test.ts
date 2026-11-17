@@ -16,6 +16,7 @@ import {
   type Word,
 } from "../src/model.ts";
 import { defaultWordFilters, matchesWord } from "../src/word-filtering.ts";
+import { readFileSync } from "node:fs";
 const book: Book = {
   id: "b",
   name: "示例",
@@ -32,6 +33,74 @@ const words: Word[] = Array.from({ length: 8 }, (_, i) => ({
   meaning: `释义${i}`,
   phone: "",
 }));
+test("学习抽词合并同形同义的不同ID，跨轮识别已学与标熟，保留同形异义和日文异写", () => {
+  const input: Word[] = [
+    { id: "dup:0", text: "core", meaning: "核心", phone: "a" },
+    { id: "dup:1", text: "core", meaning: "核心", phone: "b" },
+    { id: "dup:2", text: "core", meaning: "去核", phone: "" },
+    { id: "dup:3", text: "橋", meaning: "hashi", phone: "hashi" },
+    { id: "dup:4", text: "箸", meaning: "hashi", phone: "hashi" },
+  ];
+  const dict = { ...book, id: "dup", learned: 0 };
+  for (const order of ["顺序学习", "乱序学习"]) {
+    const fresh = createSession(
+      dict, input, {}, "learn", 99, 99, "", order, "foreign",
+    );
+    assert.equal(fresh.all.length, 4);
+    assert.equal(new Set(fresh.all.map((c) => c.word.id)).size, 4);
+    assert.equal(fresh.all.filter((c) => c.word.text === "core").length, 2);
+    const p = {
+      "dup:1": { learned: true, learnedAt: 5, reviewedAt: 15, learningStage: 2 },
+      "dup:4": { mastered: true },
+    };
+    const next = createSession(
+      dict, input, p, "learn", 99, 99, "", order, "foreign",
+    );
+    assert.equal(next.all.filter((c) => c.kind === "new").length, 2);
+    assert.equal(next.all.find((c) => c.kind === "review")?.word.id, "dup:1");
+    assert.equal(next.all.find((c) => c.kind === "review")?.stage, 2);
+    const skipped = createSession(
+      dict,
+      input,
+      { "dup:1": { mastered: true } },
+      "learn", 99, 99, "", order, "foreign",
+    );
+    assert.ok(skipped.all.every((c) => c.word.meaning !== "核心"));
+  }
+  const partial = createSession(
+    dict,
+    input,
+    { "dup:1": { learningStage: 2 } },
+    "learn", 1, 0, "", "顺序学习", "foreign",
+  );
+  assert.equal(partial.all[0].word.id, "dup:1");
+  assert.equal(rateCard(partial, 2).session.phase, "quiz");
+  const independentTest = createSession(
+    dict, input, {}, "test", 0, 0, "全部词汇", "顺序测试", "foreign",
+  );
+  assert.equal(independentTest.questions.length, input.length);
+});
+test("实际雅思词汇圣经的重复条目不会重复选入新词或在学会后再次作为新词", () => {
+  const input: Word[] = JSON.parse(
+    readFileSync(
+      new URL("../public/data/IELTS_vocabularybible.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  const dict = { ...book, learned: 0 };
+  const fresh = createSession(
+    dict, input, {}, "learn", input.length, 0, "", "顺序学习", "foreign",
+  );
+  assert.equal(fresh.all.filter((c) => c.word.text === "core").length, 1);
+  assert.equal(fresh.all.length, 3631);
+  const next = createSession(
+    dict,
+    input,
+    { "IELTS_vocabularybible:1801": { learned: true } },
+    "learn", input.length, 0, "", "乱序学习", "foreign",
+  );
+  assert.ok(next.all.every((c) => c.word.text !== "core"));
+});
 test("顺序与乱序只改变新词抽取，已学、标熟和旧词复习顺序照常处理", (t) => {
   t.mock.method(Math, "random", () => 0);
   const progress = {

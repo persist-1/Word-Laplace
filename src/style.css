@@ -580,8 +580,15 @@ small {
   height: 30px;
   display: inline-grid;
   place-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
   border-radius: 6px;
   color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+.icon-button > svg {
+  display: block;
   flex-shrink: 0;
 }
 .icon-button:hover {
@@ -1280,6 +1287,7 @@ small {
   width: 20px;
   display: grid;
   place-items: center;
+  padding: 0;
   color: color-mix(
     in srgb,
     var(--palette-control-label, #6c7b60) var(--readability-normal, 100%),
@@ -1433,6 +1441,9 @@ small {
   align-items: center;
   padding: 4px 0;
   color: var(--muted-foreground);
+}
+.statusbar-controls .icon-button {
+  padding: 0;
 }
 .status-separator {
   height: 9px;
@@ -3079,7 +3090,7 @@ small {
 .mini-header .pin-toggle {
   width: 25px;
   height: 25px;
-  padding: 4px;
+  padding: 0;
   border: 1px solid var(--control-line, #cbd1c4);
   border-radius: 6px;
   color: var(--ink);
@@ -4147,7 +4158,12 @@ small {
   border-bottom-color: #8c9d7d;
 }
 .select-search > button {
-  padding: 3px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex-shrink: 0;
   color: var(--muted-foreground);
 }
 .select-options {

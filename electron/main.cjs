@@ -13,6 +13,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const { readState, writeState } = require("./state-file.cjs");
+const { applyStateChanges } = require("./state-update.cjs");
 const miniSize = require("../shared/mini-window.json");
 const root = path.resolve(__dirname, "..");
 const appDirectory = app.isPackaged ? path.dirname(process.execPath) : root;
@@ -352,13 +353,17 @@ ipcMain.handle("wordbook:choose-file", async (event) => {
     };
   }
 });
-ipcMain.handle("state:save", (event, value) => {
+ipcMain.handle("state:save", (event, value, previous) => {
   if (!value || value.version !== 1) throw new Error("Invalid demo state");
-  state = value;
+  state =
+    state && previous?.version === 1
+      ? applyStateChanges(state, value, previous)
+      : value;
   persist();
   for (const win of BrowserWindow.getAllWindows())
     if (win.webContents.id !== event.sender.id)
       win.webContents.send("state:update", state);
+  return state;
 });
 ipcMain.handle("window:command", (event, name, value) => {
   if (typeof name === "string" && name.startsWith("mini-resize-")) {
