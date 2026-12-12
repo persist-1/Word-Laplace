@@ -2,6 +2,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   createSession,
+  characters,
+  spellingBlanks,
+  spellingMatches,
+  fillSpelling,
+  checkDirections,
+  normalizeChecks,
+  prepareQuestion,
   rateCard,
   answerQuestion,
   finishRecord,
@@ -528,4 +535,62 @@ test("学习末尾某方向答错回队尾，另一方向通过后不重考", ()
     s.questions.map((q) => q.direction),
     ["foreign"],
   );
+});
+
+test("学习检验保留重叠题目，全不选则直接结算，旧任务仍为双向", () => {
+  assert.deepEqual(checkDirections(), ["foreign", "chinese"]);
+  assert.deepEqual(normalizeChecks(undefined), ["both"]);
+  assert.deepEqual(checkDirections(["both", "chinese", "foreign", "spelling"]),
+    ["foreign", "chinese", "chinese", "foreign", "spelling"]);
+  const base = createSession(book, words, {}, "learn", 2, 0, "", "", "foreign", []);
+  const first = rateCard(base, 3).session;
+  const finished = rateCard(first, 3).session;
+  assert.equal(finished.phase, "done");
+  assert.equal(finished.questions.length, 0);
+  assert.equal(finishRecord(finished).newCount, 2);
+  assert.equal(excludeMasteredWord(first, first.queue[0].word.id).phase, "done");
+  const repeated = excludeMasteredWord({ ...first, checks: ["both", "chinese"] }, first.queue[0].word.id);
+  assert.deepEqual(repeated.questions.map(q => q.direction), ["foreign", "chinese", "chinese"]);
+  const legacy = rateCard({ ...first, checks: undefined }, 3).session;
+  assert.equal(legacy.questions.length, 4);
+});
+
+test("拼写按字素取样，跳过分隔符，兼容单字、组合音标、假名与韩文", () => {
+  for (const [word, expected] of [
+    ["I", 1], ["a-b'c d", 1], ["beautiful", 3], ["international", 4],
+    ["が", 1], ["か\u3099くせい", 1], ["한글입니다요", 2], ["𠮷", 1], ["★", 1],
+  ] as const) {
+    const blanks = spellingBlanks(word);
+    const letters = characters(word);
+    assert.equal(new Set(blanks).size, expected);
+    assert.equal(blanks.length, expected);
+    const input = blanks.map(i => letters[i]).join("");
+    assert.doesNotMatch(input, /[-' ]/);
+    assert.ok(spellingMatches(fillSpelling(word, blanks, input), word));
+  }
+  assert.equal(characters("か\u3099").length, 1);
+  assert.ok(spellingMatches("か\u3099", "が"));
+  assert.ok(spellingMatches("APPLE", "apple"));
+  assert.ok(!spellingMatches("か", "が"));
+});
+
+test("同一拼写题恢复掩码，学习答错排到队尾重出，独立测试仅记一次", () => {
+  const sample = words.slice(0, 2);
+  const start = createSession({ ...book, learned: 0 }, sample, {}, "learn", 2, 0, "", "", "foreign", ["spelling"]);
+  const quiz = rateCard(rateCard(start, 3).session, 3).session;
+  const attempt = {word: sample[0], direction: "spelling" as const, result: "wrong" as const, choice: "xord0", correct: sample[0].text, ms: 100};
+  const retry = answerQuestion(quiz, attempt);
+  assert.deepEqual(retry.questions.map(q => q.word), [sample[1], sample[0]]);
+  assert.deepEqual(retry.questions[0].blanks?.length, 1);
+  assert.equal(retry.questions[1].blanks, undefined);
+  const next = answerQuestion(retry, {...attempt, word: sample[1], result: "correct"});
+  assert.equal(next.questions[0].blanks?.length, 1);
+  assert.equal(answerQuestion(next, {...attempt, result: "correct"}).phase, "done");
+  const independent = createSession(book, sample, {}, "test", 0, 0, "", "", "spelling");
+  assert.deepEqual(prepareQuestion(structuredClone(independent)), independent);
+  const after = answerQuestion(independent, attempt);
+  assert.equal(after.questions.length, 1);
+  const report = finishRecord(after);
+  assert.equal(report.total, 2);
+  assert.deepEqual(report.answers.map(a => a.result), ["wrong", "unanswered"]);
 });

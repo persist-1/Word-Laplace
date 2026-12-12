@@ -15,6 +15,7 @@
     "check:usability": "node scripts/check-usability.mjs",
     "check:motion": "node scripts/check-motion.mjs",
     "check:layout": "node scripts/check-layout.mjs",
+    "check:spelling": "node scripts/check-spelling.mjs",
     "check:study": "node scripts/check-study.mjs",
     "check:words": "node scripts/check-words.mjs",
     "check:typography": "node scripts/check-typography.mjs",

@@ -19,7 +19,66 @@ export type Progress = {
 };
 export type Card = { word: Word; kind: "new" | "review"; stage: number };
 export type Result = "correct" | "wrong" | "unknown" | "unanswered";
-export type Direction = "foreign" | "chinese";
+export const directionLabels = {
+  foreign: "词汇 → 中文",
+  chinese: "中文 → 词汇",
+  spelling: "拼写测试",
+};
+export type Direction = keyof typeof directionLabels;
+export const learningChecks = [
+  { id: "both", label: "双向巩固", directions: ["foreign", "chinese"] },
+  { id: "chinese", label: "看中文选原词", directions: ["chinese"] },
+  { id: "foreign", label: "看原词选中文", directions: ["foreign"] },
+  { id: "spelling", label: "拼写测试", directions: ["spelling"] },
+] as const;
+export type LearningCheck = (typeof learningChecks)[number]["id"];
+export function normalizeChecks(value: unknown): LearningCheck[] {
+  if (!Array.isArray(value)) return ["both"];
+  const checks = learningChecks
+    .map(({ id }) => id)
+    .filter((id) => value.includes(id));
+  return value.length && !checks.length ? ["both"] : checks;
+}
+export function checkDirections(checks?: LearningCheck[]): Direction[] {
+  // Each selected check contributes its own attempts, including overlaps.
+  return learningChecks
+    .filter(({ id }) => (checks ?? ["both"]).includes(id))
+    .flatMap<Direction>(({ directions }) => directions);
+}
+
+const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
+export function characters(text: string) {
+  return Array.from(
+    segmenter.segment(text.normalize("NFC")),
+    (part) => part.segment,
+  );
+}
+export function spellingBlanks(text: string, random = Math.random) {
+  const chars = characters(text);
+  let positions = chars.flatMap((char, i) =>
+    /[\p{L}\p{N}]/u.test(char) ? [i] : [],
+  );
+  // Symbol-only imports still need a playable question.
+  if (!positions.length)
+    positions = chars.flatMap((char, i) => (/\S/u.test(char) ? [i] : []));
+  return shuffle(positions, random)
+    .slice(0, Math.max(1, Math.floor(positions.length / 3)))
+    .sort((a, b) => a - b);
+}
+export function fillSpelling(text: string, blanks: number[], input: string) {
+  const chars = characters(text);
+  const typed = characters(input);
+  blanks.forEach((pos, i) => {
+    chars[pos] = typed[i] ?? "_";
+  });
+  return chars.join("");
+}
+export function spellingMatches(choice: string, correct: string) {
+  return (
+    choice.normalize("NFC").toLowerCase() ===
+    correct.normalize("NFC").toLowerCase()
+  );
+}
 export type Answer = {
   word: Word;
   direction: Direction;
@@ -28,9 +87,10 @@ export type Answer = {
   correct: string;
   ms: number;
 };
-export type Question = { word: Word; direction: Direction };
+export type Question = { word: Word; direction: Direction; blanks?: number[] };
 export type ChoiceOffer = { wordId: string; turn: number; options: string[] };
 export type Session = {
+  checks?: LearningCheck[];
   offers?: Partial<Record<Direction, ChoiceOffer>>;
   excluded?: string[];
   id: string;
@@ -51,6 +111,7 @@ export type Session = {
   completed: string[];
 };
 export type RecordItem = {
+  checks?: LearningCheck[];
   id: string;
   bookId: string;
   bookName: string;
@@ -142,6 +203,7 @@ export function createSession(
   scope: string,
   order: string,
   direction: Direction,
+  checks?: LearningCheck[],
 ): Session {
   const now = Date.now();
   const known = words.filter((w, i) => isLearned(w, i, book, progress));
@@ -165,7 +227,8 @@ export function createSession(
   const testWords = scope === "已学词汇" ? known : words;
   const ordered =
     mode === "test" && order === "乱序测试" ? shuffle(testWords) : testWords;
-  return {
+  return prepareQuestion({
+    ...(mode === "learn" ? { checks: normalizeChecks(checks) } : {}),
     id: crypto.randomUUID(),
     bookId: book.id,
     bookName: book.name,
@@ -183,7 +246,38 @@ export function createSession(
     order,
     direction,
     completed: [],
+  });
+}
+
+// Persist only the current mask. Switching direction or resuming keeps it stable.
+export function prepareQuestion(s: Session): Session {
+  const q = s.questions[0];
+  if (
+    !q ||
+    (s.mode === "test" ? s.direction : q.direction) !== "spelling" ||
+    q.blanks
+  )
+    return s;
+  return {
+    ...s,
+    questions: [
+      { ...q, blanks: spellingBlanks(q.word.text) },
+      ...s.questions.slice(1),
+    ],
   };
+}
+function startChecks(s: Session): Session {
+  const directions = checkDirections(s.checks);
+  const questions = s.all
+    .filter((c) => !s.excluded?.includes(c.word.id))
+    .flatMap(({ word }) =>
+      directions.map((direction) => ({ word, direction })),
+    );
+  return prepareQuestion({
+    ...s,
+    questions,
+    phase: questions.length ? "quiz" : "done",
+  });
 }
 export function rateCard(
   s: Session,
@@ -218,16 +312,10 @@ export function rateCard(
     queue,
     completed: done ? [...s.completed, card.word.id] : s.completed,
   };
-  if (queue.length === 0) {
-    next.phase = "quiz";
-    next.questions = s.all
-      .filter((c) => !s.excluded?.includes(c.word.id))
-      .flatMap((c) => [
-        { word: c.word, direction: "foreign" as const },
-        { word: c.word, direction: "chinese" as const },
-      ]);
-  }
-  return { session: next, completed: done ? card : undefined };
+  return {
+    session: queue.length ? next : startChecks(next),
+    completed: done ? card : undefined,
+  };
 }
 /** Remove future appearances in a learning task, keeping its original plan and completed work. */
 export function excludeMasteredWord(s: Session, wordId: string): Session {
@@ -239,19 +327,12 @@ export function excludeMasteredWord(s: Session, wordId: string): Session {
     return s;
   const excluded = [...new Set([...(s.excluded || []), wordId])];
   const queue = s.queue.filter((c) => c.word.id !== wordId);
-  let questions = s.questions.filter((q) => q.word.id !== wordId);
-  let phase: Session["phase"] = s.phase;
-  if (phase === "learn" && !queue.length) {
-    phase = "quiz";
-    questions = s.all
-      .filter((c) => !excluded.includes(c.word.id))
-      .flatMap((c) => [
-        { word: c.word, direction: "foreign" as const },
-        { word: c.word, direction: "chinese" as const },
-      ]);
-  }
-  if (phase === "quiz" && !questions.length) phase = "done";
-  return { ...s, excluded, queue, questions, phase };
+  const questions = s.questions.filter((q) => q.word.id !== wordId);
+  const next = { ...s, excluded, queue, questions };
+  if (s.phase === "learn" && !queue.length) return startChecks(next);
+  if (s.phase === "quiz" && !questions.length)
+    return { ...next, phase: "done" };
+  return prepareQuestion(next);
 }
 /** Legacy progress can recover only reviews with an identifiable completed word. */
 export function reviewCountFor(
@@ -309,14 +390,16 @@ export function answerQuestion(s: Session, answer: Answer): Session {
   const [q, ...rest] = s.questions;
   if (q.word.id !== answer.word.id) return s;
   const questions =
-    s.mode === "learn" && answer.result !== "correct" ? [...rest, q] : rest;
-  return {
+    s.mode === "learn" && answer.result !== "correct"
+      ? [...rest, { word: q.word, direction: q.direction }]
+      : rest;
+  return prepareQuestion({
     ...s,
     offers: undefined,
     questions,
     answers: [...s.answers, answer],
     phase: questions.length === 0 ? "done" : s.phase,
-  };
+  });
 }
 export function finishRecord(s: Session): RecordItem {
   const base =
@@ -338,6 +421,7 @@ export function finishRecord(s: Session): RecordItem {
           }))
       : [];
   return {
+    ...(s.mode === "learn" ? { checks: s.checks ?? ["both" as const] } : {}),
     id: s.id,
     bookId: s.bookId,
     bookName: s.bookName,
@@ -385,7 +469,7 @@ const choiceKey = (value: string) =>
   value.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
 const recentChoiceLimit = 24;
 export type ChoicePool = Record<
-  Direction,
+  Exclude<Direction, "spelling">,
   { prompt: string; label: string; key: string }[]
 >;
 export function buildChoicePool(words: Word[]): ChoicePool {
@@ -409,6 +493,7 @@ export function choicesFor(
   history: readonly string[][],
   random = Math.random,
 ): string[] {
+  if (q.direction === "spelling") return [];
   const foreign = q.direction === "foreign";
   const right = foreign ? q.word.meaning : q.word.text;
   const prompt = choiceKey(foreign ? q.word.text : q.word.meaning);

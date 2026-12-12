@@ -339,7 +339,7 @@ try {
   await mini.locator(".quiz-answers").waitFor();
   assert.equal(
     await mini.locator('[aria-current="step"]').textContent(),
-    "双向巩固",
+    "学习检验",
   );
   assert.equal(await stages.nth(0).getAttribute("data-state"), "complete");
   await mini

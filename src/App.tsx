@@ -12,7 +12,13 @@ import Library, { BookDialog, Cover } from "./Library";
 import { RecordDialog, displayRecords, type RetestSelection } from "./Records";
 import Mini from "./Mini";
 import MiniFrame from "./MiniFrame";
-import { createSession, type Book, type RecordItem } from "./model";
+import {
+  checkDirections,
+  createSession,
+  directionLabels,
+  type Book,
+  type RecordItem,
+} from "./model";
 import {
   beginSession,
   getState,
@@ -530,6 +536,7 @@ function StartDialog({
         retest ? `报告筛选 · ${retest.filter}` : scope,
         order,
         direction,
+        latest.learningChecks,
       );
       if (
         (mode === "learn" && !session.queue.length) ||
@@ -563,7 +570,9 @@ function StartDialog({
                 {retest
                   ? `${retest.filter} · ${retest.wordIds.length} 词`
                   : mode === "learn"
-                    ? "新词与旧词一起巩固"
+                    ? s.learningChecks.length
+                      ? `学习检验 · 每词 ${checkDirections(s.learningChecks).length} 题`
+                      : "本轮跳过学习检验"
                     : "每个词只作答一次"}
               </small>
             </div>
@@ -655,10 +664,9 @@ function StartDialog({
                     onChange={(value) =>
                       setDirection(value as typeof direction)
                     }
-                    options={[
-                      { value: "foreign", label: "词汇 → 中文" },
-                      { value: "chinese", label: "中文 → 词汇" },
-                    ]}
+                    options={Object.entries(directionLabels).map(
+                      ([value, label]) => ({ value, label }),
+                    )}
                   />
                 </label>
               </div>

@@ -380,6 +380,9 @@ try {
         assert.equal(reversed.correct, current.q.word.text);
         assert.ok(reversed.options.includes(reversed.correct));
         await direction.click();
+        await until((s) => s.session.direction === "spelling");
+        await mini.getByRole("textbox", { name: "补全拼写" }).waitFor();
+        await direction.click();
         await until((s) => s.session.direction === "foreign");
         assert.deepEqual((await question()).options, current.options);
         recent = reversed.s.choiceHistory[id];

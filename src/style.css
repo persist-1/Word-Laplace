@@ -2846,6 +2846,39 @@ small {
   max-width: 65%;
   min-width: 0;
 }
+.learning-checks {
+  border: 0;
+  min-width: 0;
+  margin: 16px 0 0;
+  padding: 0 0 14px;
+}
+.learning-checks legend {
+  padding: 0;
+  font-size: var(--text-11);
+  font-weight: 500;
+}
+.learning-checks legend span {
+  margin-left: 12px;
+  font-size: var(--text-10);
+  color: var(--muted-foreground);
+  font-weight: 400;
+}
+.learning-checks .filter-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 14px;
+  margin-top: 10px;
+}
+@container workspace (650px <= width < 1000px) {
+  .learning-checks .filter-choices {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.learning-checks .filter-choices label {
+  min-height: 25px;
+  font-size: var(--text-11);
+  gap: 8px;
+}
 .learning-settings .motion-settings {
   margin: 0;
 }
@@ -3690,6 +3723,72 @@ small {
     transparent
   );
 }
+.mini-word-area.spelling-area {
+  padding-block: 3px;
+}
+.spelling-area .mini-word-row,
+.spelling-area .mini-meaning {
+  flex-shrink: 0;
+}
+.spelling-area .mini-meaning {
+  line-height: 1.35;
+  margin: 4px 0 0;
+  max-height: 2lh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.mini-test-progress + .spelling-area .mini-meaning {
+  max-height: 3lh;
+}
+.spelling-area .mini-word-line h1 {
+  cursor: text;
+  letter-spacing: 0;
+  white-space: pre-wrap;
+}
+.spelling-slot {
+  display: inline-block;
+  min-width: 0.66em;
+  margin-inline: 0.05em;
+  text-align: center;
+  color: var(--primary);
+}
+.spelling-slot[data-filled="true"] {
+  box-shadow: inset 0 -2px color-mix(in srgb, var(--primary) 45%, transparent);
+}
+.spelling-slot[data-active="true"] {
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--primary) 14%, transparent);
+}
+.spelling-bar {
+  align-items: center;
+  gap: 9px;
+  padding-inline: 16px;
+}
+.spelling-field {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--effect-ink, var(--line));
+  border-radius: 8px;
+  padding-right: 12px;
+}
+.spelling-field:focus-within {
+  border-color: var(--effect-ink, var(--primary));
+}
+.spelling-field input {
+  flex: 1;
+  height: 33px;
+  padding-block: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: var(--text-13);
+}
+.spelling-field > span {
+  font-size: var(--text-10);
+}
 .answer-option kbd {
   flex: none;
 }
@@ -3773,6 +3872,7 @@ small {
   overflow-wrap: anywhere;
 }
 .feedback-answer {
+  overflow-wrap: anywhere;
   font-size: var(--text-12);
   color: color-mix(
     in srgb,

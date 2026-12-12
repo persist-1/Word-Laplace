@@ -8,6 +8,11 @@ import {
 } from "react";
 import {
   answerQuestion,
+  checkDirections,
+  prepareQuestion,
+  spellingMatches,
+  directionLabels,
+  type Direction,
   buildChoicePool,
   offeredChoices,
   finishRecord,
@@ -34,6 +39,14 @@ import {
   enterWord,
   playAnswer,
 } from "./learning-motion";
+import Spelling from "./Spelling";
+
+const nextDirection: Record<Direction, Direction> = {
+  foreign: "chinese",
+  chinese: "spelling",
+  spelling: "foreign",
+};
+
 function LearningStages({ session }: { session: Session }) {
   const included = session.all.filter(
     (card) => !session.excluded?.includes(card.word.id),
@@ -45,6 +58,7 @@ function LearningStages({ session }: { session: Session }) {
         ? 1
         : 0
       : 2;
+  const checkCount = included.length * checkDirections(session.checks).length;
   const stages = [
     ...(["new", "review"] as const).map((kind, i) => {
       const cards = included.filter((card) => card.kind === kind);
@@ -55,9 +69,9 @@ function LearningStages({ session }: { session: Session }) {
       };
     }),
     {
-      name: "双向巩固",
-      total: included.length * 2,
-      passed: included.length * 2 - session.questions.length,
+      name: "学习检验",
+      total: checkCount,
+      passed: checkCount - session.questions.length,
     },
   ];
   return (
@@ -186,40 +200,51 @@ export default function Mini() {
     setFeedback(null);
     lock.current = false;
   }, [excludedKey, endedLearning]);
-  useEffect(() => {
-    let live = true;
-    setFeedback(null);
-    setReaction(null);
-    setError("");
-    lock.current = false;
-    if (session)
-      void loadWords(session.bookId)
-        .then((w) => {
-          if (live) setSource({ id: session.id, words: w });
-        })
-        .catch(() => {
-          if (live) setError("词库读取失败");
-        });
-    return () => {
-      live = false;
-    };
-  }, [session?.id, loadAttempt]);
-  const pool = useMemo(
-    () => (source ? buildChoicePool(source.words) : null),
-    [source],
-  );
   const isQuiz = session?.phase === "quiz",
     card = session?.queue[0],
     q = session?.questions[0],
     direction = session?.mode === "test" ? session.direction : q?.direction,
     word = feedback?.word || (isQuiz ? q?.word : card?.word);
   const options = session ? offeredChoices(session) : undefined;
+  const needsPool =
+    isQuiz &&
+    direction !== "spelling" &&
+    !options &&
+    !feedback &&
+    !reaction &&
+    source?.id !== session?.id;
+  useEffect(() => {
+    setFeedback(null);
+    setReaction(null);
+    setError("");
+    lock.current = false;
+  }, [session?.id]);
+  useEffect(() => {
+    if (!needsPool || !session) return;
+    let live = true;
+    setError("");
+    void loadWords(session.bookId)
+      .then((w) => {
+        if (live) setSource({ id: session.id, words: w });
+      })
+      .catch(() => {
+        if (live) setError("词库读取失败");
+      });
+    return () => {
+      live = false;
+    };
+  }, [session?.id, needsPool, loadAttempt]);
+  const pool = useMemo(
+    () => (source ? buildChoicePool(source.words) : null),
+    [source],
+  );
   useEffect(() => {
     if (
       !isQuiz ||
       !session ||
       !q ||
       !direction ||
+      direction === "spelling" ||
       options ||
       reaction ||
       feedback ||
@@ -247,6 +272,7 @@ export default function Mini() {
   ]);
   useLayoutEffect(() => {
     if (!prompt.current) return;
+    prompt.current.scrollTop = 0;
     return enterWord(prompt.current, s.learningMotion.transition);
   }, [
     session?.id,
@@ -318,6 +344,13 @@ export default function Mini() {
     update((x) => ({
       ...x,
       session: result.session,
+      records:
+        result.session.phase === "done"
+          ? [
+              finishRecord(result.session),
+              ...x.records.filter((r) => r.id !== current.id),
+            ]
+          : x.records,
       progress: {
         ...x.progress,
         [evaluated.word.id]: {
@@ -365,22 +398,24 @@ export default function Mini() {
     const shown = offeredChoices(current);
     if (
       !q ||
-      !shown ||
       !direction ||
       q.word.id !== session.questions[0]?.word.id ||
       (current.mode === "test" ? current.direction : q.direction) !==
         direction ||
-      (index === 3 ? current.mode !== "test" : shown[index] !== choice)
+      (index === 3
+        ? current.mode !== "test"
+        : direction === "spelling"
+          ? !q.blanks || index !== 0
+          : shown?.[index] !== choice)
     )
       return;
     lock.current = true;
     const correct = direction === "foreign" ? q.word.meaning : q.word.text;
-    const result =
-      current.mode === "test" && index === 3
-        ? "unknown"
-        : choice === correct
-          ? "correct"
-          : "wrong";
+    const matches =
+      direction === "spelling"
+        ? spellingMatches(choice, correct)
+        : choice === correct;
+    const result = index === 3 ? "unknown" : matches ? "correct" : "wrong";
     const record: Answer = {
       word: q.word,
       direction,
@@ -431,7 +466,7 @@ export default function Mini() {
   const mastery =
     activeLearning && word ? (
       <MasteryButton
-        word={word.text}
+        word={direction === "spelling" ? "当前词" : word.text}
         mastered={Boolean(s.progress[word.id]?.mastered)}
         onClick={() => {
           const current = getState().session;
@@ -479,12 +514,71 @@ export default function Mini() {
       return;
     update((state) => ({
       ...state,
-      session: {
+      session: prepareQuestion({
         ...current,
-        direction: current.direction === "foreign" ? "chinese" : "foreign",
-      },
+        direction: nextDirection[current.direction],
+      }),
     }));
   }
+  const progress =
+    session &&
+    session.phase !== "done" &&
+    (session.mode === "learn" ? (
+      <div className="mini-progress-line">
+        <span>
+          {isQuiz ? (
+            <>
+              待通过{" "}
+              <strong className="stat-number">
+                {session.questions.length}
+              </strong>{" "}
+              题
+            </>
+          ) : (
+            <>
+              新词{" "}
+              <strong className="stat-number">
+                {session.queue.filter((card) => card.kind === "new").length}
+              </strong>{" "}
+              · 复习{" "}
+              <strong className="stat-number">
+                {session.queue.filter((card) => card.kind === "review").length}
+              </strong>
+            </>
+          )}
+        </span>
+        {!isQuiz && (
+          <span>
+            <strong className="stat-number">
+              {
+                session.completed.filter(
+                  (id) => !session.excluded?.includes(id),
+                ).length
+              }
+            </strong>{" "}
+            /{" "}
+            <strong className="stat-number">
+              {
+                session.all.filter(
+                  (card) => !session.excluded?.includes(card.word.id),
+                ).length
+              }
+            </strong>{" "}
+            词已完成
+          </span>
+        )}
+      </div>
+    ) : (
+      <div className="mini-progress-line">
+        <span>
+          <strong className="stat-number">{session.answers.length + 1}</strong>{" "}
+          /{" "}
+          <strong className="stat-number">
+            {session.answers.length + session.questions.length}
+          </strong>
+        </span>
+      </div>
+    ));
   return (
     <div className="mini-shell">
       <header className="mini-header">
@@ -508,7 +602,7 @@ export default function Mini() {
             <button
               className="icon-button direction-toggle"
               aria-label="切换出题方向"
-              title={direction === "foreign" ? "换为中译词" : "换为词译中"}
+              title={`换为${directionLabels[nextDirection[session.direction]]}`}
               aria-disabled={Boolean(reaction)}
               onClick={changeDirection}
             >
@@ -521,9 +615,11 @@ export default function Mini() {
             >
               {feedback
                 ? "再巩固一次"
-                : direction === "foreign"
-                  ? "选择中文释义"
-                  : "选择对应词汇"}
+                : direction === "spelling"
+                  ? "拼写测试"
+                  : direction === "foreign"
+                    ? "选择中文释义"
+                    : "选择对应词汇"}
             </span>
           ) : null}
           {activeLearning || activeTest ? (
@@ -585,12 +681,17 @@ export default function Mini() {
               <h1 className="feedback-word">{feedback.word.text}</h1>
               {mastery}
             </div>
-            <p className="feedback-answer">正确答案：{feedback.correct}</p>
+            <p className="feedback-answer">
+              {feedback.direction === "spelling"
+                ? `你的拼写：${feedback.choice}`
+                : `正确答案：${feedback.correct}`}
+            </p>
           </div>
           <div className="mini-answer-bar">
             <span className="muted">已放回队尾</span>
             <button
               className="button primary"
+              autoFocus
               onClick={() => {
                 setFeedback(null);
                 started.current = performance.now();
@@ -602,6 +703,26 @@ export default function Mini() {
             </button>
           </div>
         </>
+      ) : isQuiz && direction === "spelling" && q?.blanks ? (
+        <Spelling
+          key={`${session.id}-${session.answers.length}-${q.word.id}`}
+          word={q.word}
+          blanks={q.blanks}
+          test={session.mode === "test"}
+          mastery={mastery}
+          progress={progress}
+          prompt={prompt}
+          answerBar={answerBar}
+          answer={answer}
+          motion={s.learningMotion.answer}
+          result={
+            reaction?.answer.result as
+              | "correct"
+              | "wrong"
+              | "unknown"
+              | undefined
+          }
+        />
       ) : (
         <>
           <div
@@ -627,74 +748,7 @@ export default function Mini() {
             </div>
             {!isQuiz ? <p className="mini-meaning">{word?.meaning}</p> : null}
           </div>
-          {session.mode === "learn" ? (
-            <div className="mini-progress-line">
-              <span>
-                {isQuiz ? (
-                  <>
-                    待通过{" "}
-                    <strong className="stat-number">
-                      {session.questions.length}
-                    </strong>{" "}
-                    题
-                  </>
-                ) : (
-                  <>
-                    新词{" "}
-                    <strong className="stat-number">
-                      {
-                        session.queue.filter((card) => card.kind === "new")
-                          .length
-                      }
-                    </strong>{" "}
-                    · 复习{" "}
-                    <strong className="stat-number">
-                      {
-                        session.queue.filter((card) => card.kind === "review")
-                          .length
-                      }
-                    </strong>
-                  </>
-                )}
-              </span>
-              <span>
-                {isQuiz ? (
-                  "两个方向各答对一次"
-                ) : (
-                  <>
-                    <strong className="stat-number">
-                      {
-                        session.completed.filter(
-                          (id) => !session.excluded?.includes(id),
-                        ).length
-                      }
-                    </strong>{" "}
-                    /{" "}
-                    <strong className="stat-number">
-                      {
-                        session.all.filter(
-                          (card) => !session.excluded?.includes(card.word.id),
-                        ).length
-                      }
-                    </strong>{" "}
-                    词已完成
-                  </>
-                )}
-              </span>
-            </div>
-          ) : (
-            <div className="mini-progress-line">
-              <span>
-                <strong className="stat-number">
-                  {session.answers.length + 1}
-                </strong>{" "}
-                /{" "}
-                <strong className="stat-number">
-                  {session.answers.length + session.questions.length}
-                </strong>
-              </span>
-            </div>
-          )}
+          {progress}
           <div
             ref={answerBar}
             className={`mini-answer-bar ${isQuiz ? "quiz-answers" : ""}`}
@@ -737,7 +791,9 @@ export default function Mini() {
                         kind={reaction.kind}
                         result={
                           reaction.answer.result as
-                            "correct" | "wrong" | "unknown"
+                            | "correct"
+                            | "wrong"
+                            | "unknown"
                         }
                       />
                     ) : null}

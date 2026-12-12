@@ -7,10 +7,13 @@ import {
   defaultRecordFilters,
   matchesRecord,
   recordRangeLabel,
+  time,
+  recordInterval,
 } from "./record-filtering";
 import { Badge, Empty, Icon, IconButton, Modal, PageTitle, number } from "./ui";
 import {
   finishRecord,
+  directionLabels,
   type Answer,
   type Direction,
   type RecordItem,
@@ -38,11 +41,6 @@ const labels: Record<Result, string> = {
 };
 const date = (v: number) =>
   new Date(v).toLocaleDateString("zh-CN", { month: "2-digit", day: "2-digit" });
-const time = (v: number) =>
-  new Date(v).toLocaleTimeString("zh-CN", {
-    hour: "2-digit",
-    minute: "2-digit",
-  });
 export default function Records({
   focusId = "",
   onLocated,
@@ -130,7 +128,7 @@ export default function Records({
         {layout === "list" ? (
           <div className="record-columns">
             <span>任务 / 词库</span>
-            <span>时间</span>
+            <span>开始时间</span>
             <span>词数</span>
             <span>状态</span>
             <span />
@@ -377,8 +375,7 @@ export function RecordDialog({
           <div>
             <h3>{record.bookName}</h3>
             <span className="muted">
-              {date(record.started)} · {time(record.started)}
-              {record.ended ? ` — ${time(record.ended)}` : ""}
+              {recordInterval(record.started, record.ended)}
             </span>
           </div>
           <Badge tone={record.status === "已完成" ? "success" : "neutral"}>
@@ -413,17 +410,17 @@ export function RecordDialog({
               </strong>
             </div>
             <div>
-              <span>末尾测试</span>
+              <span>学习检验</span>
               <strong>
-                {record.phase === "learn"
-                  ? "未开始"
-                  : record.phase === "quiz"
-                    ? record.status === "进行中"
+                {record.checks?.length === 0
+                  ? "已跳过"
+                  : record.phase === "learn"
+                    ? "未开始"
+                    : record.phase === "quiz" && record.status === "进行中"
                       ? "进行中"
-                      : "未完成"
-                    : record.status === "已完成"
-                      ? "已完成"
-                      : "双向巩固"}
+                      : record.status === "已完成"
+                        ? "已完成"
+                        : "未完成"}
               </strong>
             </div>
           </div>
@@ -533,11 +530,7 @@ export function RecordDialog({
                     <small>{answer.word.meaning}</small>
                   </div>
                   <div className="answer-choice">
-                    <small>
-                      {answer.direction === "foreign"
-                        ? "词汇 → 中文"
-                        : "中文 → 词汇"}
-                    </small>
+                    <small>{directionLabels[answer.direction]}</small>
                     <span>
                       {answer.result === "unanswered"
                         ? "—"
@@ -562,7 +555,7 @@ export function RecordDialog({
               <Empty
                 title={
                   record.mode === "learn" && !record.answers.length
-                    ? "暂无末尾测试作答"
+                    ? "暂无学习检验作答"
                     : "没有符合条件的单词"
                 }
               />

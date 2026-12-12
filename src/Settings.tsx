@@ -12,6 +12,7 @@ import { MotionSettings } from "./learning-motion";
 import { useActions } from "./context";
 import { Icon, KeyCaps, PageTitle } from "./ui";
 import { Select } from "./Select";
+import { checkDirections, learningChecks } from "./model";
 export default function Settings({
   windowConfigRequest = 0,
 }: {
@@ -176,6 +177,33 @@ export default function Settings({
                 />
               </label>
             </div>
+            <fieldset className="learning-checks">
+              <legend>
+                学习检验
+                <span aria-live="polite">
+                  {s.learningChecks.length
+                    ? `每词 ${checkDirections(s.learningChecks).length} 题`
+                    : "跳过检验"}
+                </span>
+              </legend>
+              <div className="filter-choices">
+                {learningChecks.map(({ id, label }) => (
+                  <label key={id}>
+                    <input
+                      type="checkbox"
+                      checked={s.learningChecks.includes(id)}
+                      onChange={() => update((state) => ({
+                        ...state,
+                        learningChecks: state.learningChecks.includes(id)
+                          ? state.learningChecks.filter((key) => key !== id)
+                          : [...state.learningChecks, id],
+                      }))}
+                    />
+                    {label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
           </section>
           <MotionSettings
             value={s.learningMotion}

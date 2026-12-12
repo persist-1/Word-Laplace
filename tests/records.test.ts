@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   defaultRecordFilters,
   localDateKey,
+  recordInterval,
   matchesRecord,
   recordDateBounds,
 } from "../src/record-filtering.ts";
@@ -96,4 +97,13 @@ test("全部时间不受日期限制，清空类型选择不会被当作全部�
     false,
   );
   assert.equal(localDateKey(new Date(2026, 0, 2)), "2026-01-02");
+});
+
+test("记录按本地日期显示，跨午夜补日期，跨年补年份", () => {
+  const night = new Date(2026, 11, 28, 23, 30).getTime();
+  assert.equal(recordInterval(night), "12/28 · 23:30");
+  assert.equal(recordInterval(night, night + 60000), "12/28 · 23:30 — 23:31");
+  assert.equal(recordInterval(night, new Date(2026, 11, 29, 0, 0).getTime()), "12/28 23:30 — 12/29 00:00");
+  assert.equal(recordInterval(night, new Date(2026, 11, 31, 8, 20).getTime()), "12/28 23:30 — 12/31 08:20");
+  assert.equal(recordInterval(night, new Date(2027, 0, 1, 8, 20).getTime()), "2026/12/28 23:30 — 2027/01/01 08:20");
 });

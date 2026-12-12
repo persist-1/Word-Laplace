@@ -2,6 +2,8 @@ import { useSyncExternalStore } from "react";
 import initialBooks from "./books.json";
 import {
   stopRecord,
+  normalizeChecks,
+  type LearningCheck,
   excludeMasteredWord,
   finishRecord,
   reviewCountFor,
@@ -27,6 +29,7 @@ export type State = {
   books: Book[];
   addedBuiltinBooks?: string[];
   selected: string;
+  learningChecks: LearningCheck[];
   learningDefaults: { newCount: number; reviewCount: number };
   progress: Record<string, Progress>;
   session: Session | null;
@@ -66,6 +69,7 @@ const defaults: State = {
   books: initialBooks.map((book) => ({ ...book, learned: 0 })),
   addedBuiltinBooks: addedBuiltinBookIds,
   selected: initialBooks[0].id,
+  learningChecks: ["both"],
   learningDefaults: { newCount: 10, reviewCount: 20 },
   progress: {},
   session: null,
@@ -191,6 +195,7 @@ function normalize(saved: State): State {
         ? saved.learningMotion.answer
         : "glow",
     },
+    learningChecks: normalizeChecks(saved.learningChecks),
     learningDefaults: {
       ...defaults.learningDefaults,
       ...saved.learningDefaults,
@@ -321,6 +326,7 @@ export function offerQuizChoices(
     current.id !== id ||
     current.phase !== "quiz" ||
     current.answers.length !== turn ||
+    direction === "spelling" ||
     question?.word.id !== wordId ||
     (current.mode === "test" ? current.direction : question.direction) !==
       direction ||

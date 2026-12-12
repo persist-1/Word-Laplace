@@ -24,6 +24,24 @@ export function localDateKey(value: number | Date) {
   const d = new Date(value);
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 }
+const clock = new Intl.DateTimeFormat("zh-CN", {
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+export const time = (value: number) => clock.format(value);
+export function recordInterval(started: number, ended?: number) {
+  const from = localDateKey(started);
+  const to = ended == null ? from : localDateKey(ended);
+  const offset = from.slice(0, 4) === to.slice(0, 4) ? 5 : 0;
+  const day = (key: string) => key.slice(offset).replaceAll("-", "/");
+  if (from !== to && ended != null)
+    return `${day(from)} ${time(started)} — ${day(to)} ${time(ended)}`;
+  return (
+    `${day(from)} · ${time(started)}` +
+    (ended == null ? "" : ` — ${time(ended)}`)
+  );
+}
 export function defaultRecordFilters(range = "today"): RecordFilters {
   return {
     range,
