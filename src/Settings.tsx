@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { selectBook, update, useStore } from "./store";
+import { update, useStore } from "./store";
 import {
   chordFromEvent,
   shortcutDefinitions,
@@ -12,7 +12,61 @@ import { MotionSettings } from "./learning-motion";
 import { useActions } from "./context";
 import { Icon, KeyCaps, PageTitle } from "./ui";
 import { Select } from "./Select";
-import { checkDirections, learningChecks } from "./model";
+import { ScopeSelect } from "./ScopeSelect";
+import { checkDirections, learningChecks, directionLabels } from "./model";
+const studyTabs = ["学习配置", "测试配置", "通用"];
+const windowTabs = ["主窗口", "小窗口", "通用"];
+
+function SettingsSubtabs({
+  id,
+  label,
+  items,
+  value,
+  onChange,
+}: {
+  id: string;
+  label: string;
+  items: string[];
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  return (
+    <div
+      className="segmented text-segments shortcut-tabs"
+      role="tablist"
+      aria-label={label}
+    >
+      {items.map((item, index) => (
+        <button
+          key={item}
+          id={id + "-tab-" + index}
+          role="tab"
+          aria-controls={id + "-panel"}
+          aria-selected={value === item}
+          tabIndex={value === item ? 0 : -1}
+          className={value === item ? "active" : ""}
+          onClick={() => onChange(item)}
+          onKeyDown={(event) => {
+            const next = (
+              {
+                ArrowRight: (index + 1) % items.length,
+                ArrowLeft: (index + items.length - 1) % items.length,
+                Home: 0,
+                End: items.length - 1,
+              } as Record<string, number>
+            )[event.key];
+            if (next === undefined) return;
+            event.preventDefault();
+            onChange(items[next]);
+            document.getElementById(id + "-tab-" + next)?.focus();
+          }}
+        >
+          {item}
+        </button>
+      ))}
+    </div>
+  );
+}
 export default function Settings({
   windowConfigRequest = 0,
 }: {
@@ -20,10 +74,12 @@ export default function Settings({
 }) {
   const s = useStore(),
     a = useActions(),
-    [tab, setTab] = useState("学习配置"),
+    [tab, setTab] = useState("学测配置"),
+    [studyTab, setStudyTab] = useState(studyTabs[0]),
     [editing, setEditing] = useState<string | null>(null),
     [shortcutTab, setShortcutTab] = useState("主窗口"),
     [windowTab, setWindowTab] = useState("主窗口");
+  const motionKey = studyTab === "测试配置" ? "testMotion" : "learningMotion";
   const windowKind: WindowKind = windowTab === "小窗口" ? "mini" : "main";
   const appearance = s.windowAppearance[windowKind];
   const [fontStatus, setFontStatus] = useState<"idle" | "loading" | "error">(
@@ -100,7 +156,7 @@ export default function Settings({
     <>
       <PageTitle title="设置" />
       <div className="segmented text-segments settings-tabs">
-        {["学习配置", "窗口配置", "状态与快捷键"].map((x) => (
+        {["学测配置", "窗口配置", "状态与快捷键"].map((x) => (
           <button
             key={x}
             onClick={() => setTab(x)}
@@ -110,151 +166,200 @@ export default function Settings({
           </button>
         ))}
       </div>
-      {tab === "学习配置" ? (
-        <div className="settings-panel learning-settings">
-          <section className="learning-defaults" aria-label="默认学习配置">
-            <div className="setting-row">
-              <div>
-                <strong>默认词库</strong>
-              </div>
-              <Select
-                label="默认词库"
-                className="settings-book-select"
-                value={s.selected}
-                searchPlaceholder="搜索词库名称"
-                options={s.books.map((book) => ({
-                  value: book.id,
-                  label: book.name,
-                  keywords: `${book.cover} ${book.lang}`,
-                  meta: book.lang,
-                }))}
-                onChange={selectBook}
-              />
-            </div>
-            <div className="setting-row learning-counts">
-              <label htmlFor="default-new-count">
-                <strong>默认新词数量</strong>
-                <input
-                  id="default-new-count"
-                  type="number"
-                  min="0"
-                  step="1"
-                  value={s.learningDefaults.newCount}
-                  onChange={(event) =>
-                    update((x) => ({
-                      ...x,
-                      learningDefaults: {
-                        ...x.learningDefaults,
-                        newCount: Math.max(
-                          0,
-                          Math.trunc(Number(event.target.value) || 0),
-                        ),
-                      },
-                    }))
-                  }
-                />
-              </label>
-              <label htmlFor="default-review-count">
-                <strong>默认复习数量</strong>
-                <input
-                  id="default-review-count"
-                  type="number"
-                  min="0"
-                  step="1"
-                  value={s.learningDefaults.reviewCount}
-                  onChange={(event) =>
-                    update((x) => ({
-                      ...x,
-                      learningDefaults: {
-                        ...x.learningDefaults,
-                        reviewCount: Math.max(
-                          0,
-                          Math.trunc(Number(event.target.value) || 0),
-                        ),
-                      },
-                    }))
-                  }
-                />
-              </label>
-            </div>
-            <fieldset className="learning-checks">
-              <legend>
-                学习检验
-                <span aria-live="polite">
-                  {s.learningChecks.length
-                    ? `每词 ${checkDirections(s.learningChecks).length} 题`
-                    : "跳过检验"}
-                </span>
-              </legend>
-              <div className="filter-choices">
-                {learningChecks.map(({ id, label }) => (
-                  <label key={id}>
-                    <input
-                      type="checkbox"
-                      checked={s.learningChecks.includes(id)}
-                      onChange={() => update((state) => ({
-                        ...state,
-                        learningChecks: state.learningChecks.includes(id)
-                          ? state.learningChecks.filter((key) => key !== id)
-                          : [...state.learningChecks, id],
-                      }))}
-                    />
-                    {label}
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          </section>
-          <MotionSettings
-            value={s.learningMotion}
-            onChange={(learningMotion) =>
-              update((x) => ({ ...x, learningMotion }))
-            }
+      {tab === "学测配置" ? (
+        <div className="settings-panel">
+          <SettingsSubtabs
+            id="study"
+            label="学测配置栏目"
+            items={studyTabs}
+            value={studyTab}
+            onChange={setStudyTab}
           />
+          <div
+            id="study-panel"
+            role="tabpanel"
+            aria-labelledby={"study-tab-" + studyTabs.indexOf(studyTab)}
+            className={
+              studyTab === "通用" ? "study-general" : "learning-settings"
+            }
+          >
+            {studyTab === "通用" ? (
+              <>
+                <div className="setting-row">
+                  <div>
+                    <strong>默认词库</strong>
+                  </div>
+                  <ScopeSelect
+                    label="默认词库"
+                    className="settings-book-select"
+                  />
+                </div>
+                <label className="setting-row merge-setting">
+                  <strong>
+                    合并重复词汇
+                    <small>
+                      仅限分组，同写法同释义只出一次，学习进度同步到原词库
+                    </small>
+                  </strong>
+                  <input
+                    type="checkbox"
+                    aria-label="合并重复词汇"
+                    checked={s.mergeDuplicates}
+                    onChange={() =>
+                      update((x) => ({
+                        ...x,
+                        mergeDuplicates: !x.mergeDuplicates,
+                      }))
+                    }
+                  />
+                </label>
+              </>
+            ) : (
+              <>
+                <section className="learning-defaults" aria-label={studyTab}>
+                  {studyTab === "学习配置" ? (
+                    <>
+                      <div className="setting-row learning-counts">
+                        <label htmlFor="default-new-count">
+                          <strong>默认新词数量</strong>
+                          <input
+                            id="default-new-count"
+                            type="number"
+                            min="0"
+                            step="1"
+                            value={s.learningDefaults.newCount}
+                            onChange={(event) =>
+                              update((x) => ({
+                                ...x,
+                                learningDefaults: {
+                                  ...x.learningDefaults,
+                                  newCount: Math.max(
+                                    0,
+                                    Math.trunc(Number(event.target.value) || 0),
+                                  ),
+                                },
+                              }))
+                            }
+                          />
+                        </label>
+                        <label htmlFor="default-review-count">
+                          <strong>默认复习数量</strong>
+                          <input
+                            id="default-review-count"
+                            type="number"
+                            min="0"
+                            step="1"
+                            value={s.learningDefaults.reviewCount}
+                            onChange={(event) =>
+                              update((x) => ({
+                                ...x,
+                                learningDefaults: {
+                                  ...x.learningDefaults,
+                                  reviewCount: Math.max(
+                                    0,
+                                    Math.trunc(Number(event.target.value) || 0),
+                                  ),
+                                },
+                              }))
+                            }
+                          />
+                        </label>
+                      </div>
+                      <fieldset className="learning-checks">
+                        <legend>
+                          学习检验
+                          <span aria-live="polite">
+                            {s.learningChecks.length
+                              ? `每词 ${checkDirections(s.learningChecks).length} 题`
+                              : "跳过检验"}
+                          </span>
+                        </legend>
+                        <div className="filter-choices">
+                          {learningChecks.map(({ id, label }) => (
+                            <label key={id}>
+                              <input
+                                type="checkbox"
+                                checked={s.learningChecks.includes(id)}
+                                onChange={() =>
+                                  update((state) => ({
+                                    ...state,
+                                    learningChecks:
+                                      state.learningChecks.includes(id)
+                                        ? state.learningChecks.filter(
+                                            (key) => key !== id,
+                                          )
+                                        : [...state.learningChecks, id],
+                                  }))
+                                }
+                              />
+                              {label}
+                            </label>
+                          ))}
+                        </div>
+                      </fieldset>
+                    </>
+                  ) : (
+                    <>
+                      {(
+                        [
+                          ["scope", "词汇范围", ["已学词汇", "全部词汇"]],
+                          ["order", "出题顺序", ["乱序测试", "顺序测试"]],
+                          [
+                            "direction",
+                            "出题方向",
+                            Object.entries(directionLabels).map(
+                              ([value, label]) => ({ value, label }),
+                            ),
+                          ],
+                        ] as const
+                      ).map(([key, label, options]) => (
+                        <div key={key} className="setting-row">
+                          <strong>{label}</strong>
+                          <Select
+                            label={label}
+                            options={options}
+                            value={s.testDefaults[key]}
+                            onChange={(value) =>
+                              update((x) => ({
+                                ...x,
+                                testDefaults: {
+                                  ...x.testDefaults,
+                                  [key]: value,
+                                },
+                              }))
+                            }
+                          />
+                        </div>
+                      ))}
+                    </>
+                  )}
+                </section>
+                <MotionSettings
+                  key={motionKey}
+                  test={studyTab === "测试配置"}
+                  value={s[motionKey]}
+                  onChange={(value) =>
+                    update((x) => ({ ...x, [motionKey]: value }))
+                  }
+                />
+              </>
+            )}
+          </div>
         </div>
       ) : tab === "窗口配置" ? (
         <div className="settings-panel">
-          <div
-            className="segmented text-segments shortcut-tabs"
-            role="tablist"
-            aria-label="窗口配置栏目"
-          >
-            {["主窗口", "小窗口", "通用"].map((group, index) => (
-              <button
-                key={group}
-                id={`window-tab-${index}`}
-                role="tab"
-                aria-selected={windowTab === group}
-                aria-controls="window-panel"
-                tabIndex={windowTab === group ? 0 : -1}
-                className={windowTab === group ? "active" : ""}
-                onClick={() => setWindowTab(group)}
-                onKeyDown={(event) => {
-                  const next =
-                    event.key === "ArrowRight"
-                      ? (index + 1) % 3
-                      : event.key === "ArrowLeft"
-                        ? (index + 2) % 3
-                        : event.key === "Home"
-                          ? 0
-                          : event.key === "End"
-                            ? 2
-                            : -1;
-                  if (next < 0) return;
-                  event.preventDefault();
-                  setWindowTab(["主窗口", "小窗口", "通用"][next]);
-                  document.getElementById(`window-tab-${next}`)?.focus();
-                }}
-              >
-                {group}
-              </button>
-            ))}
-          </div>
+          <SettingsSubtabs
+            id="window"
+            label="窗口配置栏目"
+            items={windowTabs}
+            value={windowTab}
+            onChange={setWindowTab}
+          />
           <div
             id="window-panel"
             className="window-settings-content"
             role="tabpanel"
-            aria-labelledby={`window-tab-${["主窗口", "小窗口", "通用"].indexOf(windowTab)}`}
+            aria-labelledby={`window-tab-${windowTabs.indexOf(windowTab)}`}
           >
             {windowTab !== "通用" ? (
               <>

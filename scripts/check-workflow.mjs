@@ -228,7 +228,8 @@ try {
   assert.equal((await saved()).session.queue[0].word.id, firstWord);
   assert.equal((await saved()).session.queue[0].stage, 2);
   // A settings switch must use the same lifecycle as the title-bar selector.
-  await settings("学习配置");
+  await settings("学测配置");
+  await page.getByRole("tab", { name: "通用", exact: true }).click();
   await choose("默认词库", "日语 N5 词汇", "N5");
   await waitState((state) => !state.session);
   await start("test");

@@ -6,6 +6,8 @@ export type SelectOption = {
   label: string;
   keywords?: string;
   meta?: string;
+  kind?: "单独词库" | "分组词库";
+  disabled?: boolean;
 };
 type Props = {
   label: string;
@@ -57,16 +59,20 @@ export function Select({
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const normalized = options.map((option) =>
+  const [kind, setKind] = useState("全部");
+  const normalized: SelectOption[] = options.map((option) =>
     typeof option === "string" ? { value: option, label: option } : option,
   );
-  const filtered = normalized.filter((option) =>
-    `${option.label} ${option.keywords || ""}`
-      .toLocaleLowerCase()
-      .includes(query.trim().toLocaleLowerCase()),
+  const scoped = normalized.some((option) => option.kind);
+  const filtered = normalized.filter(
+    (option) =>
+      (!scoped || kind === "全部" || option.kind === kind) &&
+      `${option.label} ${option.keywords || ""}`
+        .toLocaleLowerCase()
+        .includes(query.trim().toLocaleLowerCase()),
   );
   const selected = normalized.find((option) => option.value === value);
-  const height = 55 + Math.min(5, filtered.length || 1) * 38;
+  const height = (scoped ? 96 : 55) + Math.min(5, filtered.length || 1) * 38;
   function close(restoreFocus = true) {
     panel.current?.hidePopover();
     setOpen(false);
@@ -74,6 +80,7 @@ export function Select({
   }
   function show(initialQuery = "") {
     if (disabled) return;
+    setKind("全部");
     setQuery(initialQuery);
     setActive(
       initialQuery
@@ -89,21 +96,28 @@ export function Select({
       positionPopup(
         trigger.current,
         panel.current,
-        55 + Math.min(5, normalized.length || 1) * 38,
+        (scoped ? 96 : 55) + Math.min(5, normalized.length || 1) * 38,
+        scoped ? 278 : 214,
       );
     requestAnimationFrame(() => search.current?.focus());
   }
   function choose(option: SelectOption) {
+    if (option.disabled) return;
     onChange(option.value);
     close();
   }
   useEffect(() => {
     if (!open) return;
     if (trigger.current && panel.current)
-      positionPopup(trigger.current, panel.current, height);
+      positionPopup(trigger.current, panel.current, height, scoped ? 278 : 214);
     const reposition = () => {
       if (trigger.current && panel.current)
-        positionPopup(trigger.current, panel.current, height);
+        positionPopup(
+          trigger.current,
+          panel.current,
+          height,
+          scoped ? 278 : 214,
+        );
     };
     window.addEventListener("resize", reposition);
     return () => window.removeEventListener("resize", reposition);
@@ -133,7 +147,11 @@ export function Select({
           ),
         ),
       );
-    } else if (event.key === "Enter") {
+    } else if (
+      event.key === "Enter" &&
+      event.target === search.current &&
+      !event.nativeEvent.isComposing
+    ) {
       event.preventDefault();
       if (filtered[active]) choose(filtered[active]);
     } else if (event.key === "Home" && event.target !== search.current) {
@@ -171,6 +189,7 @@ export function Select({
           }
         }}
       >
+        {selected?.kind === "分组词库" && <Icon name="folder" size={15} />}
         <span>{selected?.label || "请选择"}</span>
         <Icon name="down" size={14} />
       </button>
@@ -214,6 +233,29 @@ export function Select({
             </button>
           ) : null}
         </div>
+        {scoped && open && (
+          <div
+            className="scope-tabs segmented text-segments"
+            role="group"
+            aria-label="词库类型"
+          >
+            {["全部", "单独词库", "分组词库"].map((key) => (
+              <button
+                key={key}
+                type="button"
+                aria-pressed={kind === key}
+                className={kind === key ? "active" : ""}
+                onClick={() => {
+                  setKind(key);
+                  setActive(0);
+                  search.current?.focus();
+                }}
+              >
+                {key}
+              </button>
+            ))}
+          </div>
+        )}
         <div
           ref={list}
           id={`${id}-list`}
@@ -228,9 +270,11 @@ export function Select({
               data-index={index}
               role="option"
               aria-label={option.label}
+              aria-disabled={option.disabled}
+              aria-description={option.meta}
               aria-selected={option.value === value}
               title={option.label}
-              className={`select-option ${active === index ? "highlighted" : ""}`}
+              className={`select-option ${active === index && !option.disabled ? "highlighted" : ""}`}
               onPointerMove={() => setActive(index)}
               onMouseDown={(event) => event.preventDefault()}
               onClick={(event) => {

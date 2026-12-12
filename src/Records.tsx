@@ -106,7 +106,17 @@ export default function Records({
             setFilters(value);
             setPage(1);
           }}
-          books={s.books}
+          books={[
+            ...new Map(
+              [
+                ...s.books,
+                ...s.groups,
+                ...allRecords
+                  .filter((r) => r.group)
+                  .map((r) => ({ id: r.bookId, name: r.bookName })),
+              ].map((b) => [b.id, b]),
+            ).values(),
+          ]}
         />
         <div className="toolbar-spacer" />
         <div className="segmented">
@@ -336,6 +346,8 @@ function Donut({ record }: { record: RecordItem }) {
 }
 export type RetestSelection = {
   wordIds: string[];
+  merge?: boolean;
+  linked?: Map<string, string[]>;
   filter: string;
   direction: Direction;
 };
@@ -355,6 +367,14 @@ export function RecordDialog({
     [page, setPage] = useState(1),
     [size, setSize] = useState(30);
   const answered = record.answers.filter((a) => a.result !== "unanswered");
+  function origins(word: Answer["word"]) {
+    if (!record.group) return null;
+    const ids = word.linked ?? [word.id];
+    const names = record.group.members
+      .filter((b) => ids.some((id) => id.startsWith(b.id + ":")))
+      .map((b) => b.name);
+    return <small className="word-origins">{names.join("、")}</small>;
+  }
   const longest = answered.toSorted((a, b) => b.ms - a.ms)[0],
     shortest = answered.toSorted((a, b) => a.ms - b.ms)[0];
   let list: Answer[] = record.answers;
@@ -435,7 +455,10 @@ export function RecordDialog({
               {record.words.map((card) => (
                 <div key={card.word.id}>
                   <strong>{card.word.text}</strong>
-                  <span>{card.word.meaning}</span>
+                  <span>
+                    {card.word.meaning}
+                    {origins(card.word)}
+                  </span>
                   <small>
                     {card.kind === "new" ? "新词" : "复习"} ·{" "}
                     {card.excluded && !card.completed
@@ -497,6 +520,15 @@ export function RecordDialog({
                       wordIds: [...new Set(list.map(({ word }) => word.id))],
                       filter,
                       direction: list[0].direction,
+                      merge: record.group?.merge,
+                      linked: record.group?.merge
+                        ? new Map(
+                            list.map(({ word }) => [
+                              word.id,
+                              word.linked ?? [word.id],
+                            ]),
+                          )
+                        : undefined,
                     })
                   }
                 >
@@ -528,6 +560,7 @@ export function RecordDialog({
                   <div>
                     <strong className="word-text">{answer.word.text}</strong>
                     <small>{answer.word.meaning}</small>
+                    {origins(answer.word)}
                   </div>
                   <div className="answer-choice">
                     <small>{directionLabels[answer.direction]}</small>

@@ -1,4 +1,16 @@
-export type Word = { id: string; text: string; meaning: string; phone: string };
+export type Word = {
+  id: string;
+  text: string;
+  meaning: string;
+  phone: string;
+  source?: string;
+  lang?: string;
+  initial?: boolean;
+  linked?: string[];
+};
+export type BookGroup = { id: string; name: string; bookIds: string[] };
+export type TaskGroup = { members: Book[]; merge: boolean };
+export type ScopeBook = Book & { members?: Book[] };
 export type Book = {
   id: string;
   name: string;
@@ -90,6 +102,7 @@ export type Answer = {
 export type Question = { word: Word; direction: Direction; blanks?: number[] };
 export type ChoiceOffer = { wordId: string; turn: number; options: string[] };
 export type Session = {
+  group?: TaskGroup;
   checks?: LearningCheck[];
   offers?: Partial<Record<Direction, ChoiceOffer>>;
   excluded?: string[];
@@ -111,6 +124,7 @@ export type Session = {
   completed: string[];
 };
 export type RecordItem = {
+  group?: TaskGroup;
   checks?: LearningCheck[];
   id: string;
   bookId: string;
@@ -152,25 +166,73 @@ export function isLearned(
   book: Book,
   progress: Record<string, Progress>,
 ) {
-  return progress[word.id]?.learned ?? index < book.learned;
+  return progress[word.id]?.learned ?? word.initial ?? index < book.learned;
+}
+export function groupBook(group: BookGroup, books: Book[]): ScopeBook {
+  const lookup = new Map(books.map((b) => [b.id, b]));
+  const members = group.bookIds.flatMap((id) => lookup.get(id) ?? []);
+  return {
+    id: group.id,
+    name: group.name,
+    cover: String(members.length),
+    subtitle: "分组",
+    lang: "分组",
+    total: members.reduce((n, b) => n + b.total, 0),
+    learned: 0,
+    tone: 0,
+    members,
+  };
+}
+
+export function groupWords(book: Book, words: Word[]) {
+  return words.map((word, index) => ({
+    ...word,
+    source: book.id,
+    // Older imports labelled Hangul books as English. Keep their saved metadata intact.
+    lang: /\p{Script=Hangul}/u.test(word.text) ? "韩语" : book.lang,
+    initial: index < book.learned,
+  }));
+}
+export function duplicateKey(word: Word) {
+  const normalize = (value: string) =>
+    value.normalize("NFKC").trim().replace(/\s+/gu, " ");
+  return JSON.stringify([normalize(word.text), normalize(word.meaning)]);
+}
+export function linkedIds(word: Word) {
+  return word.linked ?? [word.id];
+}
+function mergeTestWords(words: Word[]) {
+  const seen = new Map<string, Word>();
+  for (const word of words) {
+    const key = duplicateKey(word);
+    const first = seen.get(key);
+    if (!first) seen.set(key, { ...word });
+    else (first.linked ??= [first.id]).push(word.id);
+  }
+  return Array.from(seen.values());
 }
 function learningCandidates(
   book: Book,
   words: Word[],
   progress: Record<string, Progress>,
+  scope?: TaskGroup,
 ) {
   const groups = new Map<
     string,
-    { card: Card; learned: boolean; mastered: boolean; time: number }
+    {
+      card: Card;
+      learned: boolean;
+      mastered: boolean;
+      time: number;
+      ids: string[];
+    }
   >();
   const seenIds = new Set<string>();
-  const normalize = (text: string) =>
-    text.normalize("NFKC").trim().replace(/\s+/gu, " ");
   words.forEach((word, index) => {
     if (seenIds.has(word.id)) return;
     seenIds.add(word.id);
     // Match written form and meaning. Homophones and distinct meanings remain separate.
-    const key = JSON.stringify([normalize(word.text), normalize(word.meaning)]);
+    const key = (scope && !scope.merge ? word.source : "") + duplicateKey(word);
     const learned = isLearned(word, index, book, progress);
     const mastered = Boolean(progress[word.id]?.mastered);
     const stage = progress[word.id]?.learningStage ?? 0;
@@ -178,9 +240,10 @@ function learningCandidates(
     const entry = groups.get(key);
     const card: Card = { word, kind: learned ? "review" : "new", stage };
     if (!entry) {
-      groups.set(key, { card, learned, mastered, time });
+      groups.set(key, { card, learned, mastered, time, ids: [word.id] });
       return;
     }
+    entry.ids.push(word.id);
     if (
       (learned && (!entry.learned || time > entry.time)) ||
       (!learned && !entry.learned && stage > entry.card.stage)
@@ -191,7 +254,13 @@ function learningCandidates(
     entry.learned ||= learned;
     entry.mastered ||= mastered;
   });
-  return [...groups.values()].filter((entry) => !entry.mastered);
+  const candidates = [...groups.values()].filter((entry) => !entry.mastered);
+  if (scope?.merge) {
+    for (const entry of candidates)
+      if (entry.ids.length > 1)
+        entry.card.word = { ...entry.card.word, linked: entry.ids };
+  }
+  return candidates;
 }
 export function createSession(
   book: Book,
@@ -204,11 +273,11 @@ export function createSession(
   order: string,
   direction: Direction,
   checks?: LearningCheck[],
+  group?: TaskGroup,
 ): Session {
   const now = Date.now();
-  const known = words.filter((w, i) => isLearned(w, i, book, progress));
   const candidates =
-    mode === "learn" ? learningCandidates(book, words, progress) : [];
+    mode === "learn" ? learningCandidates(book, words, progress, group) : [];
   const freshCards = candidates
     .filter((entry) => !entry.learned)
     .map((entry) => entry.card);
@@ -224,10 +293,15 @@ export function createSession(
     mode === "learn"
       ? [...selectedFresh.slice(0, fresh), ...reviews.slice(0, old)]
       : [];
-  const testWords = scope === "已学词汇" ? known : words;
+  let testWords =
+    mode === "test" && scope === "已学词汇"
+      ? words.filter((w, i) => isLearned(w, i, book, progress))
+      : words;
+  if (mode === "test" && group?.merge) testWords = mergeTestWords(testWords);
   const ordered =
     mode === "test" && order === "乱序测试" ? shuffle(testWords) : testWords;
   return prepareQuestion({
+    ...(group ? { group } : {}),
     ...(mode === "learn" ? { checks: normalizeChecks(checks) } : {}),
     id: crypto.randomUUID(),
     bookId: book.id,
@@ -348,6 +422,7 @@ export function reviewCountFor(
       .filter(
         (r) =>
           r.mode === "learn" &&
+          !r.group && // Group sessions always persist explicit counts. Resets retain their reports.
           r.words?.some(
             (c) => c.word.id === wordId && c.kind === "review" && c.completed,
           ),
@@ -421,6 +496,7 @@ export function finishRecord(s: Session): RecordItem {
           }))
       : [];
   return {
+    ...(s.group ? { group: s.group } : {}),
     ...(s.mode === "learn" ? { checks: s.checks ?? ["both" as const] } : {}),
     id: s.id,
     bookId: s.bookId,
@@ -470,16 +546,18 @@ const choiceKey = (value: string) =>
 const recentChoiceLimit = 24;
 export type ChoicePool = Record<
   Exclude<Direction, "spelling">,
-  { prompt: string; label: string; key: string }[]
+  { prompt: string; label: string; key: string; lang?: string }[]
 >;
 export function buildChoicePool(words: Word[]): ChoicePool {
   return {
     foreign: words.map((w) => ({
+      lang: w.lang,
       prompt: choiceKey(w.text),
       label: w.meaning,
       key: choiceKey(w.meaning),
     })),
     chinese: words.map((w) => ({
+      lang: w.lang,
       prompt: choiceKey(w.meaning),
       label: w.text,
       key: choiceKey(w.text),
@@ -497,7 +575,14 @@ export function choicesFor(
   const foreign = q.direction === "foreign";
   const right = foreign ? q.word.meaning : q.word.text;
   const prompt = choiceKey(foreign ? q.word.text : q.word.meaning);
-  const candidates = pool[q.direction];
+  const lang = q.word.lang;
+  const all = pool[q.direction];
+  const candidates = lang
+    ? [
+        ...all.filter((c) => c.lang === lang),
+        ...all.filter((c) => c.lang !== lang),
+      ]
+    : all;
   // Another entry for the same prompt can have a valid alternative answer.
   const used = new Set(["", choiceKey(right)]);
   for (const candidate of candidates)
@@ -507,13 +592,14 @@ export function choicesFor(
     offer.forEach((key) => lastSeen.set(key, i + 1)),
   );
   const buckets = Array.from(
-    { length: history.length + 1 },
+    { length: (history.length + 1) * (lang ? 2 : 1) },
     () => [] as string[],
   );
-  for (const { key, label } of candidates) {
+  for (const { key, label, lang: candidateLang } of candidates) {
     if (used.has(key)) continue;
     used.add(key);
-    buckets[lastSeen.get(key) ?? 0].push(label);
+    const offset = lang && candidateLang !== lang ? history.length + 1 : 0;
+    buckets[offset + (lastSeen.get(key) ?? 0)].push(label);
   }
   const choices = [right];
   // Prefer unseen options; when a small pool runs out, reuse the oldest first.

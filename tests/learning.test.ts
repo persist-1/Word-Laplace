@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   createSession,
+  groupWords, groupBook, linkedIds,
   characters,
   spellingBlanks,
   spellingMatches,
@@ -593,4 +594,170 @@ test("同一拼写题恢复掩码，学习答错排到队尾重出，独立测�
   const report = finishRecord(after);
   assert.equal(report.total, 2);
   assert.deepEqual(report.answers.map(a => a.result), ["wrong", "unanswered"]);
+});
+
+test("分组按成员顺序取词、整组限额、跨库 LRU 和已学筛选，保留原库初始进度", () => {
+  const first = { ...book, id: "first", learned: 1 };
+  const second = { ...book, id: "second", learned: 1 };
+  const members = [second, first];
+  const scope = groupBook(
+    { id: "g", name: "分组", bookIds: ["second", "first"] },
+    [first, second],
+  );
+  assert.deepEqual(scope.members, members);
+  const all = members.flatMap((b) =>
+    groupWords(
+      b,
+      words.slice(0, 3).map((w, i) => ({ ...w, id: b.id + ":" + i })),
+    ),
+  );
+  const progress = {
+    "first:0": { reviewedAt: 2 },
+    "second:0": { reviewedAt: 9 },
+  };
+  const group = { members, merge: false };
+  const s = createSession(
+    scope,
+    all,
+    progress,
+    "learn",
+    3,
+    1,
+    "",
+    "顺序学习",
+    "foreign",
+    [],
+    group,
+  );
+  assert.deepEqual(
+    s.queue.map((c) => c.word.id),
+    ["second:1", "second:2", "first:1", "first:0"],
+  );
+  const test = createSession(
+    scope,
+    all,
+    progress,
+    "test",
+    0,
+    0,
+    "已学词汇",
+    "顺序测试",
+    "foreign",
+    [],
+    group,
+  );
+  assert.deepEqual(
+    test.questions.map((c) => c.word.id),
+    ["second:0", "first:0"],
+  );
+  const random = createSession(
+    scope,
+    all,
+    progress,
+    "learn",
+    4,
+    0,
+    "",
+    "乱序学习",
+    "foreign",
+    [],
+    group,
+  );
+  assert.equal(new Set(random.queue.map((c) => c.word.id)).size, 4);
+  const review = createSession(
+    scope,
+    all,
+    progress,
+    "learn",
+    3,
+    1,
+    "",
+    "顺序学习",
+    "foreign",
+    [],
+    { members, merge: true },
+  );
+  assert.deepEqual(
+    review.queue.map((c) => c.word.id),
+    ["second:1", "second:2", "second:0"],
+  );
+  assert.deepEqual(linkedIds(review.queue[2].word), ["second:0", "first:0"]);
+});
+
+test("合并仅限同形同义，标熟和已学取并集，独立测试不排除标熟", () => {
+  const members = [
+    { ...book, id: "a", learned: 0 },
+    { ...book, id: "b", learned: 0 },
+  ];
+  const all = members.flatMap((b) =>
+    groupWords(b, [
+      { ...words[0], id: b.id + ":0", text: "bank", meaning: "银行" },
+      {
+        ...words[1],
+        id: b.id + ":1",
+        text: "bank",
+        meaning: b.id === "b" ? "河岸" : "岸边",
+      },
+    ]),
+  );
+  const group = { members, merge: true };
+  const progress = { "a:0": { mastered: true } };
+  const s = createSession(
+    book,
+    all,
+    progress,
+    "learn",
+    9,
+    9,
+    "",
+    "",
+    "foreign",
+    [],
+    group,
+  );
+  assert.deepEqual(
+    s.all.map((c) => c.word.meaning),
+    ["岸边", "河岸"],
+  );
+  const t = createSession(
+    book,
+    all,
+    progress,
+    "test",
+    0,
+    0,
+    "全部词汇",
+    "",
+    "foreign",
+    [],
+    group,
+  );
+  assert.deepEqual(
+    t.questions.map((c) => c.word.meaning),
+    ["银行", "岸边", "河岸"],
+  );
+  assert.deepEqual(linkedIds(t.questions[0].word), ["a:0", "b:0"]);
+  assert.deepEqual(finishRecord(t).group, group);
+});
+
+test("跨语种分组优先同语种干扰项，排除同题面其他正确释义，不足时才跨语种", () => {
+  const mixed = words
+    .slice(0, 6)
+    .map((w, i) => ({ ...w, lang: i < 3 ? "日语" : "英语" }));
+  const q = { word: mixed[0], direction: "chinese" as const };
+  const history = rememberChoices(
+    [],
+    mixed.slice(1, 3).map((w) => w.text),
+  );
+  const pool = buildChoicePool(mixed);
+  assert.deepEqual(
+    new Set(choicesFor(q, pool, history)),
+    new Set(mixed.slice(0, 3).map((w) => w.text)),
+  );
+  mixed[1].meaning = mixed[0].meaning;
+  const fallback = choicesFor(q, buildChoicePool(mixed), history);
+  assert.equal(fallback.length, 3);
+  assert.ok(
+    !fallback.includes(mixed[1].text) && fallback.includes(mixed[2].text),
+  );
 });

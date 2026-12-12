@@ -2,6 +2,12 @@ import { useSyncExternalStore } from "react";
 import initialBooks from "./books.json";
 import {
   stopRecord,
+  groupBook,
+  groupWords,
+  linkedIds,
+  directionLabels,
+  type BookGroup,
+  type ScopeBook,
   normalizeChecks,
   type LearningCheck,
   excludeMasteredWord,
@@ -24,7 +30,15 @@ import {
   type LearningMotion,
 } from "./preferences";
 import type { Book, Word, Session, RecordItem, Progress } from "./model";
+export const testDefaults = {
+  scope: "已学词汇",
+  order: "乱序测试",
+  direction: "foreign" as Direction,
+};
 export type State = {
+  groups: BookGroup[];
+  mergeDuplicates: boolean;
+  testDefaults: typeof testDefaults;
   version: 1;
   books: Book[];
   addedBuiltinBooks?: string[];
@@ -38,6 +52,7 @@ export type State = {
   windowPins: { main: boolean; mini: boolean };
   windowAppearance: { main: WindowAppearance; mini: WindowAppearance };
   learningMotion: LearningMotion;
+  testMotion: LearningMotion;
   collapsed: boolean;
   shortcuts: Record<string, string>;
   wordChanges: Record<string, Word>;
@@ -63,8 +78,14 @@ declare global {
   }
 }
 const KEY = "word-lapace-state-v1";
-const addedBuiltinBookIds = ["JapaneseHiragana_Basic", "JapaneseKatakana_Basic"];
+const addedBuiltinBookIds = [
+  "JapaneseHiragana_Basic",
+  "JapaneseKatakana_Basic",
+];
 const defaults: State = {
+  groups: [],
+  mergeDuplicates: false,
+  testDefaults,
   version: 1,
   books: initialBooks.map((book) => ({ ...book, learned: 0 })),
   addedBuiltinBooks: addedBuiltinBookIds,
@@ -89,7 +110,8 @@ const defaults: State = {
       chineseFont: defaultChineseFont,
     },
   },
-  learningMotion: { transition: "fade", answer: "glow" },
+  learningMotion: normalizeMotion(),
+  testMotion: normalizeMotion(),
   collapsed: false,
   shortcuts: defaultShortcuts,
   wordChanges: {},
@@ -125,6 +147,18 @@ function syncAppearance() {
       ? "dark"
       : "light";
 }
+function normalizeMotion(value?: LearningMotion): LearningMotion {
+  return {
+    transition:
+      value && ["fade", "drift", "none"].includes(value.transition)
+        ? value.transition
+        : "fade",
+    answer:
+      value && ["glow", "particles", "none"].includes(value.answer)
+        ? value.answer
+        : "glow",
+  };
+}
 function normalize(saved: State): State {
   const registeredBooks = new Set(saved.addedBuiltinBooks || []);
   const additions = initialBooks.filter(
@@ -158,11 +192,42 @@ function normalize(saved: State): State {
         : {}),
     };
   }
+  const books = [...saved.books, ...additions];
+  const ids = new Set(books.map((b) => b.id));
+  const groups = (Array.isArray(saved.groups) ? saved.groups : [])
+    .filter(
+      (g) =>
+        g &&
+        typeof g.name === "string" &&
+        typeof g.id === "string" &&
+        Array.isArray(g.bookIds),
+    )
+    .map((g) => ({
+      ...g,
+      bookIds: [...new Set(g.bookIds.filter((id) => ids.has(id)))],
+    }));
+  const test = saved.testDefaults;
   return {
     ...defaults,
     ...rest,
-    books: [...saved.books, ...additions],
-    addedBuiltinBooks: [...new Set([...registeredBooks, ...addedBuiltinBookIds])],
+    groups,
+    selected:
+      ids.has(saved.selected) ||
+      groups.some((g) => g.id === saved.selected && g.bookIds.length)
+        ? saved.selected
+        : (books[0]?.id ?? ""),
+    mergeDuplicates: saved.mergeDuplicates === true,
+    testDefaults: {
+      scope: test?.scope === "全部词汇" ? test.scope : testDefaults.scope,
+      order: test?.order === "顺序测试" ? test.order : testDefaults.order,
+      direction: Object.hasOwn(directionLabels, test?.direction)
+        ? test.direction
+        : testDefaults.direction,
+    },
+    books,
+    addedBuiltinBooks: [
+      ...new Set([...registeredBooks, ...addedBuiltinBookIds]),
+    ],
     progress: Object.fromEntries(
       Object.entries(saved.progress || {}).map(([id, p]) => [
         id,
@@ -183,18 +248,9 @@ function normalize(saved: State): State {
     },
     shortcuts: migrateShortcuts(saved.shortcuts),
     windowAppearance: { main: appearance("main"), mini: appearance("mini") },
-    learningMotion: {
-      transition: ["fade", "drift", "none"].includes(
-        saved.learningMotion?.transition,
-      )
-        ? saved.learningMotion.transition
-        : "fade",
-      answer: ["glow", "particles", "none"].includes(
-        saved.learningMotion?.answer,
-      )
-        ? saved.learningMotion.answer
-        : "glow",
-    },
+    learningMotion: normalizeMotion(saved.learningMotion),
+    // Earlier versions used learningMotion for both modes. Seed only missing test settings.
+    testMotion: normalizeMotion(saved.testMotion ?? saved.learningMotion),
     learningChecks: normalizeChecks(saved.learningChecks),
     learningDefaults: {
       ...defaults.learningDefaults,
@@ -267,7 +323,7 @@ export function update(fn: (s: State) => State) {
     localStorage.setItem(KEY, JSON.stringify(state));
   }
 }
-function settleActive(current: State, reason?: string): State {
+export function settleActive(current: State, reason?: string): State {
   const session = current.session;
   if (!session || session.phase === "done")
     return { ...current, session: null };
@@ -275,10 +331,8 @@ function settleActive(current: State, reason?: string): State {
   const progress = { ...current.progress };
   if (session.mode === "learn")
     for (const card of session.queue)
-      progress[card.word.id] = {
-        ...progress[card.word.id],
-        learningStage: card.stage,
-      };
+      for (const id of linkedIds(card.word))
+        progress[id] = { ...progress[id], learningStage: card.stage };
   return {
     ...current,
     session: reason ? null : { ...session, phase: "done", offers: undefined },
@@ -289,15 +343,39 @@ function settleActive(current: State, reason?: string): State {
     ],
   };
 }
+export function findScope(s: State, id: string): ScopeBook | undefined {
+  const group = s.groups.find((g) => g.id === id);
+  return group ? groupBook(group, s.books) : s.books.find((b) => b.id === id);
+}
+function usable(s: State, id: string) {
+  return (
+    s.books.some((b) => b.id === id) ||
+    s.groups.some((g) => g.id === id && g.bookIds.length > 0)
+  );
+}
+export function saveGroups(s: State, groups: BookGroup[]) {
+  const next = { ...s, groups };
+  return usable(next, s.selected)
+    ? next
+    : { ...next, selected: s.books[0]?.id ?? "" };
+}
 export function selectBook(id: string) {
-  if (id === state.selected || !state.books.some((book) => book.id === id))
+  if (
+    !usable(state, id) ||
+    (id === state.selected &&
+      (!state.session ||
+        state.session.phase === "done" ||
+        state.session.bookId === id))
+  )
     return;
   update((current) => ({ ...settleActive(current, "切换词库"), selected: id }));
 }
 export function beginSession(session: Session) {
   update((current) => ({
     ...settleActive(current, "开始新任务"),
-    selected: session.bookId,
+    selected: usable(current, session.bookId)
+      ? session.bookId
+      : current.selected,
     session,
   }));
 }
@@ -354,9 +432,14 @@ export function toggleWordMastered(id: string) {
 export function setWordMastered(id: string, mastered: boolean) {
   if (Boolean(state.progress[id]?.mastered) === mastered) return;
   update((current) => {
+    const card =
+      current.session?.mode === "learn" && current.session.phase !== "done"
+        ? current.session.all.find((c) => linkedIds(c.word).includes(id))
+        : undefined;
+    const ids = card ? linkedIds(card.word) : [id];
     const session =
       mastered && current.session
-        ? excludeMasteredWord(current.session, id)
+        ? excludeMasteredWord(current.session, card?.word.id ?? id)
         : current.session;
     const justFinished =
       session?.phase === "done" && current.session?.phase !== "done";
@@ -364,7 +447,9 @@ export function setWordMastered(id: string, mastered: boolean) {
       ...current,
       progress: {
         ...current.progress,
-        [id]: { ...current.progress[id], mastered },
+        ...Object.fromEntries(
+          ids.map((key) => [key, { ...current.progress[key], mastered }]),
+        ),
       },
       session,
       records:
@@ -413,6 +498,22 @@ export async function loadWords(id: string): Promise<Word[]> {
       .map((w) => state.wordChanges[w.id] || w),
     ...(state.extraWords[id] || []),
   ];
+}
+export async function loadScope(
+  id: string,
+  members?: Book[],
+  onProgress?: (count: number) => void,
+): Promise<Word[]> {
+  if (!members) return loadWords(id);
+  const words: Word[] = [];
+  for (const [index, book] of members.entries()) {
+    if (!getState().books.some((b) => b.id === book.id))
+      throw new Error("成员已删除");
+    const loaded = await loadWords(book.id);
+    for (const word of groupWords(book, loaded)) words.push(word);
+    onProgress?.(index + 1);
+  }
+  return words;
 }
 export function openMini() {
   if (window.desktop) void window.desktop.command("mini");

@@ -9,6 +9,7 @@ import {
 import {
   answerQuestion,
   checkDirections,
+  linkedIds,
   prepareQuestion,
   spellingMatches,
   directionLabels,
@@ -25,7 +26,8 @@ import {
 import {
   getState,
   endLearning,
-  loadWords,
+  loadScope,
+  findScope,
   offerQuizChoices,
   setWordMastered,
   toggleWindowPin,
@@ -159,6 +161,7 @@ function scrollAnswer(event: ReactKeyboardEvent<HTMLButtonElement>) {
 
 export default function Mini() {
   const s = useStore();
+  const motion = s.session?.mode === "test" ? s.testMotion : s.learningMotion;
   const activeLearning =
     s.session?.mode === "learn" && s.session.phase !== "done"
       ? s.session
@@ -175,7 +178,7 @@ export default function Mini() {
     source: Session;
     index: number;
     answer: Answer;
-    kind: typeof s.learningMotion.answer;
+    kind: typeof motion.answer;
   } | null>(null);
   const session =
     reaction &&
@@ -223,7 +226,7 @@ export default function Mini() {
     if (!needsPool || !session) return;
     let live = true;
     setError("");
-    void loadWords(session.bookId)
+    void loadScope(session.bookId, session.group?.members)
       .then((w) => {
         if (live) setSource({ id: session.id, words: w });
       })
@@ -273,7 +276,7 @@ export default function Mini() {
   useLayoutEffect(() => {
     if (!prompt.current) return;
     prompt.current.scrollTop = 0;
-    return enterWord(prompt.current, s.learningMotion.transition);
+    return enterWord(prompt.current, motion.transition);
   }, [
     session?.id,
     session?.phase,
@@ -341,45 +344,45 @@ export default function Mini() {
     const result = rateCard(current, index);
     const completedCard = result.completed;
     const evaluated = current.queue[0];
-    update((x) => ({
-      ...x,
-      session: result.session,
-      records:
-        result.session.phase === "done"
-          ? [
-              finishRecord(result.session),
-              ...x.records.filter((r) => r.id !== current.id),
-            ]
-          : x.records,
-      progress: {
-        ...x.progress,
-        [evaluated.word.id]: {
-          ...x.progress[evaluated.word.id],
-          learningStage: completedCard
-            ? 0
-            : (result.session.queue.find(
-                (item) => item.word.id === evaluated.word.id,
-              )?.stage ?? 0),
-          ...(completedCard
-            ? {
-                learned: true,
-                ...(completedCard.kind === "new"
-                  ? { learnedAt: Date.now() }
-                  : {
-                      reviewedAt: Date.now(),
-                      reviewCount:
-                        reviewCountFor(
-                          completedCard.word.id,
-                          x.progress,
-                          x.records,
-                          current,
-                        ) + 1,
-                    }),
-              }
-            : {}),
-        },
-      },
-    }));
+    const stage = completedCard
+      ? 0
+      : (result.session.queue.find((item) => item.word.id === evaluated.word.id)
+          ?.stage ?? 0);
+    const now = Date.now();
+    update((x) => {
+      const progress = { ...x.progress };
+      for (const id of linkedIds(evaluated.word)) {
+        const p = { ...progress[id], learningStage: stage };
+        if (completedCard) {
+          p.learned = true;
+          if (
+            completedCard.kind === "new" ||
+            (id !== evaluated.word.id &&
+              !x.progress[id]?.learned &&
+              !p.learnedAt)
+          )
+            p.learnedAt = now;
+          if (completedCard.kind === "review") {
+            p.reviewedAt = now;
+            p.reviewCount =
+              reviewCountFor(id, x.progress, x.records, current) + 1;
+          }
+        }
+        progress[id] = p;
+      }
+      return {
+        ...x,
+        progress,
+        session: result.session,
+        records:
+          result.session.phase === "done"
+            ? [
+                finishRecord(result.session),
+                ...x.records.filter((r) => r.id !== current.id),
+              ]
+            : x.records,
+      };
+    });
     setRevision((value) => value + 1);
   }
   function answer(choice: string, index: number) {
@@ -427,14 +430,14 @@ export default function Mini() {
     const next = answerQuestion(current, record);
     persistFinished(next);
     if (
-      s.learningMotion.answer !== "none" &&
+      motion.answer !== "none" &&
       !matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
       setReaction({
         source: current,
         index,
         answer: record,
-        kind: s.learningMotion.answer,
+        kind: motion.answer,
       });
     } else {
       if (current.mode === "learn" && result === "wrong") setFeedback(record);
@@ -462,7 +465,7 @@ export default function Mini() {
     }
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [session, options, feedback, reaction]);
+  }, [session, options, feedback, reaction, motion.answer]);
   const mastery =
     activeLearning && word ? (
       <MasteryButton
@@ -585,14 +588,9 @@ export default function Mini() {
         <span className="mini-mark">W.</span>
         <strong
           className="mini-book"
-          title={
-            session?.bookName ||
-            s.books.find((book) => book.id === s.selected)?.name
-          }
+          title={session?.bookName || findScope(s, s.selected)?.name}
         >
-          {session?.bookName ||
-            s.books.find((book) => book.id === s.selected)?.name ||
-            "word-lapace"}
+          {session?.bookName || findScope(s, s.selected)?.name || "word-lapace"}
         </strong>
         {session?.mode === "test" && session.phase !== "done" ? (
           <span className="mini-mode">独立测试</span>
@@ -714,7 +712,7 @@ export default function Mini() {
           prompt={prompt}
           answerBar={answerBar}
           answer={answer}
-          motion={s.learningMotion.answer}
+          motion={reaction?.kind ?? motion.answer}
           result={
             reaction?.answer.result as
               | "correct"

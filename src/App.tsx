@@ -8,7 +8,8 @@ import {
   type CSSProperties,
 } from "react";
 import { ActionContext, type Actions } from "./context";
-import Library, { BookDialog, Cover } from "./Library";
+import Library, { BookDialog } from "./Library";
+import { Cover } from "./BookCover";
 import { RecordDialog, displayRecords, type RetestSelection } from "./Records";
 import Mini from "./Mini";
 import MiniFrame from "./MiniFrame";
@@ -17,14 +18,17 @@ import {
   createSession,
   directionLabels,
   type Book,
+  type ScopeBook,
+  groupBook,
+  duplicateKey,
   type RecordItem,
 } from "./model";
 import {
   beginSession,
   getState,
-  loadWords,
+  loadScope,
+  findScope,
   openMini,
-  selectBook,
   toggleWindowPin,
   update,
   useStore,
@@ -32,6 +36,7 @@ import {
 import { chordFromEvent } from "./preferences";
 import { Icon, IconButton, Modal } from "./ui";
 import { Select } from "./Select";
+import { ScopeSelect } from "./ScopeSelect";
 const Records = lazy(() => import("./Records"));
 const Calendar = lazy(() =>
   import("./Records").then((m) => ({ default: m.Calendar })),
@@ -50,7 +55,9 @@ export default function App() {
     [modal, setModal] = useState<"learn" | "test" | "about" | null>(null),
     [book, setBook] = useState<Book | null>(null),
     [record, setRecord] = useState<RecordItem | null>(null),
-    [retest, setRetest] = useState<(RetestSelection & { book: Book }) | null>(null),
+    [retest, setRetest] = useState<
+      (RetestSelection & { book: ScopeBook }) | null
+    >(null),
     [locatedRecordId, setLocatedRecordId] = useState(""),
     [confirm, setConfirm] = useState<{
       title: string;
@@ -172,8 +179,17 @@ export default function App() {
         {saveNotice}
       </MiniFrame>
     );
-  const selected = s.books.find((b) => b.id === s.selected) || s.books[0];
-  const reportBook = s.books.find((b) => b.id === record?.bookId);
+  const selected = findScope(s, s.selected) || s.books[0];
+  const reportBook = record?.group
+    ? groupBook(
+        {
+          id: record.bookId,
+          name: record.bookName,
+          bookIds: record.group.members.map((b) => b.id),
+        },
+        record.group.members,
+      )
+    : s.books.find((b) => b.id === record?.bookId);
   const activeTask = s.session?.phase !== "done" ? s.session : null;
   const activeLearning = activeTask?.mode === "learn" ? activeTask : null;
   const taskName = activeTask?.mode === "test" ? "测试" : "学习";
@@ -204,19 +220,7 @@ export default function App() {
                 {activeLearning ? "继续学习" : "学习"}
               </button>
             </div>
-            <Select
-              className="current-book-select"
-              label="当前词库"
-              value={s.selected}
-              searchPlaceholder="搜索词库名称"
-              onChange={selectBook}
-              options={s.books.map((b) => ({
-                value: b.id,
-                label: b.name,
-                keywords: `${b.cover} ${b.lang}`,
-                meta: b.lang,
-              }))}
-            />
+            <ScopeSelect className="current-book-select" label="当前词库" />
             <span className="title-divider" />
             <IconButton
               name="minus"
@@ -461,7 +465,7 @@ function StartDialog({
   notify,
 }: {
   mode: "learn" | "test";
-  book: Book;
+  book: ScopeBook;
   retest?: RetestSelection;
   onClose: () => void;
   onStarted?: () => void;
@@ -470,19 +474,26 @@ function StartDialog({
   const s = useStore(),
     [fresh, setFresh] = useState(s.learningDefaults.newCount),
     [review, setReview] = useState(s.learningDefaults.reviewCount),
-    [scope, setScope] = useState("已学词汇"),
-    [order, setOrder] = useState(mode === "learn" ? "顺序学习" : "乱序测试"),
-    [direction, setDirection] = useState(retest?.direction ?? "foreign"),
+    [scope, setScope] = useState(s.testDefaults.scope),
+    [loaded, setLoaded] = useState(0),
+    [failedRead, setFailedRead] = useState(false),
+    [order, setOrder] = useState(
+      mode === "learn" ? "顺序学习" : s.testDefaults.order,
+    ),
+    [direction, setDirection] = useState(
+      retest?.direction ?? s.testDefaults.direction,
+    ),
     [loading, setLoading] = useState(false),
     [error, setError] = useState("");
   const cancel = useRef(false);
   const active = s.session?.phase === "done" ? null : s.session;
-  const current = retest
-    ? book
-    : s.books.find((b) => b.id === s.selected) || book;
+  const current = retest ? book : findScope(s, s.selected) || book;
+  const merge = retest?.merge ?? s.mergeDuplicates;
   const title = retest
     ? "测试筛选词"
-    : mode === "learn" ? "开始一轮学习" : "开始独立测试";
+    : mode === "learn"
+      ? "开始一轮学习"
+      : "开始独立测试";
   function close() {
     cancel.current = true;
     onClose();
@@ -491,13 +502,26 @@ function StartDialog({
     e.preventDefault();
     if (loading) return;
     setError("");
+    setFailedRead(false);
     if (mode === "learn" && fresh + review === 0) {
       setError("请至少选择 1 个新词或复习词");
       return;
     }
+    if (
+      current.members?.some(
+        (b) => !s.books.some((source) => source.id === b.id),
+      )
+    ) {
+      setError("原分组中有词库已删除，请返回词库管理重新选词");
+      return;
+    }
     setLoading(true);
     try {
-      let words = await loadWords(current.id);
+      setLoaded(0);
+      let words = await loadScope(current.id, current.members, (count) => {
+        if (cancel.current) throw new Error("取消读取");
+        setLoaded(count);
+      });
       if (cancel.current) return;
       const latest = getState();
       if (!retest && latest.selected !== current.id) {
@@ -507,9 +531,18 @@ function StartDialog({
       }
       if (retest) {
         const currentWords = new Map(words.map((word) => [word.id, word]));
-        words = retest.wordIds.flatMap((id) => currentWords.get(id) ?? []);
+        words = retest.wordIds.flatMap((id) => {
+          const word = currentWords.get(id);
+          if (!word) return [];
+          const linked = retest.linked?.get(id)?.filter((key) => {
+            const source = currentWords.get(key);
+            return source && duplicateKey(source) === duplicateKey(word);
+          });
+          return linked && linked.length > 1 ? { ...word, linked } : word;
+        });
         if (
-          !latest.books.some((item) => item.id === current.id) ||
+          (!current.members &&
+            !latest.books.some((item) => item.id === current.id)) ||
           words.length !== retest.wordIds.length
         ) {
           setError("原词库的词汇已变动，请返回报告重新筛选");
@@ -537,6 +570,7 @@ function StartDialog({
         order,
         direction,
         latest.learningChecks,
+        current.members ? { members: current.members, merge } : undefined,
       );
       if (
         (mode === "learn" && !session.queue.length) ||
@@ -553,20 +587,35 @@ function StartDialog({
       notify(mode === "learn" ? "学习已开始" : "测试已开始");
     } catch {
       if (!cancel.current) {
-        setError("无法读取词库，请重试");
+        setFailedRead(true);
+        setError(
+          current.members
+            ? "未能读取全部成员，未开始新任务"
+            : "无法读取词库，请重试",
+        );
         setLoading(false);
       }
     }
   }
   return (
     <Modal title={title} onClose={close}>
-      <form onSubmit={submit} className={retest ? "retest-form" : undefined}>
+      <form
+        onSubmit={submit}
+        className={retest ? "start-form retest-form" : "start-form"}
+      >
         <div className="modal-body form-stack">
           <div className="start-book-preview">
-            <Cover book={current} small />
+            {current.members ? (
+              <span className="group-symbol">
+                <Icon name="folder" size={26} />
+              </span>
+            ) : (
+              <Cover book={current} small />
+            )}
             <div>
-              <strong>{current.name}</strong>
+              <strong title={current.name}>{current.name}</strong>
               <small>
+                {current.members && current.members.length + " 本 · "}
                 {retest
                   ? `${retest.filter} · ${retest.wordIds.length} 词`
                   : mode === "learn"
@@ -580,19 +629,7 @@ function StartDialog({
           {!retest ? (
             <label>
               词库
-              <Select
-                label="词库"
-                disabled={loading}
-                value={s.selected}
-                searchPlaceholder="搜索词库名称"
-                onChange={selectBook}
-                options={s.books.map((b) => ({
-                  value: b.id,
-                  label: b.name,
-                  keywords: `${b.cover} ${b.lang}`,
-                  meta: b.lang,
-                }))}
-              />
+              <ScopeSelect label="词库" disabled={loading} />
             </label>
           ) : null}
           {mode === "learn" ? (
@@ -604,7 +641,9 @@ function StartDialog({
                   type="number"
                   min={0}
                   max={current.total}
-                  value={fresh}
+                  value={
+                    current.members ? Math.min(fresh, current.total) : fresh
+                  }
                   onChange={(e) => setFresh(Number(e.target.value))}
                 />
               </label>
@@ -615,7 +654,9 @@ function StartDialog({
                   type="number"
                   min={0}
                   max={current.total}
-                  value={review}
+                  value={
+                    current.members ? Math.min(review, current.total) : review
+                  }
                   onChange={(e) => setReview(Number(e.target.value))}
                 />
               </label>
@@ -672,29 +713,51 @@ function StartDialog({
               </div>
             </>
           )}
-          {retest && active ? (
-            <p className="retest-notice">
-              开始后会中止当前{active.mode === "learn" ? "学习" : "测试"}，已完成的进度和作答会保存。
-            </p>
-          ) : null}
-          {error ? (
-            <div role="alert" className="inline-error">
-              {error}
-            </div>
-          ) : null}
-          {loading ? (
-            <div className="loading-inline" role="status">
-              <span className="spinner" />
-              正在读取词库
-            </div>
-          ) : null}
+          {current.members && (
+            <small className="muted">
+              {merge
+                ? mode === "learn"
+                  ? "合并重复词汇，进度同步到各来源词库"
+                  : "合并重复词汇"
+                : "跨词库重复词汇分别出题"}
+            </small>
+          )}
         </div>
+        {active ? (
+          <p className="retest-notice">
+            开始后会中止当前{active.mode === "learn" ? "学习" : "测试"}
+            ，已完成的进度和作答会保存。
+          </p>
+        ) : null}
+        {error ? (
+          <div role="alert" className="inline-error">
+            {error}
+          </div>
+        ) : null}
+        {loading ? (
+          <div className="loading-inline" role="status">
+            <span className="spinner" />
+            正在读取词库
+            {current.members
+              ? " " + loaded + " / " + current.members.length
+              : ""}
+          </div>
+        ) : null}
         <div className="modal-footer">
           <button type="button" className="button secondary" onClick={close}>
             {loading ? "取消读取" : "取消"}
           </button>
-          <button className="button primary" disabled={loading}>
-            {loading ? "读取中…" : mode === "learn" ? "开始学习" : "开始测试"}
+          <button
+            className="button primary"
+            disabled={loading || current.members?.length === 0}
+          >
+            {loading
+              ? "读取中…"
+              : failedRead && current.members
+                ? "重试"
+                : mode === "learn"
+                  ? "开始学习"
+                  : "开始测试"}
             {!loading ? <Icon name="arrow" size={16} /> : null}
           </button>
         </div>

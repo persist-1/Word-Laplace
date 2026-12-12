@@ -166,7 +166,8 @@
     .button,
     .icon-button,
     .select-trigger,
-    input:not([type="range"]):not([type="checkbox"]),
+    .spelling-field,
+    input:not([type="range"]):not([type="checkbox"]):not(:where(.spelling-field > input)),
     textarea,
     .rate-button,
     .answer-option,
@@ -186,6 +187,17 @@
   box-shadow:
     var(--readability-base-shadow, 0 0 0 transparent),
     0 0 0 1px var(--readability-edge);
+}
+/* The spelling input and counter share one frame, including keyboard focus. */
+:root[data-readability="progressive"] .spelling-field:focus-within {
+  --readability-base-shadow: inset 0 0 0 1px var(--readability-light-edge);
+}
+:root[data-readability="progressive"] .spelling-slot {
+  color: color-mix(
+    in srgb,
+    var(--primary) var(--readability-normal),
+    var(--readability-ink) var(--readability-mix)
+  );
 }
 :root[data-readability="progressive"] .icon-button:not(.pin-toggle) {
   --readability-base-border: transparent;

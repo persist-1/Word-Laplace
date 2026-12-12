@@ -117,6 +117,100 @@ async function ready() {
   assert.equal(await mini.locator(".answer-option").count(), 0);
   return q.blanks.map((i) => Array.from(q.word.text)[i]).join("");
 }
+// Apply the same appearance broadcast as the settings window, without
+// persisting the temporary backdrop or changing the task under test.
+async function checkSpellingFrame(name) {
+  const state = await saved();
+  const appearance = state.windowAppearance.mini;
+  async function show(theme, opacity, enabled) {
+    const next = structuredClone(state);
+    Object.assign(next.windowAppearance.mini, {
+      theme,
+      opacity,
+      readabilityEnabled: enabled,
+    });
+    await app.evaluate(({ BrowserWindow }, next) => {
+      const win = BrowserWindow.getAllWindows().find((w) =>
+        w.webContents.getURL().endsWith("#mini"),
+      );
+      win.webContents.send("state:update", next);
+    }, next);
+    await mini.waitForFunction(
+      ([theme, opacity, enabled]) => {
+        const root = document.documentElement;
+        const strength = Number(
+          root.style.getPropertyValue("--readability-strength"),
+        );
+        return (
+          root.dataset.theme === theme &&
+          root.style.getPropertyValue("--surface-opacity") ===
+            String(opacity) &&
+          Math.abs(strength - (enabled ? (1 - opacity) / 0.95 : 0)) < 0.0001
+        );
+      },
+      [theme, opacity, enabled],
+    );
+  }
+  const backdrop = await mini.addStyleTag({
+    content:
+      "body { background: linear-gradient(110deg, #502351, #bc421a 43%, #371e41 68%, #16151e) }",
+  });
+  try {
+    for (const [theme, opacity, enabled] of [
+      ["default", 0.05, true],
+      ["carbon", 0.45, true],
+      ["carbon", 0.05, false],
+      ["default", 1, true],
+    ]) {
+      await show(theme, opacity, enabled);
+      await input().focus();
+      if (opacity === 0.05 && enabled) await shot(mini, name);
+      const frame = await input().evaluate((el) => {
+        const field = el.parentElement;
+        const count = el.nextElementSibling;
+        const style = getComputedStyle(el);
+        const outer = getComputedStyle(field);
+        const box = field.getBoundingClientRect();
+        const text = el.getBoundingClientRect();
+        const counter = count.getBoundingClientRect();
+        return {
+          innerShadow: style.boxShadow,
+          innerBorder: style.borderRightWidth,
+          innerOutline: style.outlineStyle,
+          outerBorder: outer.borderRightWidth,
+          outerShadow: outer.boxShadow,
+          leftGap: counter.left - text.right,
+          rightGap: box.right - counter.right,
+          centered:
+            Math.abs(
+              (counter.top + counter.bottom - text.top - text.bottom) / 2,
+            ) < 1,
+          slotColor: getComputedStyle(document.querySelector(".spelling-slot"))
+            .color,
+          promptColor: getComputedStyle(
+            document.querySelector(".spelling-area h1"),
+          ).color,
+        };
+      });
+      assert.equal(frame.innerShadow, "none", JSON.stringify(frame));
+      assert.equal(frame.innerBorder, "0px");
+      assert.equal(frame.innerOutline, "none");
+      assert.ok(parseFloat(frame.outerBorder) > 0);
+      assert.ok(frame.centered && frame.leftGap > 0 && frame.rightGap > 0);
+      if (opacity === 0.05 && enabled) {
+        assert.match(frame.outerShadow, /rgb\(16, 25, 21\)/);
+        assert.equal(frame.slotColor, frame.promptColor);
+      }
+    }
+  } finally {
+    await backdrop.evaluate((el) => el.remove());
+    await show(
+      appearance.theme,
+      appearance.opacity,
+      appearance.readabilityEnabled !== false,
+    );
+  }
+}
 async function select(label, value) {
   await page.getByRole("combobox", { name: label }).click();
   await page.getByRole("option", { name: value, exact: true }).click();
@@ -145,6 +239,7 @@ try {
   const letters = await ready();
   const blanks = (await saved()).session.questions[0].blanks;
   await shot(mini, "03-prompt");
+  await checkSpellingFrame("12-learning-transparent");
   await check("拼写测试").uncheck();
   await page.getByText("跳过检验", { exact: true }).waitFor();
   await app.close();
@@ -204,6 +299,7 @@ try {
   await begin(page.getByRole("dialog"), "开始测试");
   await ready();
   await input().fill("xxx");
+  await checkSpellingFrame("13-test-transparent");
   await input().press("Enter");
   assert.equal(await ready(), "が");
   await button(mini, "不知道").click();
@@ -217,6 +313,7 @@ try {
   });
   await mini.waitForFunction(() => innerWidth === 350);
   await shot(mini, "09-korean");
+  await checkSpellingFrame("14-small-transparent");
   await input().fill(korean);
   await input().press("Enter");
   assert.equal(await ready(), "I");

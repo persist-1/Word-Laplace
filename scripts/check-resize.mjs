@@ -118,13 +118,26 @@ async function library(label) {
 }
 async function settings(label, expectedWide) {
   await page.getByRole("button", { name: "设置", exact: true }).click();
-  await page.getByRole("button", { name: "学习配置", exact: true }).click();
+  await page.getByRole("button", { name: "学测配置", exact: true }).click();
   const panel = await page.locator(".settings-panel").boundingBox();
   const main = await page.locator(".main-content").boundingBox();
   assert.ok(panel.width >= main.width - 65);
   assert.equal(await columns(".learning-settings"), expectedWide ? 2 : 1);
   await noOverflow();
   await shot(`${label}-learning-settings`);
+  const tabList = page.getByRole("tablist", { name: "学测配置栏目" });
+  const position = await tabList.boundingBox();
+  for (const [name, type] of [
+    ["测试配置", "test"],
+    ["通用", "general"],
+  ]) {
+    await tabList.getByRole("tab", { name, exact: true }).click();
+    assert.deepEqual(await tabList.boundingBox(), position);
+    if (type === "test")
+      assert.equal(await columns(".learning-settings"), expectedWide ? 2 : 1);
+    await noOverflow();
+    await shot(`${label}-${type}-settings`);
+  }
   await page.getByRole("button", { name: "窗口配置", exact: true }).click();
   await noOverflow();
   const fields = await page.locator(".typography-field").evaluateAll((els) =>

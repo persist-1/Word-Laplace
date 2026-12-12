@@ -80,7 +80,11 @@ export function parseWordbook(
   });
   return {
     name: fileName.replace(/\.json$/i, "").trim() || "导入词库",
-    lang: japanese ? "日语" : "英语",
+    lang: words.some(({ text }) => /\p{Script=Hangul}/u.test(text))
+      ? "韩语"
+      : japanese
+        ? "日语"
+        : "英语",
     words,
   };
 }

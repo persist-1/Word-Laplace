@@ -79,6 +79,17 @@ test("两种现有格式转换为词条，不继承输入中的 ID、进度或�
     [{ text: "あいうえお", meaning: "aiueo", phone: "aiueo" }],
   );
 });
+test("两种格式的韩文词库均可参与同语种筛选", () => {
+  for (const entry of [
+    { text: "학생", meaning: "学生" },
+    { name: "hakgyo", notation: "학교", trans: ["学校"] },
+  ]) {
+    assert.equal(
+      parseWordbook("韩语.json", JSON.stringify([entry])).lang,
+      "韩语",
+    );
+  }
+});
 test("兼容有效项目词表，源文件中的空释义或无效释义仍须拒绝", () => {
   const source = path.resolve(import.meta.dirname, "../words-list");
   const invalid: Record<string, number> = {

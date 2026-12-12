@@ -5,6 +5,8 @@ import {
   useStore,
   loadWords,
   selectBook,
+  saveGroups,
+  settleActive,
   toggleWordMastered,
 } from "./store";
 import {
@@ -26,44 +28,19 @@ import {
   ShimmerText,
   number,
 } from "./ui";
+import { GroupCard, GroupDialog } from "./Groups";
 import { useActions } from "./context";
 import { Select } from "./Select";
 import { parseWordbook, WordbookImportError } from "./wordbook-import";
 import WordFilterControl from "./WordFilters";
 import { defaultWordFilters, matchesWord } from "./word-filtering";
-export function learnedCount(b: Book) {
-  const s = getState();
-  return (
-    b.learned +
-    Object.entries(s.progress).filter(
-      ([id, p]) =>
-        id.startsWith(b.id + ":") &&
-        p.learned &&
-        (!Number.isFinite(Number(id.split(":").at(-1))) ||
-          Number(id.split(":").at(-1)) >= b.learned),
-    ).length
-  );
-}
-export function Cover({
-  book,
-  small = false,
-}: {
-  book: Book;
-  small?: boolean;
-}) {
-  return (
-    <div className={`book-cover tone-${book.tone} ${small ? "small" : ""}`}>
-      <div className="cover-top">WORD / LAPACE</div>
-      <strong>{book.cover}</strong>
-      <span>{book.subtitle}</span>
-      <div className="cover-rule" />
-    </div>
-  );
-}
+import { Cover, learnedCount } from "./BookCover";
 export default function Library() {
   const s = useStore(),
     a = useActions();
   const [search, setSearch] = useState(""),
+    [groupId, setGroupId] = useState(""),
+    [view, setView] = useState("分组视图"),
     [language, setLanguage] = useState("全部语种"),
     [layout, setLayout] = useState("grid"),
     [page, setPage] = useState(1),
@@ -78,15 +55,35 @@ export default function Library() {
     },
     [],
   );
-  const filtered = useMemo(
-    () =>
-      s.books.filter(
-        (b) =>
-          (language === "全部语种" || b.lang === language) &&
-          b.name.toLowerCase().includes(search.toLowerCase()),
-      ),
-    [s.books, search, language],
-  );
+  const filtered = useMemo(() => {
+    const memberIds = new Set(s.groups.flatMap((g) => g.bookIds));
+    const query = search.trim().toLowerCase();
+    const matches = (b: Book) => language === "全部语种" || b.lang === language;
+    const single = s.books.filter(
+      (b) =>
+        (view === "全部词库" || !memberIds.has(b.id)) &&
+        matches(b) &&
+        b.name.toLowerCase().includes(query),
+    );
+    const byId = new Map(s.books.map((b) => [b.id, b]));
+    const groups =
+      view === "全部词库"
+        ? []
+        : s.groups.filter((g) => {
+            const list = g.bookIds.flatMap((id) => byId.get(id) ?? []);
+            return (
+              (language === "全部语种" || list.some(matches)) &&
+              (g.name.toLowerCase().includes(query) ||
+                list.some((b) => b.name.toLowerCase().includes(query)))
+            );
+          });
+    return [...groups, ...single];
+  }, [s.groups, s.books, view, language, search]);
+  const grouped = view === "分组视图" && s.groups.length > 0;
+  const lastPage = Math.max(1, Math.ceil(filtered.length / size));
+  useEffect(() => {
+    if (page > lastPage) setPage(lastPage);
+  }, [page, lastPage]);
   const shown = filtered.slice((page - 1) * size, page * size);
   const reviewTotals = useMemo(
     () =>
@@ -113,7 +110,12 @@ export default function Library() {
         {
           id,
           name,
-          cover: imported.lang === "日语" ? "あ" : "Aa",
+          cover:
+            imported.lang === "日语"
+              ? "あ"
+              : imported.lang === "韩语"
+                ? "가"
+                : "Aa",
           subtitle: "IMPORTED WORDS",
           lang: imported.lang,
           total: imported.words.length,
@@ -126,6 +128,7 @@ export default function Library() {
         [id]: imported.words.map((word, i) => ({ ...word, id: id + ":" + i })),
       },
     }));
+    if (getState().groups.length) setView("全部词库");
     setSearch(name);
     setLanguage("全部语种");
     setPage(
@@ -188,8 +191,15 @@ export default function Library() {
   }
   return (
     <>
-      <PageTitle title="词库" count={`${s.books.length} 本`} />
-      <div className="toolbar">
+      <PageTitle
+        title="词库"
+        count={
+          s.books.length +
+          " 本" +
+          (s.groups.length ? " · " + s.groups.length + " 组" : "")
+        }
+      />
+      <div className="toolbar library-tools">
         <div className="search-box">
           <Icon name="search" size={17} />
           <input
@@ -209,6 +219,17 @@ export default function Library() {
             />
           ) : null}
         </div>
+        {s.groups.length > 0 && (
+          <Select
+            label="词库视图"
+            value={view}
+            options={["分组视图", "全部词库"]}
+            onChange={(v) => {
+              setView(v);
+              setPage(1);
+            }}
+          />
+        )}
         <Select
           label="语种筛选"
           value={language}
@@ -216,7 +237,14 @@ export default function Library() {
             setLanguage(value);
             setPage(1);
           }}
-          options={["全部语种", "英语", "日语"]}
+          options={[
+            ...new Set([
+              "全部语种",
+              "英语",
+              "日语",
+              ...s.books.map((b) => b.lang),
+            ]),
+          ]}
         />
         <div className="toolbar-spacer" />
         <div className="segmented">
@@ -233,6 +261,10 @@ export default function Library() {
             onClick={() => setLayout("list")}
           />
         </div>
+        <button className="button secondary" onClick={() => setGroupId("new")}>
+          <Icon name="plus" size={15} />
+          新建分组
+        </button>
         <button
           className="button subtle"
           disabled={importing}
@@ -313,6 +345,10 @@ export default function Library() {
       <div className={`library ${layout === "list" ? "list-layout" : ""}`}>
         {shown.length ? (
           shown.map((b) => {
+            if ("bookIds" in b)
+              return (
+                <GroupCard key={b.id} group={b} open={() => setGroupId(b.id)} />
+              );
             const learned = learnedCount(b),
               percent = Math.round((learned / Math.max(1, b.total)) * 100);
             return (
@@ -390,7 +426,8 @@ export default function Library() {
       </div>
       <div className="pagination">
         <span>
-          共 <strong className="stat-number">{filtered.length}</strong> 本词库
+          共 <strong className="stat-number">{filtered.length}</strong>{" "}
+          {grouped ? "项" : "本词库"}
         </span>
         <div>
           <Select
@@ -401,8 +438,8 @@ export default function Library() {
               setPage(1);
             }}
             options={[
-              { value: "6", label: "6 本 / 页" },
-              { value: "12", label: "12 本 / 页" },
+              { value: "6", label: grouped ? "6 项 / 页" : "6 本 / 页" },
+              { value: "12", label: grouped ? "12 项 / 页" : "12 本 / 页" },
             ]}
           />
           <IconButton
@@ -422,6 +459,20 @@ export default function Library() {
           />
         </div>
       </div>
+      {groupId && (
+        <GroupDialog
+          key={groupId}
+          id={groupId}
+          close={() => setGroupId("")}
+          created={(id) => {
+            setSearch("");
+            setLanguage("全部语种");
+            setPage(1);
+            setView("分组视图");
+            setGroupId(id);
+          }}
+        />
+      )}
     </>
   );
 }
@@ -514,13 +565,31 @@ export function BookDialog({
     setPageError("");
     requestAnimationFrame(() => pageButton.current?.focus());
   }
+  const groupWarning =
+    s.session?.phase !== "done" &&
+    s.session?.group?.members.some((b) => b.id === current.id)
+      ? "当前分组任务将中止并保存记录。"
+      : "";
   function resetData(fn: (x: typeof s) => typeof s) {
     update((x) => {
-      const next = fn(x);
+      const involved = x.session?.group?.members.some(
+        (b) => b.id === current.id,
+      );
+      const next = fn(involved ? settleActive(x, "成员词库数据变更") : x);
       const choiceHistory = { ...next.choiceHistory };
       delete choiceHistory[current.id];
+      for (const group of next.groups)
+        if (group.bookIds.includes(current.id)) delete choiceHistory[group.id];
       return {
-        ...next,
+        ...saveGroups(
+          next,
+          next.groups.map((g) => ({
+            ...g,
+            bookIds: g.bookIds.filter((id) =>
+              next.books.some((b) => b.id === id),
+            ),
+          })),
+        ),
         choiceHistory,
         progress: Object.fromEntries(
           Object.entries(next.progress).filter(
@@ -543,7 +612,7 @@ export function BookDialog({
     if (adding) {
       a.confirm(
         "增加单词并重置进度？",
-        `“${current.name}”将增加“${w.text}”。该词库正在进行的任务、全部学习与复习进度、历史记录将被清空，无法恢复。`,
+        `“${current.name}”将增加“${w.text}”。该词库的独立任务、学习与复习进度、单库记录将被清空，无法恢复。${groupWarning}`,
         () => {
           resetData((x) => ({
             ...x,
@@ -625,7 +694,7 @@ export function BookDialog({
             onClick={() =>
               a.confirm(
                 "删除整个词库？",
-                `“${current.name}”及其正在进行的任务、全部学习与复习进度和历史记录将被删除，无法恢复。`,
+                `“${current.name}”将从所有分组移除并删除，其学习进度和单库记录将被删除，分组记录保留，无法恢复。${groupWarning}`,
                 () => {
                   resetData((x) => ({
                     ...x,
@@ -818,7 +887,7 @@ export function BookDialog({
                                   onClick={() =>
                                     a.confirm(
                                       "删除单词并重置进度？",
-                                      `将从“${current.name}”删除“${w.text}”，并清空该词库正在进行的任务、全部学习与复习进度、历史记录，无法恢复。`,
+                                      `将从“${current.name}”删除“${w.text}”，并清空该词库的独立任务、学习与复习进度、单库记录，无法恢复。${groupWarning}`,
                                       () =>
                                         resetData((x) => ({
                                           ...x,

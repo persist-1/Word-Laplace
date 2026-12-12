@@ -6,6 +6,8 @@ import {
   type ReactNode,
 } from "react";
 const paths: Record<string, ReactNode> = {
+  folder: <path d="M3 6a2 2 0 0 1 2-2h5l2 3h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 10h18"/>,
+  grip: <path strokeWidth="3" d="M9 5h.01M15 5h.01M9 12h.01M15 12h.01M9 19h.01M15 19h.01"/>,
   import: (
     <>
       <path d="M12 3v12m-4-4 4 4 4-4M4 14v6h16v-6" />

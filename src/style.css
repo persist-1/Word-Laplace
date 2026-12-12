@@ -2818,6 +2818,11 @@ small {
 }
 .learning-defaults .setting-row {
   gap: 14px;
+  min-height: 52px;
+  padding-block: 9px;
+}
+.learning-defaults .select-trigger {
+  width: min(60%, 238px);
 }
 .learning-defaults .learning-counts {
   display: grid;
@@ -2841,7 +2846,7 @@ small {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
-.learning-defaults .settings-book-select {
+.study-general .settings-book-select {
   width: 238px;
   max-width: 65%;
   min-width: 0;
@@ -2997,7 +3002,8 @@ small {
 .switch.on span {
   transform: translateX(14px);
 }
-.window-settings-content {
+.window-settings-content,
+#study-panel {
   padding-top: 22px;
 }
 .font-size-control {
@@ -3753,11 +3759,11 @@ small {
   color: var(--primary);
 }
 .spelling-slot[data-filled="true"] {
-  box-shadow: inset 0 -2px color-mix(in srgb, var(--primary) 45%, transparent);
+  box-shadow: inset 0 -2px color-mix(in srgb, currentColor 45%, transparent);
 }
 .spelling-slot[data-active="true"] {
   border-radius: 4px;
-  background: color-mix(in srgb, var(--primary) 14%, transparent);
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 .spelling-bar {
   align-items: center;
@@ -3765,17 +3771,19 @@ small {
   padding-inline: 16px;
 }
 .spelling-field {
+  gap: 4px;
   flex: 1;
   min-width: 0;
   position: relative;
   display: flex;
   align-items: center;
-  border: 1px solid var(--effect-ink, var(--line));
+  --readability-base-border: var(--effect-ink, var(--line));
+  border: 1px solid var(--readability-base-border);
   border-radius: 8px;
   padding-right: 12px;
 }
 .spelling-field:focus-within {
-  border-color: var(--effect-ink, var(--primary));
+  --readability-base-border: var(--effect-ink, var(--primary));
 }
 .spelling-field input {
   flex: 1;

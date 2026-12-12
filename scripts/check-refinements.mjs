@@ -64,7 +64,8 @@ try {
     .getByRole("textbox", { name: "搜索当前词库", exact: true })
     .fill("N5");
   await page.getByRole("option", { name: "日语 N5 词汇", exact: true }).click();
-  await settings("学习配置");
+  await settings("学测配置");
+  await page.getByRole("tab", { name: "通用", exact: true }).click();
   assert.equal(
     await page
       .getByRole("combobox", { name: "默认词库", exact: true })
@@ -78,6 +79,7 @@ try {
       .textContent(),
     "雅思核心词汇",
   );
+  await page.getByRole("tab", { name: "学习配置", exact: true }).click();
   await page.getByLabel("默认新词数量", { exact: true }).fill("7");
   await page.getByLabel("默认复习数量", { exact: true }).fill("4");
   const newCount = await page.getByLabel("默认新词数量", { exact: true }).boundingBox();
@@ -86,6 +88,7 @@ try {
   assert.ok(newCount.x + newCount.width < reviewCount.x);
   await screenshot("03-learning-defaults.png");
   await choose("当前词库", "日常英语", "日常");
+  await page.getByRole("tab", { name: "通用", exact: true }).click();
   assert.equal(
     await page
       .getByRole("combobox", { name: "默认词库", exact: true })
@@ -124,7 +127,7 @@ try {
   );
   await page.getByLabel("新词数量", { exact: true }).fill("1");
   await page.getByRole("button", { name: "取消", exact: true }).click();
-  await settings("学习配置");
+  await settings("学测配置");
   assert.equal(
     await page.getByLabel("默认新词数量", { exact: true }).inputValue(),
     "7",

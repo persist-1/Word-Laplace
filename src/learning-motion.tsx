@@ -102,12 +102,14 @@ const answers = [
 ] as const;
 
 function MotionOption({
+  test,
   kind,
   id,
   name,
   selected,
   choose,
 }: {
+  test: boolean;
   kind: "transition" | "answer";
   id: LearningMotion["transition"] | LearningMotion["answer"];
   name: string;
@@ -185,7 +187,10 @@ function MotionOption({
             <small>宁静的</small>
           </>
         ) : (
-          (["correct", "wrong", "unknown"] as const).map((result, index) => (
+          (test
+            ? (["correct", "wrong", "unknown"] as const)
+            : (["correct", "wrong"] as const)
+          ).map((result, index) => (
             <span
               className="preview-answer-chip"
               key={result}
@@ -209,9 +214,11 @@ function MotionOption({
 }
 
 export function MotionSettings({
+  test,
   value,
   onChange,
 }: {
+  test: boolean;
   value: LearningMotion;
   onChange: (value: LearningMotion) => void;
 }) {
@@ -253,6 +260,7 @@ export function MotionSettings({
               {options.map((item) => (
                 <MotionOption
                   key={item.id}
+                  test={test}
                   kind={kind}
                   {...item}
                   selected={value[kind] === item.id}

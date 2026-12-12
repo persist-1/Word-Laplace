@@ -67,7 +67,8 @@ try {
   // Exercise migration through the real renderer bootstrap; preserve all task data.
   const legacy = { ...initial, theme: "lake", opacity: 0.65 };
   delete legacy.windowAppearance;
-  delete legacy.learningMotion;
+  legacy.learningMotion = { transition: "drift", answer: "glow" };
+  delete legacy.testMotion;
   legacy.shortcuts.restore = "Ctrl+Alt+0";
   fs.writeFileSync(
     path.join(root, runtime, "state.json"),
@@ -89,6 +90,8 @@ try {
       chineseFont: "zhuque",
     },
   });
+  assert.deepEqual(migrated.learningMotion, legacy.learningMotion);
+  assert.deepEqual(migrated.testMotion, legacy.learningMotion);
   assert.deepEqual(migrated.records, initial.records);
   assert.deepEqual(migrated.progress, initial.progress);
   assert.equal(migrated.session, initial.session);
@@ -144,7 +147,58 @@ try {
   );
   assert.equal(await page.getByText("主窗口尺寸", { exact: true }).count(), 0);
   await monitor(page);
-  await settings("学习配置");
+  await settings("学测配置");
+  const studyTab = (name) => page.getByRole("tab", { name, exact: true });
+  const radios = (name) => page.getByRole("radio", { name, exact: true });
+  const panel = page.locator("#study-panel");
+  const studyTabs = page.getByRole("tablist", { name: "学测配置栏目" });
+  assert.deepEqual(await studyTabs.getByRole("tab").allTextContents(), [
+    "学习配置",
+    "测试配置",
+    "通用",
+  ]);
+  const top = await studyTabs.boundingBox();
+  for (const name of ["学习配置", "测试配置", "通用"]) {
+    await studyTab(name).click();
+    const position = await studyTab(name).boundingBox();
+    assert.ok(
+      position.y >= top.y &&
+        position.y + position.height <= top.y + top.height + 1,
+    );
+    assert.ok((await panel.boundingBox()).y >= top.y + top.height - 1);
+    assert.equal(
+      await panel.getByRole("radiogroup").count(),
+      name === "通用" ? 0 : 2,
+    );
+    assert.equal(
+      await panel.getByRole("combobox", { name: "默认词库" }).count(),
+      Number(name === "通用"),
+    );
+    assert.equal(
+      await panel.getByRole("checkbox", { name: "合并重复词汇" }).count(),
+      Number(name === "通用"),
+    );
+    assert.equal(
+      await panel.getByRole("combobox", { name: "出题方向" }).count(),
+      Number(name === "测试配置"),
+    );
+    assert.equal(
+      await panel.getByText("默认新词数量", { exact: true }).count(),
+      Number(name === "学习配置"),
+    );
+  }
+  await studyTab("通用").press("ArrowRight");
+  assert.equal(
+    await studyTab("学习配置").getAttribute("aria-selected"),
+    "true",
+  );
+  assert.equal(
+    await panel.locator(".preview-answer-chip[data-result=unknown]").count(),
+    0,
+  );
+  await radios("柔和渐变").click();
+  await studyTab("测试配置").click();
+  assert.equal(await radios("轻移渐入").getAttribute("aria-checked"), "true");
   const chips = await page
     .locator('.motion-option[aria-label="星屑散开"] .preview-answer-chip')
     .evaluateAll((items) =>
@@ -154,6 +208,7 @@ try {
       })),
     );
   assert.equal(chips.length, 3);
+  await studyTab("学习配置").click();
   assert.ok(chips.every((chip) => chip.y === chips[0].y));
   assert.ok(chips[0].x < chips[1].x && chips[1].x < chips[2].x);
   assert.ok(
@@ -189,6 +244,11 @@ try {
     stoppedCount,
   );
   await page.getByRole("radio", { name: "星屑散开", exact: true }).click();
+  assert.deepEqual((await saved()).learningMotion, {
+    transition: "fade",
+    answer: "particles",
+  });
+  assert.deepEqual((await saved()).testMotion, legacy.learningMotion);
   await shot("03-learning-animation-options");
   await app.evaluate(({ BrowserWindow }) =>
     BrowserWindow.getAllWindows()[0].setSize(960, 540),
@@ -266,7 +326,8 @@ try {
       (item) =>
         item.className.includes("mini-word-area") &&
         item.duration === 200 &&
-        item.frames[0].opacity === 0,
+        item.frames[0].opacity === 0 &&
+        item.frames[0].transform === "none",
     ),
   );
   await mini.getByRole("button", { name: "4 已经牢记", exact: false }).click();
@@ -296,6 +357,12 @@ try {
       `.answer-selected[data-result=${result}] .answer-effect`,
     );
     await effect.waitFor();
+    assert.ok(
+      await effect.evaluate(
+        (el, kind) => el.classList.contains("effect-" + kind),
+        name.endsWith("particles") ? "particles" : "glow",
+      ),
+    );
     // Pause only the visual effect mid-frame for inspection; application timing stays real.
     await effect.evaluate((el) =>
       el.getAnimations({ subtree: true }).forEach((animation) => {
@@ -337,11 +404,23 @@ try {
     .getByRole("button", { name: "开始测试", exact: true })
     .click();
   await mini.locator(".quiz-answers").waitFor();
-  await answer("unknown", "08-test-unknown-particles");
+  await mini.evaluate(() => {
+    window.motionLog = [];
+  });
+  await answer("unknown", "08-test-unknown-glow");
   await idle();
-  await settings("学习配置");
-  await page.getByRole("radio", { name: "灵光一现", exact: true }).click();
-  await answer("correct", "09-test-correct-glow");
+  assert.ok(
+    (await mini.evaluate(() => window.motionLog)).some(
+      (entry) =>
+        entry.className.includes("mini-word-area") &&
+        entry.frames[0].transform === "translateY(6px)",
+    ),
+  );
+  await settings("学测配置");
+  await studyTab("测试配置").click();
+  await radios("星屑散开").click();
+  await answer("correct", "09-test-correct-particles");
+  await radios("灵光一现").click();
   await idle();
   await settings("窗口配置");
   await page.getByRole("radio", { name: "素野", exact: true }).click();
@@ -372,10 +451,12 @@ try {
       .evaluate((el) => el.style.getPropertyValue("--surface-opacity")),
     "1",
   );
-  await settings("学习配置");
+  await settings("学测配置");
+  await studyTab("测试配置").click();
   await page
     .getByRole("radiogroup", { name: "答题反馈动画", exact: true })
     .scrollIntoViewIfNeeded();
+  await page.locator(".toast").waitFor({ state: "hidden" });
   await shot("10-light-motion-options");
   await answer("wrong", "11-dark-test-wrong-glow");
   await idle();
@@ -390,7 +471,9 @@ try {
   await mini.evaluate(() => {
     window.motionLog = [];
   });
-  await mini.getByRole("button", { name: "不知道", exact: false }).click();
+  const beforeKeyboard = (await saved()).session.answers.length;
+  await mini.keyboard.press("4");
+  assert.equal((await saved()).session.answers.length, beforeKeyboard + 1);
   assert.equal(await mini.locator(".answer-effect").count(), 0);
   assert.equal(await mini.evaluate(() => window.motionLog.length), 0);
   checks.push(
@@ -409,12 +492,27 @@ try {
     ),
     true,
   );
+  await studyTab("学习配置").click();
+  assert.equal(await radios("柔和渐变").getAttribute("aria-checked"), "true");
+  assert.equal(await radios("星屑散开").getAttribute("aria-checked"), "true");
   const persisted = await saved();
+  assert.deepEqual(persisted.learningMotion, {
+    transition: "fade",
+    answer: "particles",
+  });
+  assert.deepEqual(persisted.testMotion, {
+    transition: "none",
+    answer: "none",
+  });
   await app.close();
   await launch();
   const restored = await saved();
   assert.deepEqual(restored.windowAppearance, persisted.windowAppearance);
   assert.deepEqual(restored.learningMotion, persisted.learningMotion);
+  assert.deepEqual(restored.testMotion, persisted.testMotion);
+  checks.push(
+    "Separate learning and test transitions, answer feedback, tab content, migration and restart",
+  );
   assert.deepEqual(restored.session, persisted.session);
   assert.deepEqual(restored.records, persisted.records);
   checks.push(
