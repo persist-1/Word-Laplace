@@ -1,6 +1,6 @@
-import shortcuts from "../shared/shortcuts.json";
-import themeSecondary from "../shared/theme-secondary.json";
-import themePrimary from "../shared/theme-primary.json";
+import shortcuts from "../shared/shortcuts.json" with { type: "json" };
+import themeSecondary from "../shared/theme-secondary.json" with { type: "json" };
+import themePrimary from "../shared/theme-primary.json" with { type: "json" };
 export const shortcutDefinitions = shortcuts;
 export const defaultShortcuts = Object.fromEntries(
   shortcuts.map((item) => [item.id, item.keys]),

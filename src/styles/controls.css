@@ -1,0 +1,277 @@
+/* Shared searchable controls. Popovers use the browser top layer, including inside dialogs. */
+.select-trigger {
+  height: 35px;
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-width: 98px;
+  max-width: 100%;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: color-mix(
+    in srgb,
+    var(--card) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+  font-size: var(--text-11);
+  text-align: left;
+  -webkit-app-region: no-drag;
+}
+.select-trigger > span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.select-trigger > svg {
+  color: var(--muted-foreground);
+}
+.select-trigger:hover:not(:disabled) {
+  border-color: #bcc4b3;
+}
+.select-trigger[aria-expanded="true"] {
+  border-color: var(--ring);
+}
+.select-trigger:disabled {
+  opacity: 1;
+  color: var(--muted-foreground);
+  background: color-mix(
+    in srgb,
+    var(--canvas) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+}
+.select-trigger.current-book-select {
+  border: 1px solid var(--control-line, #d9ded2);
+  border-radius: 7px;
+  min-width: 194px;
+  max-width: 240px;
+  height: 29px;
+  padding: 0 10px;
+  color: var(--ink);
+  background: color-mix(
+    in srgb,
+    var(--theme-hover, #fafbf7) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+}
+.form-stack label > .select-trigger {
+  width: 100%;
+  height: 38px;
+  font-size: var(--text-12);
+}
+.pagination .select-trigger {
+  height: 28px;
+  font-size: var(--text-10);
+  min-width: 103px;
+}
+.settings-panel .select-trigger {
+  min-width: 155px;
+}
+.settings-panel .settings-book-select {
+  width: 238px;
+}
+.retest-notice {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: var(--text-11);
+}
+.select-popover,
+.month-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--control-line, #d8ded0);
+  border-radius: 11px;
+  background: color-mix(
+    in srgb,
+    var(--control-surface, #fff) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+  color: var(--ink);
+  box-shadow: 0 8px 28px #23301d24;
+  font-family: var(--font-sans);
+  font-size: var(--text-12);
+  overflow: hidden;
+  z-index: 1000;
+  -webkit-app-region: no-drag;
+}
+.select-popover:popover-open {
+  display: flex;
+  flex-direction: column;
+}
+.select-popover::backdrop,
+.month-popover::backdrop {
+  background: none;
+  backdrop-filter: none;
+}
+.select-search {
+  height: 40px;
+  min-height: 40px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 0 9px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+  color: var(--muted-foreground);
+}
+.select-search input {
+  width: 100%;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  outline: none;
+  font-size: var(--text-11);
+  color: var(--ink);
+}
+.select-search:focus-within {
+  border-bottom-color: #8c9d7d;
+}
+.select-search > button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  flex-shrink: 0;
+  color: var(--muted-foreground);
+}
+.select-options {
+  max-height: 190px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  flex-shrink: 1;
+}
+.select-option {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 9px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: var(--text-11);
+}
+.select-option-label {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.select-option small {
+  font-size: var(--text-9);
+  color: var(--muted-foreground);
+  flex-shrink: 0;
+}
+.select-option.highlighted {
+  background: color-mix(
+    in srgb,
+    var(--theme-selected, #eef2e7) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+}
+.select-option[aria-selected="true"] {
+  font-weight: 500;
+  color: color-mix(
+    in srgb,
+    var(--theme-text, #405836) var(--readability-normal, 100%),
+    #f4f3eb var(--readability-mix, 0%)
+  );
+}
+.select-option > svg {
+  color: color-mix(
+    in srgb,
+    var(--theme-text, #647d4c) var(--readability-normal, 100%),
+    #f4f3eb var(--readability-mix, 0%)
+  );
+}
+.option-check-space {
+  width: 14px;
+  flex-shrink: 0;
+}
+.select-empty {
+  padding: 18px 9px;
+  color: var(--muted-foreground);
+  font-size: var(--text-11);
+  text-align: center;
+}
+.month-select-trigger {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid var(--control-line, #d9ded2);
+  border-radius: 8px;
+  padding: 0 12px;
+  height: 35px;
+  background: color-mix(
+    in srgb,
+    var(--control-surface, #fff) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+.month-select-trigger:hover {
+  border-color: #aebda1;
+}
+.month-popover {
+  padding: 12px;
+  min-width: 234px;
+}
+.year-input-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 10px;
+}
+.year-input-row > label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: var(--text-11);
+}
+.year-input-row input {
+  border: 1px solid var(--line);
+  width: 64px;
+  text-align: center;
+  height: 29px;
+  padding: 4px;
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+.month-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.month-options > button {
+  height: 31px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  font-size: var(--text-11);
+}
+.month-options > button:hover {
+  background: color-mix(
+    in srgb,
+    var(--theme-selected, #eef1e8) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+  border-color: #d3ddc5;
+}
+.month-options > button[aria-pressed="true"] {
+  background: color-mix(
+    in srgb,
+    var(--primary) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+  color: var(--primary-foreground);
+}

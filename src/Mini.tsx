@@ -1,3 +1,6 @@
+import { rateWord, submitAnswer, markMastered, endTask } from "./state/tasks";
+import { findScope } from "./state/catalog";
+import { loadScope } from "./word-source";
 import {
   useEffect,
   useLayoutEffect,
@@ -7,29 +10,17 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
 import {
-  answerQuestion,
   checkDirections,
-  linkedIds,
   prepareQuestion,
-  spellingMatches,
   directionLabels,
   type Direction,
-  buildChoicePool,
-  offeredChoices,
-  finishRecord,
-  rateCard,
-  reviewCountFor,
   type Word,
   type Answer,
   type Session,
 } from "./model";
 import {
   getState,
-  endLearning,
-  loadScope,
-  findScope,
   offerQuizChoices,
-  setWordMastered,
   toggleWindowPin,
   update,
   useStore,
@@ -41,6 +32,7 @@ import {
   enterWord,
   playAnswer,
 } from "./learning-motion";
+import { buildChoicePool, offeredChoices } from "./quiz";
 import Spelling from "./Spelling";
 
 const nextDirection: Record<Direction, Direction> = {
@@ -319,116 +311,27 @@ export default function Mini() {
     session?.phase,
     session?.answers.length,
   ]);
-  function persistFinished(next: typeof session) {
-    if (!next) return;
-    if (next.phase === "done") {
-      const record = finishRecord(next);
-      update((x) => ({
-        ...x,
-        session: next,
-        records: [record, ...x.records.filter((r) => r.id !== record.id)],
-      }));
-    } else update((x) => ({ ...x, session: next }));
-  }
   function rate(index: number) {
-    const current = getState().session;
-    if (
-      !current ||
-      current.id !== session?.id ||
-      current.phase !== "learn" ||
-      !card ||
-      current.queue[0]?.word.id !== card.word.id ||
-      reaction
-    )
-      return;
-    const result = rateCard(current, index);
-    const completedCard = result.completed;
-    const evaluated = current.queue[0];
-    const stage = completedCard
-      ? 0
-      : (result.session.queue.find((item) => item.word.id === evaluated.word.id)
-          ?.stage ?? 0);
-    const now = Date.now();
-    update((x) => {
-      const progress = { ...x.progress };
-      for (const id of linkedIds(evaluated.word)) {
-        const p = { ...progress[id], learningStage: stage };
-        if (completedCard) {
-          p.learned = true;
-          if (
-            completedCard.kind === "new" ||
-            (id !== evaluated.word.id &&
-              !x.progress[id]?.learned &&
-              !p.learnedAt)
-          )
-            p.learnedAt = now;
-          if (completedCard.kind === "review") {
-            p.reviewedAt = now;
-            p.reviewCount =
-              reviewCountFor(id, x.progress, x.records, current) + 1;
-          }
-        }
-        progress[id] = p;
-      }
-      return {
-        ...x,
-        progress,
-        session: result.session,
-        records:
-          result.session.phase === "done"
-            ? [
-                finishRecord(result.session),
-                ...x.records.filter((r) => r.id !== current.id),
-              ]
-            : x.records,
-      };
-    });
+    if (!session || reaction) return;
+    const state = getState();
+    const next = rateWord(state, session, index);
+    if (next === state) return;
+    update(() => next);
     setRevision((value) => value + 1);
   }
   function answer(choice: string, index: number) {
-    const current = getState().session;
-    if (
-      !current ||
-      current.id !== session?.id ||
-      current.phase !== "quiz" ||
-      current.answers.length !== session.answers.length ||
-      feedback ||
-      reaction ||
-      lock.current
-    )
-      return;
-    const q = current.questions[0];
-    const shown = offeredChoices(current);
-    if (
-      !q ||
-      !direction ||
-      q.word.id !== session.questions[0]?.word.id ||
-      (current.mode === "test" ? current.direction : q.direction) !==
-        direction ||
-      (index === 3
-        ? current.mode !== "test"
-        : direction === "spelling"
-          ? !q.blanks || index !== 0
-          : shown?.[index] !== choice)
-    )
-      return;
+    if (!session || feedback || reaction || lock.current) return;
+    const result = submitAnswer(
+      getState(),
+      session,
+      choice,
+      index,
+      performance.now() - started.current,
+    );
+    if (!result) return;
+    const { answer: record, source: current } = result;
     lock.current = true;
-    const correct = direction === "foreign" ? q.word.meaning : q.word.text;
-    const matches =
-      direction === "spelling"
-        ? spellingMatches(choice, correct)
-        : choice === correct;
-    const result = index === 3 ? "unknown" : matches ? "correct" : "wrong";
-    const record: Answer = {
-      word: q.word,
-      direction,
-      result,
-      choice: result === "unknown" ? "不知道" : choice,
-      correct,
-      ms: Math.round(performance.now() - started.current),
-    };
-    const next = answerQuestion(current, record);
-    persistFinished(next);
+    update(() => result.state);
     if (
       motion.answer !== "none" &&
       !matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -440,7 +343,8 @@ export default function Mini() {
         kind: motion.answer,
       });
     } else {
-      if (current.mode === "learn" && result === "wrong") setFeedback(record);
+      if (current.mode === "learn" && record.result === "wrong")
+        setFeedback(record);
       lock.current = false;
       setRevision((value) => value + 1);
     }
@@ -474,7 +378,7 @@ export default function Mini() {
         onClick={() => {
           const current = getState().session;
           if (current?.id === activeLearning.id && current.phase !== "done")
-            setWordMastered(word.id, true);
+            update((state) => markMastered(state, word.id, true));
         }}
       />
     ) : null;
@@ -488,21 +392,10 @@ export default function Mini() {
       window.opener?.focus();
     }
   }
-  function endTest() {
-    const current = getState().session;
-    if (
-      current?.mode !== "test" ||
-      current.id !== session?.id ||
-      current.phase === "done"
-    )
-      return;
-    const record = finishRecord(current);
+  function endCurrentTask() {
+    if (!session) return;
     setReaction(null);
-    update((x) => ({
-      ...x,
-      session: { ...current, phase: "done" },
-      records: [record, ...x.records.filter((r) => r.id !== record.id)],
-    }));
+    update((state) => endTask(state, session.id));
   }
   function changeDirection() {
     const current = getState().session;
@@ -623,9 +516,7 @@ export default function Mini() {
           {activeLearning || activeTest ? (
             <button
               className="button secondary mini-end-task"
-              onClick={() =>
-                activeLearning ? endLearning(activeLearning.id) : endTest()
-              }
+              onClick={endCurrentTask}
             >
               {activeLearning ? "结束学习" : "结束测试"}
             </button>

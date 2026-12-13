@@ -1,20 +1,25 @@
 const fs = require("node:fs");
-function parse(file) {
-  const state = JSON.parse(fs.readFileSync(file, "utf8"));
+class InvalidState extends Error {}
+function validate(state) {
   if (
     !state ||
     state.version !== 1 ||
     !Array.isArray(state.books) ||
     !Array.isArray(state.records)
   )
-    throw new Error("Invalid state");
+    throw new InvalidState("Invalid state");
   return state;
+}
+function parse(file) {
+  return validate(JSON.parse(fs.readFileSync(file, "utf8")));
 }
 function readState(file) {
   if (!fs.existsSync(file)) return { state: null, recovered: false };
   try {
     return { state: parse(file), recovered: false };
-  } catch {
+  } catch (error) {
+    if (!(error instanceof SyntaxError) && !(error instanceof InvalidState))
+      throw error;
     let state;
     try {
       state = parse(file + ".backup");
@@ -29,13 +34,20 @@ function readState(file) {
   }
 }
 function writeState(file, state) {
+  validate(state);
   if (fs.existsSync(file)) {
+    let valid = true;
     try {
       parse(file);
+    } catch (error) {
+      if (!(error instanceof SyntaxError) && !(error instanceof InvalidState))
+        throw error;
+      valid = false;
+      fs.copyFileSync(file, file + ".corrupt-" + Date.now());
+    }
+    if (valid) {
       fs.copyFileSync(file, file + ".backup.tmp");
       fs.renameSync(file + ".backup.tmp", file + ".backup");
-    } catch {
-      fs.copyFileSync(file, file + ".corrupt-" + Date.now());
     }
   }
   fs.writeFileSync(file + ".tmp", JSON.stringify(state));

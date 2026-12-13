@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useActions } from "./context";
 import { groupBook, type Book, type BookGroup } from "./model";
-import { saveGroups, selectBook, update, useStore } from "./store";
+import { selectBook, update, useStore } from "./store";
+import { saveGroups } from "./state/catalog";
 import { Icon, IconButton, Modal, number } from "./ui";
-import { Cover, learnedCount } from "./BookCover";
+import { Cover } from "./BookCover";
+import { learnedCount } from "./state/catalog";
 
 type DialogKind = "new" | "edit" | "add";
 export function GroupCard({
@@ -15,7 +17,10 @@ export function GroupCard({
 }) {
   const s = useStore();
   const { members = [], total } = groupBook(group, s.books);
-  const learned = members.reduce((sum, b) => sum + learnedCount(b), 0);
+  const learned = members.reduce(
+    (sum, b) => sum + learnedCount(b, s.progress),
+    0,
+  );
   const percent = Math.round((learned / Math.max(1, total)) * 100);
   const active = s.selected === group.id;
   return (

@@ -70,12 +70,10 @@ app.on("second-instance", () => {
   if (main && !main.isFocused()) main.flashFrame(true);
 });
 const shortcutDefinitions = require("../shared/shortcuts.json");
+const shortcutKey = ({ id, keys }) => state?.shortcuts?.[id] || keys;
 const shortcuts = () =>
   Object.fromEntries(
-    shortcutDefinitions.map((item) => [
-      item.id,
-      state?.shortcuts?.[item.id] || item.keys,
-    ]),
+    shortcutDefinitions.map((item) => [item.id, shortcutKey(item)]),
   );
 const pins = () =>
   state?.windowPins || { main: Boolean(state?.pin), mini: Boolean(state?.pin) };
@@ -95,10 +93,11 @@ function keepInTray(win) {
     }
   });
 }
-let shortcutStatus = {};
-function persist() {
-  if (!state) return;
-  writeState(stateFile, state);
+let activeShortcuts = null;
+// Never publish a snapshot that failed to reach disk.
+function commit(next) {
+  writeState(stateFile, next);
+  state = next;
 }
 function broadcast() {
   for (const win of BrowserWindow.getAllWindows())
@@ -220,13 +219,19 @@ function visibility(which) {
 }
 function applyPin(which) {
   if (!["main", "mini"].includes(which) || !state) return;
-  state = { ...state, windowPins: { ...pins(), [which]: !pins()[which] } };
+  const next = { ...state, windowPins: { ...pins(), [which]: !pins()[which] } };
   const win = which === "main" ? main : mini;
   if (win && !win.isDestroyed()) {
-    setPinned(win, state.windowPins[which]);
-    state.windowPins[which] = win.isAlwaysOnTop();
+    setPinned(win, next.windowPins[which]);
+    next.windowPins[which] = win.isAlwaysOnTop();
   }
-  persist();
+  try {
+    commit(next);
+  } catch {
+    if (win && !win.isDestroyed()) setPinned(win, pins()[which]);
+    main?.webContents.send("action", "pin-save-failed");
+    return;
+  }
   broadcast();
 }
 function action(name) {
@@ -235,11 +240,11 @@ function action(name) {
 }
 function registerShortcuts() {
   globalShortcut.unregisterAll();
-  shortcutStatus = {};
-  const configured = shortcuts();
-  for (const [id, key] of Object.entries(configured)) {
+  activeShortcuts = shortcuts();
+  for (const [id, key] of Object.entries(activeShortcuts)) {
+    let registered;
     try {
-      shortcutStatus[id] = globalShortcut.register(key, () => {
+      registered = globalShortcut.register(key, () => {
         if (id === "hideMain") visibility("main");
         else if (id === "hideMini") visibility("mini");
         else if (id === "pinMain") applyPin("main");
@@ -247,11 +252,10 @@ function registerShortcuts() {
         else action(id);
       });
     } catch {
-      shortcutStatus[id] = false;
+      registered = false;
     }
+    if (!registered && main) main.webContents.send("action", `conflict:${id}`);
   }
-  for (const [id, ok] of Object.entries(shortcutStatus))
-    if (!ok && main) main.webContents.send("action", `conflict:${id}`);
   updateTray();
 }
 function updateTray() {
@@ -354,12 +358,19 @@ ipcMain.handle("wordbook:choose-file", async (event) => {
   }
 });
 ipcMain.handle("state:save", (event, value, previous) => {
-  if (!value || value.version !== 1) throw new Error("Invalid demo state");
-  state =
+  const next =
     state && previous?.version === 1
       ? applyStateChanges(state, value, previous)
       : value;
-  persist();
+  commit(next);
+  // A delayed save or retry may complete after the editor resumed the old keys.
+  if (
+    activeShortcuts &&
+    shortcutDefinitions.some(
+      (item) => activeShortcuts[item.id] !== shortcutKey(item),
+    )
+  )
+    registerShortcuts();
   for (const win of BrowserWindow.getAllWindows())
     if (win.webContents.id !== event.sender.id)
       win.webContents.send("state:update", state);
@@ -404,22 +415,18 @@ ipcMain.handle("window:command", (event, name, value) => {
     const width = Math.max(960, Number(value.width) || 1120);
     main.setSize(width, Math.round((width * 9) / 16));
   }
-  if (name === "shortcuts") {
-    registerShortcuts();
-    return shortcutStatus;
+  if (name === "shortcuts") registerShortcuts();
+  if (name === "pause-shortcuts") {
+    activeShortcuts = null;
+    globalShortcut.unregisterAll();
   }
-  if (name === "pause-shortcuts") globalShortcut.unregisterAll();
   if (name === "report") {
     showMain();
     main.webContents.send("action", `report:${value}`);
   }
-  if (name === "shortcut-status") return shortcutStatus;
 });
 app.on("before-quit", () => {
   quitting = true;
   globalShortcut.unregisterAll();
-  try {
-    persist();
-  } catch {}
 });
 app.on("window-all-closed", () => {});

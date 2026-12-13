@@ -1,18 +1,4 @@
-import { getState } from "./store";
 import type { Book } from "./model";
-export function learnedCount(b: Book) {
-  const s = getState();
-  return (
-    b.learned +
-    Object.entries(s.progress).filter(
-      ([id, p]) =>
-        id.startsWith(b.id + ":") &&
-        p.learned &&
-        (!Number.isFinite(Number(id.split(":").at(-1))) ||
-          Number(id.split(":").at(-1)) >= b.learned),
-    ).length
-  );
-}
 export function Cover({
   book,
   small = false,

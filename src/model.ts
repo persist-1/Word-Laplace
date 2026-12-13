@@ -1,3 +1,4 @@
+import { shuffle, spellingBlanks } from "./quiz.ts";
 export type Word = {
   id: string;
   text: string;
@@ -58,39 +59,6 @@ export function checkDirections(checks?: LearningCheck[]): Direction[] {
     .flatMap<Direction>(({ directions }) => directions);
 }
 
-const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
-export function characters(text: string) {
-  return Array.from(
-    segmenter.segment(text.normalize("NFC")),
-    (part) => part.segment,
-  );
-}
-export function spellingBlanks(text: string, random = Math.random) {
-  const chars = characters(text);
-  let positions = chars.flatMap((char, i) =>
-    /[\p{L}\p{N}]/u.test(char) ? [i] : [],
-  );
-  // Symbol-only imports still need a playable question.
-  if (!positions.length)
-    positions = chars.flatMap((char, i) => (/\S/u.test(char) ? [i] : []));
-  return shuffle(positions, random)
-    .slice(0, Math.max(1, Math.floor(positions.length / 3)))
-    .sort((a, b) => a - b);
-}
-export function fillSpelling(text: string, blanks: number[], input: string) {
-  const chars = characters(text);
-  const typed = characters(input);
-  blanks.forEach((pos, i) => {
-    chars[pos] = typed[i] ?? "_";
-  });
-  return chars.join("");
-}
-export function spellingMatches(choice: string, correct: string) {
-  return (
-    choice.normalize("NFC").toLowerCase() ===
-    correct.normalize("NFC").toLowerCase()
-  );
-}
 export type Answer = {
   word: Word;
   direction: Direction;
@@ -151,10 +119,9 @@ export type RecordItem = {
     excluded?: boolean;
   }[];
 };
-export function reviewTime(
+function reviewTime(
   word: Word,
   index: number,
-  book: Book,
   progress: Record<string, Progress>,
 ) {
   const p = progress[word.id];
@@ -171,9 +138,16 @@ export function isLearned(
 export function groupBook(group: BookGroup, books: Book[]): ScopeBook {
   const lookup = new Map(books.map((b) => [b.id, b]));
   const members = group.bookIds.flatMap((id) => lookup.get(id) ?? []);
+  return describeGroup(group.id, group.name, members);
+}
+export function describeGroup(
+  id: string,
+  name: string,
+  members: Book[],
+): ScopeBook {
   return {
-    id: group.id,
-    name: group.name,
+    id,
+    name,
     cover: String(members.length),
     subtitle: "分组",
     lang: "分组",
@@ -236,7 +210,7 @@ function learningCandidates(
     const learned = isLearned(word, index, book, progress);
     const mastered = Boolean(progress[word.id]?.mastered);
     const stage = progress[word.id]?.learningStage ?? 0;
-    const time = reviewTime(word, index, book, progress);
+    const time = reviewTime(word, index, progress);
     const entry = groups.get(key);
     const card: Card = { word, kind: learned ? "review" : "new", stage };
     if (!entry) {
@@ -262,47 +236,53 @@ function learningCandidates(
   }
   return candidates;
 }
+type SessionOptions = { order: string; group?: TaskGroup } & (
+  | {
+      mode: "learn";
+      newCount: number;
+      reviewCount: number;
+      checks?: LearningCheck[];
+    }
+  | { mode: "test"; scope: string; direction: Direction }
+);
+
 export function createSession(
   book: Book,
   words: Word[],
   progress: Record<string, Progress>,
-  mode: "learn" | "test",
-  fresh: number,
-  old: number,
-  scope: string,
-  order: string,
-  direction: Direction,
-  checks?: LearningCheck[],
-  group?: TaskGroup,
+  options: SessionOptions,
 ): Session {
+  const { mode, group, order } = options;
   const now = Date.now();
-  const candidates =
-    mode === "learn" ? learningCandidates(book, words, progress, group) : [];
-  const freshCards = candidates
-    .filter((entry) => !entry.learned)
-    .map((entry) => entry.card);
-  const selectedFresh =
-    mode === "learn" && order === "乱序学习" && fresh > 0
-      ? shuffle(freshCards)
-      : freshCards;
-  const reviews = candidates
-    .filter((entry) => entry.learned)
-    .toSorted((a, b) => a.time - b.time)
-    .map((entry) => entry.card);
-  const all: Card[] =
-    mode === "learn"
-      ? [...selectedFresh.slice(0, fresh), ...reviews.slice(0, old)]
-      : [];
-  let testWords =
-    mode === "test" && scope === "已学词汇"
-      ? words.filter((w, i) => isLearned(w, i, book, progress))
-      : words;
-  if (mode === "test" && group?.merge) testWords = mergeTestWords(testWords);
-  const ordered =
-    mode === "test" && order === "乱序测试" ? shuffle(testWords) : testWords;
+  let all: Card[] = [];
+  let questions: Question[] = [];
+  if (options.mode === "learn") {
+    const candidates = learningCandidates(book, words, progress, group);
+    const fresh = candidates
+      .filter((entry) => !entry.learned)
+      .map((entry) => entry.card);
+    const selected =
+      order === "乱序学习" && options.newCount > 0 ? shuffle(fresh) : fresh;
+    const reviews = candidates
+      .filter((entry) => entry.learned)
+      .sort((a, b) => a.time - b.time)
+      .slice(0, options.reviewCount)
+      .map((entry) => entry.card);
+    all = [...selected.slice(0, options.newCount), ...reviews];
+  } else {
+    const eligible =
+      options.scope === "已学词汇"
+        ? words.filter((word, index) => isLearned(word, index, book, progress))
+        : words;
+    const pool = group?.merge ? mergeTestWords(eligible) : eligible;
+    const ordered = order === "乱序测试" ? shuffle(pool) : pool;
+    questions = ordered.map((word) => ({ word, direction: options.direction }));
+  }
   return prepareQuestion({
     ...(group ? { group } : {}),
-    ...(mode === "learn" ? { checks: normalizeChecks(checks) } : {}),
+    ...(options.mode === "learn"
+      ? { checks: normalizeChecks(options.checks) }
+      : {}),
     id: crypto.randomUUID(),
     bookId: book.id,
     bookName: book.name,
@@ -313,12 +293,11 @@ export function createSession(
     reviewCount: all.filter((x) => x.kind === "review").length,
     queue: all,
     all,
-    questions:
-      mode === "test" ? ordered.map((word) => ({ word, direction })) : [],
+    questions,
     answers: [],
-    scope,
     order,
-    direction,
+    scope: options.mode === "test" ? options.scope : "",
+    direction: options.mode === "test" ? options.direction : "foreign",
     completed: [],
   });
 }
@@ -477,14 +456,14 @@ export function answerQuestion(s: Session, answer: Answer): Session {
   });
 }
 export function finishRecord(s: Session): RecordItem {
-  const base =
-    s.mode === "learn"
-      ? s.all.map((c) => c.word)
-      : s.questions.map((q) => q.word);
+  const stages = new Map(s.queue.map((c) => [c.word.id, c.stage]));
+  const completed = new Set(s.completed);
+  const excluded = new Set(s.excluded);
   const answered = new Set(s.answers.map((a) => a.word.id));
   const missing =
     s.mode === "test"
-      ? base
+      ? s.questions
+          .map((q) => q.word)
           .filter((w) => !answered.has(w.id))
           .map((word) => ({
             word,
@@ -507,21 +486,19 @@ export function finishRecord(s: Session): RecordItem {
     total:
       s.mode === "learn" ? s.all.length : s.answers.length + missing.length,
     newCount: s.all.filter(
-      (card) => card.kind === "new" && s.completed.includes(card.word.id),
+      (card) => card.kind === "new" && completed.has(card.word.id),
     ).length,
     reviewCount: s.all.filter(
-      (card) => card.kind === "review" && s.completed.includes(card.word.id),
+      (card) => card.kind === "review" && completed.has(card.word.id),
     ).length,
     plannedNewCount: s.newCount,
     plannedReviewCount: s.reviewCount,
     phase: s.phase,
     words: s.all.map((card) => ({
       ...card,
-      ...(s.excluded?.includes(card.word.id) ? { excluded: true } : {}),
-      stage:
-        s.queue.find((item) => item.word.id === card.word.id)?.stage ??
-        card.stage,
-      completed: s.completed.includes(card.word.id),
+      ...(excluded.has(card.word.id) ? { excluded: true } : {}),
+      stage: stages.get(card.word.id) ?? card.stage,
+      completed: completed.has(card.word.id),
     })),
     answers: [...s.answers, ...missing],
     status: s.phase === "done" ? "已完成" : "提前结束",
@@ -531,106 +508,4 @@ export function finishRecord(s: Session): RecordItem {
 }
 export function stopRecord(session: Session, reason: string): RecordItem {
   return { ...finishRecord(session), status: "已中止", reason };
-}
-function shuffle<T>(items: readonly T[], random = Math.random): T[] {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
-
-const choiceKey = (value: string) =>
-  value.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
-const recentChoiceLimit = 24;
-export type ChoicePool = Record<
-  Exclude<Direction, "spelling">,
-  { prompt: string; label: string; key: string; lang?: string }[]
->;
-export function buildChoicePool(words: Word[]): ChoicePool {
-  return {
-    foreign: words.map((w) => ({
-      lang: w.lang,
-      prompt: choiceKey(w.text),
-      label: w.meaning,
-      key: choiceKey(w.meaning),
-    })),
-    chinese: words.map((w) => ({
-      lang: w.lang,
-      prompt: choiceKey(w.meaning),
-      label: w.text,
-      key: choiceKey(w.text),
-    })),
-  };
-}
-
-export function choicesFor(
-  q: Question,
-  pool: ChoicePool,
-  history: readonly string[][],
-  random = Math.random,
-): string[] {
-  if (q.direction === "spelling") return [];
-  const foreign = q.direction === "foreign";
-  const right = foreign ? q.word.meaning : q.word.text;
-  const prompt = choiceKey(foreign ? q.word.text : q.word.meaning);
-  const lang = q.word.lang;
-  const all = pool[q.direction];
-  const candidates = lang
-    ? [
-        ...all.filter((c) => c.lang === lang),
-        ...all.filter((c) => c.lang !== lang),
-      ]
-    : all;
-  // Another entry for the same prompt can have a valid alternative answer.
-  const used = new Set(["", choiceKey(right)]);
-  for (const candidate of candidates)
-    if (candidate.prompt === prompt) used.add(candidate.key);
-  const lastSeen = new Map<string, number>();
-  history.forEach((offer, i) =>
-    offer.forEach((key) => lastSeen.set(key, i + 1)),
-  );
-  const buckets = Array.from(
-    { length: (history.length + 1) * (lang ? 2 : 1) },
-    () => [] as string[],
-  );
-  for (const { key, label, lang: candidateLang } of candidates) {
-    if (used.has(key)) continue;
-    used.add(key);
-    const offset = lang && candidateLang !== lang ? history.length + 1 : 0;
-    buckets[offset + (lastSeen.get(key) ?? 0)].push(label);
-  }
-  const choices = [right];
-  // Prefer unseen options; when a small pool runs out, reuse the oldest first.
-  for (const bucket of buckets) {
-    while (bucket.length && choices.length < 3) {
-      const i = Math.floor(random() * bucket.length);
-      choices.push(bucket[i]);
-      bucket[i] = bucket[bucket.length - 1];
-      bucket.pop();
-    }
-    if (choices.length === 3) break;
-  }
-  return shuffle(choices, random);
-}
-
-export function rememberChoices(
-  history: readonly string[][],
-  options: string[],
-): string[][] {
-  return [...history.slice(1 - recentChoiceLimit), options.map(choiceKey)];
-}
-
-export function offeredChoices(session: Session): string[] | undefined {
-  const question = session.questions[0];
-  if (session.phase !== "quiz" || !question) return;
-  const direction =
-    session.mode === "test" ? session.direction : question.direction;
-  const offer = session.offers?.[direction];
-  if (
-    offer?.wordId === question.word.id &&
-    offer.turn === session.answers.length
-  )
-    return offer.options;
 }

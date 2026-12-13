@@ -11,9 +11,21 @@ import "./groups.css";
 import "./readability.css";
 import { bootstrap } from "./store";
 import App from "./App";
-await bootstrap();
-createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+const root = createRoot(document.getElementById("root")!);
+try {
+  await bootstrap();
+  root.render(
+    <React.StrictMode>
+      <App />
+    </React.StrictMode>,
+  );
+} catch {
+  root.render(
+    <main className="startup-error">
+      <div className="inline-error" role="alert">
+        无法读取学习数据，原数据已保留。
+        <button onClick={() => location.reload()}>重试</button>
+      </div>
+    </main>,
+  );
+}

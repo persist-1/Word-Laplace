@@ -1,0 +1,109 @@
+/* Final compact-state refinements. */
+.book-cover strong {
+  font-size: var(--text-21);
+  letter-spacing: -0.65px;
+}
+.book-cover.small strong {
+  font-size: var(--text-15);
+  letter-spacing: -0.5px;
+}
+.book-category,
+.book-progress,
+.book-progress strong {
+  font-size: var(--text-10);
+}
+.mini-book,
+.mini-progress-line,
+.mini-word-line .phonetic {
+  color: color-mix(
+    in srgb,
+    var(--theme-muted, #636c5a) var(--readability-normal, 100%),
+    #f4f3eb var(--readability-mix, 0%)
+  );
+}
+.mini-progress-line {
+  font-size: var(--text-9);
+}
+.window-info dl {
+  margin: 12px 0 0;
+}
+.window-info dl > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 7px 0;
+}
+.window-info dd {
+  margin: 0;
+}
+.settings-panel > .disclosure {
+  margin-top: 18px;
+}
+.settings-panel .setting-row:first-child {
+  padding-top: 0;
+  min-height: 54px;
+}
+.settings-panel {
+  flex-shrink: 0;
+}
+.library.list-layout .book-cover strong {
+  font-size: var(--text-12);
+  letter-spacing: -0.5px;
+}
+@media (max-height: 570px) {
+  .library {
+    grid-auto-rows: minmax(128px, max-content);
+    gap: 11px;
+  }
+  .book-open {
+    padding: 12px;
+    gap: 10px;
+  }
+  .book-cover {
+    width: 53px;
+    height: 83px;
+    padding: 8px 6px;
+  }
+  .book-cover strong {
+    font-size: var(--text-18);
+    margin-top: 16px;
+  }
+  .book-cover .cover-top {
+    font-size: var(--text-3-8);
+    letter-spacing: 0.3px;
+  }
+  .book-info h2 {
+    font-size: var(--text-12);
+    margin: 7px 0 11px;
+  }
+  .book-category,
+  .book-progress,
+  .book-progress strong {
+    font-size: var(--text-9);
+  }
+  .list-layout {
+    grid-auto-rows: 75px;
+  }
+  .calendar-grid {
+    grid-auto-rows: minmax(39px, 1fr);
+  }
+}
+.locate-record {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--text-11);
+  padding: 0 0 14px;
+  color: color-mix(
+    in srgb,
+    var(--accent-blue) var(--readability-normal, 100%),
+    #f4f3eb var(--readability-mix, 0%)
+  );
+}
+.record-row:focus-visible {
+  outline-offset: -3px;
+  background: color-mix(
+    in srgb,
+    var(--surface-hover, #f1f3ec) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+}

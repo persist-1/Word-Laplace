@@ -22,7 +22,10 @@ test("两窗基于旧快照交错保存时，分别合并设置、学习进度�
   };
   const learning = {
     ...base,
-    progress: { one: { learned: true, reviewCount: 3 }, two: { learned: true } },
+    progress: {
+      one: { learned: true, reviewCount: 3 },
+      two: { learned: true },
+    },
     session: { id: "old", phase: "quiz", queue: [], completed: ["one"] },
   };
   const settings = {
@@ -95,4 +98,20 @@ test("没有有效备份时拒绝静默重置学习数据", () => {
   fs.writeFileSync(file, "broken-json");
   assert.throws(() => readState(file), /原文件已保留/);
   assert.equal(fs.readFileSync(file, "utf8"), "broken-json");
+});
+
+test("校验和备份写入失败不能覆盖有效主文件或伪造损坏副本", () => {
+  const directory = fs.mkdtempSync(path.join(base, "blocked-"));
+  const file = path.join(directory, "state.json");
+  writeState(file, state);
+  assert.throws(
+    () => writeState(file, { ...state, records: null }),
+    /Invalid state/,
+  );
+  fs.mkdirSync(file + ".backup.tmp");
+  assert.throws(() => writeState(file, { ...state, records: [{ id: "new" }] }));
+  assert.deepEqual(readState(file).state, state);
+  assert.ok(
+    !fs.readdirSync(directory).some((name) => name.includes(".corrupt-")),
+  );
 });

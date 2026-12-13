@@ -23,14 +23,7 @@ function run(args) {
   if (result.status !== 0) throw new Error("打包步骤失败：" + args.join(" "));
 }
 run(["scripts/build-icons.cjs"]);
-run([
-  "--experimental-strip-types",
-  "--test",
-  "tests/learning.test.ts",
-  "tests/records.test.ts",
-  "tests/import.test.ts",
-  "tests/storage.test.cjs",
-]);
+run(["--run", "test"]);
 run(["node_modules/typescript/bin/tsc", "--noEmit"]);
 run(["node_modules/vite/bin/vite.js", "build"]);
 const electronVersion = JSON.parse(

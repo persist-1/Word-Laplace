@@ -1,5 +1,6 @@
 import { useRef, useState, type ReactNode, type RefObject } from "react";
-import { characters, fillSpelling, type Word } from "./model";
+import type { Word } from "./model";
+import { characters, fillSpelling } from "./quiz";
 import { AnswerEffect, type AnswerResult } from "./learning-motion";
 import type { LearningMotion } from "./preferences";
 

@@ -1,0 +1,113 @@
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 45px;
+  flex-shrink: 0;
+  font-size: var(--text-10);
+  color: var(--muted-foreground);
+  padding: 10px 0 0;
+  gap: 12px;
+}
+.pagination > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.pagination select {
+  border: 0;
+  background: none;
+  font-size: var(--text-10);
+  padding: 4px 18px 4px 7px;
+  margin-right: 7px;
+}
+.stat-number {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.page-number {
+  min-width: 42px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.statusbar {
+  height: 28px;
+  min-height: 28px;
+  border-top: 1px solid var(--line);
+  background: color-mix(
+    in srgb,
+    var(--card) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 18px;
+  font-size: var(--text-9);
+  color: var(--muted-foreground);
+}
+.status-dot {
+  width: 5px;
+  height: 5px;
+  background: color-mix(
+    in srgb,
+    #858d7c calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+  display: inline-block;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.statusbar-controls {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.statusbar-controls button {
+  font-size: var(--text-9);
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  padding: 4px 0;
+  color: var(--muted-foreground);
+}
+.statusbar-controls .icon-button {
+  padding: 0;
+}
+.status-separator {
+  height: 9px;
+  width: 1px;
+  background: color-mix(
+    in srgb,
+    var(--line) calc(var(--surface-opacity, 1) * 100%),
+    transparent
+  );
+}
+.statusbar-controls .opacity-status {
+  gap: 7px;
+  padding: 4px 0;
+}
+.opacity-status strong {
+  font-weight: 600;
+}
+.opacity-meter {
+  display: inline-block;
+  width: 42px;
+  height: 6px;
+  padding: 1px;
+  border: 1px solid var(--control-line, #cbd1c4);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+.opacity-meter > i {
+  display: block;
+  width: var(--opacity-fill);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--theme-accent, #8e9e7e);
+  transition: width 0.15s ease;
+}
+.preview-mini-link {
+  margin-left: 10px;
+}

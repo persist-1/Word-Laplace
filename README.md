@@ -32,10 +32,20 @@
 
 `phone` 可省略。也支持项目源词表的 `name`、`trans`、`ukphone`、`usphone` 格式；日语可使用 `notation` 保存日文、`name` 保存读音。日语 `trans` 为空数组时，以读音作为释义。任一条不符合要求，整份拒绝并指出位置和原因。
 
+## 维护入口
+
+- 选词、排队和结算统计在 `src/model.ts`，拼写、选项和干扰项在 `src/quiz.ts`。`createSession` 的最后一个参数按 `mode` 区分学习与测试。
+- 影响进度和记录的操作放在 `src/state/tasks.ts`。词库导入、成员变更和删除范围放在 `src/state/catalog.ts`。两处都接收状态并返回结果，可直接用 Node 测试。
+- 存档缺省值和兼容逻辑在 `src/state/snapshot.ts`。界面通过 `src/store.ts` 提交修改，由 `src/state/saves.ts` 管理保存和重试。Electron 主进程负责合并、落盘和广播，只有写入成功后才能发布新状态。
+- 报表与日历查询放在 `src/records/queries.ts`。设置子栏共用 `src/settings/Subtabs.tsx`。两窗共用 `src/style.css` 的样式加载顺序，调整覆盖规则时同时检查主窗和小窗。
+
 ## 开发与验证
 
 - `npm run build`：类型检查和前端构建。
-- `npm test`：学习、记录、导入与数据恢复规则。
+- `npm test` 与发行打包使用相同的测试入口，自动发现 `tests/*.test.ts` 和 `tests/*.test.cjs`。
+- `npm run check:storage` 在隔离目录验证写入失败、重试、重载和异常启动数据。
+- `npm run check:groups` 验证分组排序、合并进度、跨语种出题、历史重测和删除范围。
+- `npm run check:spelling` 验证学习检验、拼写输入、跨日记录、续做与独立测试。
 - `npm run check:words`：标熟、复习次数、词汇筛选与分页的隔离桌面检查。
 - `npm run check:typography`：中文字体实际加载、两窗独立设置、三档字号、失败恢复及渲染比例检查。
 - `npm run check:resize`：主窗口连续拉伸、词库列数和卡片高度、设置响应式分栏检查。

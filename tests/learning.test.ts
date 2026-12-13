@@ -1,12 +1,19 @@
-import { test } from "node:test";
-import assert from "node:assert/strict";
 import {
-  createSession,
-  groupWords, groupBook, linkedIds,
   characters,
   spellingBlanks,
   spellingMatches,
   fillSpelling,
+  buildChoicePool,
+  choicesFor,
+  rememberChoices,
+} from "../src/quiz.ts";
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  createSession,
+  groupWords,
+  groupBook,
+  linkedIds,
   checkDirections,
   normalizeChecks,
   prepareQuestion,
@@ -17,9 +24,6 @@ import {
   excludeMasteredWord,
   reviewCountFor,
   bookReviewCount,
-  buildChoicePool,
-  choicesFor,
-  rememberChoices,
   type Book,
   type Word,
 } from "../src/model.ts";
@@ -52,18 +56,29 @@ test("学习抽词合并同形同义的不同ID，跨轮识别已学与标熟，
   const dict = { ...book, id: "dup", learned: 0 };
   for (const order of ["顺序学习", "乱序学习"]) {
     const fresh = createSession(
-      dict, input, {}, "learn", 99, 99, "", order, "foreign",
+      dict,
+      input,
+      {},
+      { mode: "learn", newCount: 99, reviewCount: 99, order },
     );
     assert.equal(fresh.all.length, 4);
     assert.equal(new Set(fresh.all.map((c) => c.word.id)).size, 4);
     assert.equal(fresh.all.filter((c) => c.word.text === "core").length, 2);
     const p = {
-      "dup:1": { learned: true, learnedAt: 5, reviewedAt: 15, learningStage: 2 },
+      "dup:1": {
+        learned: true,
+        learnedAt: 5,
+        reviewedAt: 15,
+        learningStage: 2,
+      },
       "dup:4": { mastered: true },
     };
-    const next = createSession(
-      dict, input, p, "learn", 99, 99, "", order, "foreign",
-    );
+    const next = createSession(dict, input, p, {
+      mode: "learn",
+      newCount: 99,
+      reviewCount: 99,
+      order,
+    });
     assert.equal(next.all.filter((c) => c.kind === "new").length, 2);
     assert.equal(next.all.find((c) => c.kind === "review")?.word.id, "dup:1");
     assert.equal(next.all.find((c) => c.kind === "review")?.stage, 2);
@@ -71,7 +86,7 @@ test("学习抽词合并同形同义的不同ID，跨轮识别已学与标熟，
       dict,
       input,
       { "dup:1": { mastered: true } },
-      "learn", 99, 99, "", order, "foreign",
+      { mode: "learn", newCount: 99, reviewCount: 99, order },
     );
     assert.ok(skipped.all.every((c) => c.word.meaning !== "核心"));
   }
@@ -79,12 +94,20 @@ test("学习抽词合并同形同义的不同ID，跨轮识别已学与标熟，
     dict,
     input,
     { "dup:1": { learningStage: 2 } },
-    "learn", 1, 0, "", "顺序学习", "foreign",
+    { mode: "learn", newCount: 1, reviewCount: 0, order: "顺序学习" },
   );
   assert.equal(partial.all[0].word.id, "dup:1");
   assert.equal(rateCard(partial, 2).session.phase, "quiz");
   const independentTest = createSession(
-    dict, input, {}, "test", 0, 0, "全部词汇", "顺序测试", "foreign",
+    dict,
+    input,
+    {},
+    {
+      mode: "test",
+      scope: "全部词汇",
+      order: "顺序测试",
+      direction: "foreign",
+    },
   );
   assert.equal(independentTest.questions.length, input.length);
 });
@@ -97,7 +120,15 @@ test("实际雅思词汇圣经的重复条目不会重复选入新词或在学�
   );
   const dict = { ...book, learned: 0 };
   const fresh = createSession(
-    dict, input, {}, "learn", input.length, 0, "", "顺序学习", "foreign",
+    dict,
+    input,
+    {},
+    {
+      mode: "learn",
+      newCount: input.length,
+      reviewCount: 0,
+      order: "顺序学习",
+    },
   );
   assert.equal(fresh.all.filter((c) => c.word.text === "core").length, 1);
   assert.equal(fresh.all.length, 3631);
@@ -105,7 +136,12 @@ test("实际雅思词汇圣经的重复条目不会重复选入新词或在学�
     dict,
     input,
     { "IELTS_vocabularybible:1801": { learned: true } },
-    "learn", input.length, 0, "", "乱序学习", "foreign",
+    {
+      mode: "learn",
+      newCount: input.length,
+      reviewCount: 0,
+      order: "乱序学习",
+    },
   );
   assert.ok(next.all.every((c) => c.word.text !== "core"));
 });
@@ -118,7 +154,12 @@ test("顺序与乱序只改变新词抽取，已学、标熟和旧词复习顺�
     "b:3": { learningStage: 2 },
   };
   const create = (order: string) =>
-    createSession(book, words, progress, "learn", 2, 2, "", order, "foreign");
+    createSession(book, words, progress, {
+      mode: "learn",
+      newCount: 2,
+      reviewCount: 2,
+      order,
+    });
   assert.deepEqual(
     create("顺序学习").queue.map(({ word }) => word.id),
     ["b:3", "b:4", "b:1", "b:0"],
@@ -129,17 +170,12 @@ test("顺序与乱序只改变新词抽取，已学、标熟和旧词复习顺�
     random.queue.map(({ word }) => word.id),
     ["b:4", "b:5", "b:1", "b:0"],
   );
-  const all = createSession(
-    book,
-    words,
-    progress,
-    "learn",
-    99,
-    0,
-    "",
-    "乱序学习",
-    "foreign",
-  );
+  const all = createSession(book, words, progress, {
+    mode: "learn",
+    newCount: 99,
+    reviewCount: 0,
+    order: "乱序学习",
+  });
   assert.deepEqual(
     all.queue.map(({ word }) => word.id).sort(),
     words.slice(3).map(({ id }) => id),
@@ -214,51 +250,41 @@ test("同一个题目的正确选项可落在所有三个位置", () => {
 });
 test("标熟独立于已学，排除新词和旧词，保留两种测试范围", () => {
   const progress = { "b:0": { mastered: true }, "b:2": { mastered: true } };
-  const learning = createSession(
-    book,
-    words,
-    progress,
-    "learn",
-    8,
-    8,
-    "",
-    "",
-    "foreign",
-  );
+  const learning = createSession(book, words, progress, {
+    mode: "learn",
+    newCount: 8,
+    reviewCount: 8,
+    order: "",
+  });
   assert.deepEqual(
     learning.queue.map((c) => c.word.id),
     ["b:3", "b:4", "b:5", "b:6", "b:7", "b:1"],
   );
-  const all = createSession(
-    book,
-    words,
-    progress,
-    "test",
-    0,
-    0,
-    "全部词汇",
-    "顺序测试",
-    "foreign",
-  );
+  const all = createSession(book, words, progress, {
+    mode: "test",
+    scope: "全部词汇",
+    order: "顺序测试",
+    direction: "foreign",
+  });
   assert.equal(all.questions.length, 8);
-  const known = createSession(
-    book,
-    words,
-    progress,
-    "test",
-    0,
-    0,
-    "已学词汇",
-    "顺序测试",
-    "foreign",
-  );
+  const known = createSession(book, words, progress, {
+    mode: "test",
+    scope: "已学词汇",
+    order: "顺序测试",
+    direction: "foreign",
+  });
   assert.deepEqual(
     known.questions.map((q) => q.word.id),
     ["b:0", "b:1"],
   );
 });
 test("学习中标熟移除所有后续出现，保留原计划及已完成进度", () => {
-  let s = createSession(book, words, {}, "learn", 2, 0, "", "", "foreign");
+  let s = createSession(
+    book,
+    words,
+    {},
+    { mode: "learn", newCount: 2, reviewCount: 0, order: "" },
+  );
   s = rateCard(s, 3).session;
   s = excludeMasteredWord(s, "b:3");
   assert.equal(s.phase, "quiz");
@@ -275,7 +301,12 @@ test("学习中标熟移除所有后续出现，保留原计划及已完成进�
   assert.equal(finishRecord(s).newCount, 1);
 });
 test("标熟仅剩的学习词直接结束，不制造空题；独立测试完全不变", () => {
-  const s = createSession(book, words, {}, "learn", 1, 0, "", "", "foreign");
+  const s = createSession(
+    book,
+    words,
+    {},
+    { mode: "learn", newCount: 1, reviewCount: 0, order: "" },
+  );
   const next = excludeMasteredWord(s, "b:2");
   assert.equal(next.phase, "done");
   assert.equal(next.queue.length + next.questions.length, 0);
@@ -283,17 +314,22 @@ test("标熟仅剩的学习词直接结束，不制造空题；独立测试完�
     book,
     words,
     {},
-    "test",
-    0,
-    0,
-    "全部词汇",
-    "顺序测试",
-    "foreign",
+    {
+      mode: "test",
+      scope: "全部词汇",
+      order: "顺序测试",
+      direction: "foreign",
+    },
   );
   assert.equal(excludeMasteredWord(testSession, "b:2"), testSession);
 });
 test("标熟后旧学习评价不会把词重新放入末尾巩固", () => {
-  let s = createSession(book, words, {}, "learn", 2, 0, "", "", "foreign");
+  let s = createSession(
+    book,
+    words,
+    {},
+    { mode: "learn", newCount: 2, reviewCount: 0, order: "" },
+  );
   s = excludeMasteredWord(s, "b:2");
   s = rateCard(s, 3).session;
   assert.deepEqual(
@@ -302,7 +338,12 @@ test("标熟后旧学习评价不会把词重新放入末尾巩固", () => {
   );
 });
 test("旧进度复习次数按完成过的任务去重，未完成和独立测试不计数", () => {
-  let s = createSession(book, words, {}, "learn", 0, 1, "", "", "foreign");
+  let s = createSession(
+    book,
+    words,
+    {},
+    { mode: "learn", newCount: 0, reviewCount: 1, order: "" },
+  );
   s = rateCard(s, 3).session;
   const record = finishRecord(s);
   assert.equal(reviewCountFor("b:0", {}, [record, record], s), 1);
@@ -348,12 +389,7 @@ test("词库已复习为逐词次数之和，含标熟词，并排除其他词�
     book,
     words,
     {},
-    "learn",
-    0,
-    1,
-    "",
-    "",
-    "foreign",
+    { mode: "learn", newCount: 0, reviewCount: 1, order: "" },
   );
   session = rateCard(session, 3).session;
   const record = finishRecord(session);
@@ -382,7 +418,12 @@ test("词库已复习为逐词次数之和，含标熟词，并排除其他词�
   assert.equal(bookReviewCount("empty", {}, [record], session), 0);
 });
 test("新词按状态巩固，第二次暂时记住后进入当轮双向测试", () => {
-  let s = createSession(book, words, {}, "learn", 1, 0, "", "", "foreign");
+  let s = createSession(
+    book,
+    words,
+    {},
+    { mode: "learn", newCount: 1, reviewCount: 0, order: "" },
+  );
   const id = s.queue[0].word.id;
   s = rateCard(s, 2).session;
   assert.equal(s.queue[0].word.id, id);
@@ -395,7 +436,12 @@ test("新词按状态巩固，第二次暂时记住后进入当轮双向测试",
   );
 });
 test("中止学习仅统计已完成词，并保存未完成词的阶段", () => {
-  let s = createSession(book, words, {}, "learn", 2, 1, "", "", "foreign");
+  let s = createSession(
+    book,
+    words,
+    {},
+    { mode: "learn", newCount: 2, reviewCount: 1, order: "" },
+  );
   s = rateCard(s, 2).session;
   s = rateCard(s, 3).session;
   const record = stopRecord(s, "切换词库");
@@ -413,12 +459,12 @@ test("中止独立测试保留作答与未答，不把测试结果写成学习�
     book,
     words,
     {},
-    "test",
-    0,
-    0,
-    "全部词汇",
-    "顺序测试",
-    "foreign",
+    {
+      mode: "test",
+      scope: "全部词汇",
+      order: "顺序测试",
+      direction: "foreign",
+    },
   );
   s = answerQuestion(s, {
     word: s.questions[0].word,
@@ -446,18 +492,18 @@ test("再次选择未学完的词时保留巩固阶段", () => {
     book,
     words,
     { "b:2": { learningStage: 2 } },
-    "learn",
-    1,
-    0,
-    "",
-    "",
-    "foreign",
+    { mode: "learn", newCount: 1, reviewCount: 0, order: "" },
   );
   assert.equal(s.queue[0].stage, 2);
   assert.equal(rateCard(s, 2).session.phase, "quiz");
 });
 test("出现周期不足时按剩余词排队，不重复创建同词状态", () => {
-  let s = createSession(book, words, {}, "learn", 6, 0, "", "", "foreign");
+  let s = createSession(
+    book,
+    words,
+    {},
+    { mode: "learn", newCount: 6, reviewCount: 0, order: "" },
+  );
   const id = s.queue[0].word.id;
   s = rateCard(s, 0).session;
   assert.equal(s.queue[5].word.id, id);
@@ -468,12 +514,7 @@ test("旧词按各自学习或复习时间排序，遗忘后重学", () => {
     book,
     words,
     { "b:0": { reviewedAt: 9999999999999 }, "b:1": { learnedAt: 1 } },
-    "learn",
-    0,
-    2,
-    "",
-    "",
-    "foreign",
+    { mode: "learn", newCount: 0, reviewCount: 2, order: "" },
   );
   assert.equal(s.queue[0].word.id, "b:1");
   s = rateCard(s, 0).session;
@@ -484,12 +525,12 @@ test("独立测试错题只记一次，提前结束将未答计入完整分母",
     book,
     words,
     {},
-    "test",
-    0,
-    0,
-    "全部词汇",
-    "顺序测试",
-    "foreign",
+    {
+      mode: "test",
+      scope: "全部词汇",
+      order: "顺序测试",
+      direction: "foreign",
+    },
   );
   s = answerQuestion(s, {
     word: s.questions[0].word,
@@ -509,7 +550,12 @@ test("独立测试错题只记一次，提前结束将未答计入完整分母",
   );
 });
 test("学习末尾某方向答错回队尾，另一方向通过后不重考", () => {
-  let s = createSession(book, words, {}, "learn", 1, 0, "", "", "foreign");
+  let s = createSession(
+    book,
+    words,
+    {},
+    { mode: "learn", newCount: 1, reviewCount: 0, order: "" },
+  );
   s = rateCard(s, 3).session;
   const word = s.questions[0].word;
   s = answerQuestion(s, {
@@ -541,31 +587,54 @@ test("学习末尾某方向答错回队尾，另一方向通过后不重考", ()
 test("学习检验保留重叠题目，全不选则直接结算，旧任务仍为双向", () => {
   assert.deepEqual(checkDirections(), ["foreign", "chinese"]);
   assert.deepEqual(normalizeChecks(undefined), ["both"]);
-  assert.deepEqual(checkDirections(["both", "chinese", "foreign", "spelling"]),
-    ["foreign", "chinese", "chinese", "foreign", "spelling"]);
-  const base = createSession(book, words, {}, "learn", 2, 0, "", "", "foreign", []);
+  assert.deepEqual(
+    checkDirections(["both", "chinese", "foreign", "spelling"]),
+    ["foreign", "chinese", "chinese", "foreign", "spelling"],
+  );
+  const base = createSession(
+    book,
+    words,
+    {},
+    { mode: "learn", newCount: 2, reviewCount: 0, order: "", checks: [] },
+  );
   const first = rateCard(base, 3).session;
   const finished = rateCard(first, 3).session;
   assert.equal(finished.phase, "done");
   assert.equal(finished.questions.length, 0);
   assert.equal(finishRecord(finished).newCount, 2);
-  assert.equal(excludeMasteredWord(first, first.queue[0].word.id).phase, "done");
-  const repeated = excludeMasteredWord({ ...first, checks: ["both", "chinese"] }, first.queue[0].word.id);
-  assert.deepEqual(repeated.questions.map(q => q.direction), ["foreign", "chinese", "chinese"]);
+  assert.equal(
+    excludeMasteredWord(first, first.queue[0].word.id).phase,
+    "done",
+  );
+  const repeated = excludeMasteredWord(
+    { ...first, checks: ["both", "chinese"] },
+    first.queue[0].word.id,
+  );
+  assert.deepEqual(
+    repeated.questions.map((q) => q.direction),
+    ["foreign", "chinese", "chinese"],
+  );
   const legacy = rateCard({ ...first, checks: undefined }, 3).session;
   assert.equal(legacy.questions.length, 4);
 });
 
 test("拼写按字素取样，跳过分隔符，兼容单字、组合音标、假名与韩文", () => {
   for (const [word, expected] of [
-    ["I", 1], ["a-b'c d", 1], ["beautiful", 3], ["international", 4],
-    ["が", 1], ["か\u3099くせい", 1], ["한글입니다요", 2], ["𠮷", 1], ["★", 1],
+    ["I", 1],
+    ["a-b'c d", 1],
+    ["beautiful", 3],
+    ["international", 4],
+    ["が", 1],
+    ["か\u3099くせい", 1],
+    ["한글입니다요", 2],
+    ["𠮷", 1],
+    ["★", 1],
   ] as const) {
     const blanks = spellingBlanks(word);
     const letters = characters(word);
     assert.equal(new Set(blanks).size, expected);
     assert.equal(blanks.length, expected);
-    const input = blanks.map(i => letters[i]).join("");
+    const input = blanks.map((i) => letters[i]).join("");
     assert.doesNotMatch(input, /[-' ]/);
     assert.ok(spellingMatches(fillSpelling(word, blanks, input), word));
   }
@@ -577,23 +646,59 @@ test("拼写按字素取样，跳过分隔符，兼容单字、组合音标、�
 
 test("同一拼写题恢复掩码，学习答错排到队尾重出，独立测试仅记一次", () => {
   const sample = words.slice(0, 2);
-  const start = createSession({ ...book, learned: 0 }, sample, {}, "learn", 2, 0, "", "", "foreign", ["spelling"]);
+  const start = createSession(
+    { ...book, learned: 0 },
+    sample,
+    {},
+    {
+      mode: "learn",
+      newCount: 2,
+      reviewCount: 0,
+      order: "",
+      checks: ["spelling"],
+    },
+  );
   const quiz = rateCard(rateCard(start, 3).session, 3).session;
-  const attempt = {word: sample[0], direction: "spelling" as const, result: "wrong" as const, choice: "xord0", correct: sample[0].text, ms: 100};
+  const attempt = {
+    word: sample[0],
+    direction: "spelling" as const,
+    result: "wrong" as const,
+    choice: "xord0",
+    correct: sample[0].text,
+    ms: 100,
+  };
   const retry = answerQuestion(quiz, attempt);
-  assert.deepEqual(retry.questions.map(q => q.word), [sample[1], sample[0]]);
+  assert.deepEqual(
+    retry.questions.map((q) => q.word),
+    [sample[1], sample[0]],
+  );
   assert.deepEqual(retry.questions[0].blanks?.length, 1);
   assert.equal(retry.questions[1].blanks, undefined);
-  const next = answerQuestion(retry, {...attempt, word: sample[1], result: "correct"});
+  const next = answerQuestion(retry, {
+    ...attempt,
+    word: sample[1],
+    result: "correct",
+  });
   assert.equal(next.questions[0].blanks?.length, 1);
-  assert.equal(answerQuestion(next, {...attempt, result: "correct"}).phase, "done");
-  const independent = createSession(book, sample, {}, "test", 0, 0, "", "", "spelling");
+  assert.equal(
+    answerQuestion(next, { ...attempt, result: "correct" }).phase,
+    "done",
+  );
+  const independent = createSession(
+    book,
+    sample,
+    {},
+    { mode: "test", scope: "", order: "", direction: "spelling" },
+  );
   assert.deepEqual(prepareQuestion(structuredClone(independent)), independent);
   const after = answerQuestion(independent, attempt);
   assert.equal(after.questions.length, 1);
   const report = finishRecord(after);
   assert.equal(report.total, 2);
-  assert.deepEqual(report.answers.map(a => a.result), ["wrong", "unanswered"]);
+  assert.deepEqual(
+    report.answers.map((a) => a.result),
+    ["wrong", "unanswered"],
+  );
 });
 
 test("分组按成员顺序取词、整组限额、跨库 LRU 和已学筛选，保留原库初始进度", () => {
@@ -616,67 +721,46 @@ test("分组按成员顺序取词、整组限额、跨库 LRU 和已学筛选，
     "second:0": { reviewedAt: 9 },
   };
   const group = { members, merge: false };
-  const s = createSession(
-    scope,
-    all,
-    progress,
-    "learn",
-    3,
-    1,
-    "",
-    "顺序学习",
-    "foreign",
-    [],
+  const s = createSession(scope, all, progress, {
+    mode: "learn",
+    newCount: 3,
+    reviewCount: 1,
+    order: "顺序学习",
+    checks: [],
     group,
-  );
+  });
   assert.deepEqual(
     s.queue.map((c) => c.word.id),
     ["second:1", "second:2", "first:1", "first:0"],
   );
-  const test = createSession(
-    scope,
-    all,
-    progress,
-    "test",
-    0,
-    0,
-    "已学词汇",
-    "顺序测试",
-    "foreign",
-    [],
+  const test = createSession(scope, all, progress, {
+    mode: "test",
+    scope: "已学词汇",
+    order: "顺序测试",
+    direction: "foreign",
     group,
-  );
+  });
   assert.deepEqual(
     test.questions.map((c) => c.word.id),
     ["second:0", "first:0"],
   );
-  const random = createSession(
-    scope,
-    all,
-    progress,
-    "learn",
-    4,
-    0,
-    "",
-    "乱序学习",
-    "foreign",
-    [],
+  const random = createSession(scope, all, progress, {
+    mode: "learn",
+    newCount: 4,
+    reviewCount: 0,
+    order: "乱序学习",
+    checks: [],
     group,
-  );
+  });
   assert.equal(new Set(random.queue.map((c) => c.word.id)).size, 4);
-  const review = createSession(
-    scope,
-    all,
-    progress,
-    "learn",
-    3,
-    1,
-    "",
-    "顺序学习",
-    "foreign",
-    [],
-    { members, merge: true },
-  );
+  const review = createSession(scope, all, progress, {
+    mode: "learn",
+    newCount: 3,
+    reviewCount: 1,
+    order: "顺序学习",
+    checks: [],
+    group: { members, merge: true },
+  });
   assert.deepEqual(
     review.queue.map((c) => c.word.id),
     ["second:1", "second:2", "second:0"],
@@ -702,36 +786,25 @@ test("合并仅限同形同义，标熟和已学取并集，独立测试不排�
   );
   const group = { members, merge: true };
   const progress = { "a:0": { mastered: true } };
-  const s = createSession(
-    book,
-    all,
-    progress,
-    "learn",
-    9,
-    9,
-    "",
-    "",
-    "foreign",
-    [],
+  const s = createSession(book, all, progress, {
+    mode: "learn",
+    newCount: 9,
+    reviewCount: 9,
+    order: "",
+    checks: [],
     group,
-  );
+  });
   assert.deepEqual(
     s.all.map((c) => c.word.meaning),
     ["岸边", "河岸"],
   );
-  const t = createSession(
-    book,
-    all,
-    progress,
-    "test",
-    0,
-    0,
-    "全部词汇",
-    "",
-    "foreign",
-    [],
+  const t = createSession(book, all, progress, {
+    mode: "test",
+    scope: "全部词汇",
+    order: "",
+    direction: "foreign",
     group,
-  );
+  });
   assert.deepEqual(
     t.questions.map((c) => c.word.meaning),
     ["银行", "岸边", "河岸"],
