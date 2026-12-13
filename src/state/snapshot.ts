@@ -51,10 +51,9 @@ export type State = {
   deletedWords: string[];
   extraWords: Record<string, Word[]>;
 };
-const addedBuiltinBookIds = [
-  "JapaneseHiragana_Basic",
-  "JapaneseKatakana_Basic",
-];
+const addedBuiltinBookIds = initialBooks.map((b) => b.id);
+const retired =
+  /^(?:JapVocabList\.N[1-5]_zh|Japanese(?:Hiragana|Katakana)(?:_Basic)?|IELTS_vocabularybible)$/;
 export const defaults: State = {
   groups: [],
   mergeDuplicates: false,
@@ -106,10 +105,15 @@ function normalizeMotion(value?: LearningMotion): LearningMotion {
 export function normalize(
   saved: Omit<State, "testMotion"> & { testMotion?: LearningMotion },
 ): State {
-  const registeredBooks = new Set(saved.addedBuiltinBooks || []);
+  // v1 did not register its original English books. Respect an earlier user deletion.
+  const registeredBooks = new Set([
+    ...(saved.addedBuiltinBooks || []),
+    "IELTS_Basic",
+    "IELTS_Listen_Basic",
+    "Daliy_Words",
+  ]);
   const additions = initialBooks.filter(
     (book) =>
-      addedBuiltinBookIds.includes(book.id) &&
       !registeredBooks.has(book.id) &&
       !saved.books.some((existing) => existing.id === book.id),
   );
@@ -138,7 +142,27 @@ export function normalize(
         : {}),
     };
   }
-  const books = [...saved.books, ...additions];
+  const books = [
+    ...saved.books
+      .filter((b) => !retired.test(b.id))
+      .map((book) => {
+        const builtin = initialBooks.find((b) => b.id === book.id);
+        if (!builtin) return book;
+        const total =
+          builtin.total +
+          (saved.extraWords?.[book.id]?.length ?? 0) -
+          (saved.deletedWords ?? []).filter((id) =>
+            id.startsWith(book.id + ":"),
+          ).length;
+        return { ...book, ...builtin, total, learned: book.learned };
+      }),
+    ...additions,
+  ];
+  const removedSession =
+    saved.session &&
+    (retired.test(saved.session.bookId) ||
+      saved.session.group?.members.some((m) => retired.test(m.id)));
+
   const ids = new Set(books.map((b) => b.id));
   const groups = (Array.isArray(saved.groups) ? saved.groups : [])
     .filter(
@@ -156,6 +180,7 @@ export function normalize(
   return {
     ...defaults,
     ...rest,
+    session: removedSession ? null : (rest.session ?? null),
     groups,
     selected:
       ids.has(saved.selected) ||

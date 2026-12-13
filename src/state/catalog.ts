@@ -167,6 +167,10 @@ export function importBook(state: State, imported: ImportedWordbook) {
               : "Aa",
         subtitle: "IMPORTED WORDS",
         lang: imported.lang,
+        ...(imported.language
+          ? { language: imported.language, type: imported.type }
+          : {}),
+        hasReadings: imported.words.some((w) => !!w.reading),
         total: imported.words.length,
         learned: 0,
         tone: state.books.length % 6,
@@ -174,7 +178,10 @@ export function importBook(state: State, imported: ImportedWordbook) {
     ],
     extraWords: {
       ...state.extraWords,
-      [id]: imported.words.map((word, i) => ({ ...word, id: id + ":" + i })),
+      [id]: imported.words.map((word, i) => ({
+        ...word,
+        id: id + ":" + (word.id ?? i),
+      })),
     },
   };
   return { name, state: next };

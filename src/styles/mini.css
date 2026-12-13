@@ -287,6 +287,10 @@
     sans-serif;
   color: #818679;
 }
+.mini-word-line .phonetic[lang] {
+  font-size: var(--text-14);
+  overflow-wrap: anywhere;
+}
 .mini-meaning {
   font-size: var(--text-12);
   color: color-mix(
@@ -380,6 +384,13 @@
   font-size: var(--text-9);
   color: var(--muted-foreground);
   padding: 0;
+}
+.mini-word-area.is-quiz:has(.mini-meaning):not(.spelling-area) {
+  padding-block: 3px;
+}
+.mini-word-area.is-quiz:not(.spelling-area) .mini-meaning {
+  margin-top: 3px;
+  line-height: 1.4;
 }
 .is-quiz .mini-word-line h1 {
   font-size: var(--text-29);

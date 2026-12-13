@@ -38,7 +38,7 @@ export function StudySettings({
               <strong>
                 合并重复词汇
                 <small>
-                  仅限分组，同写法同释义只出一次，学习进度同步到原词库
+                  组内同语种、写法、读音和释义相同的词只考一次，同步学习进度
                 </small>
               </strong>
               <input
@@ -96,7 +96,7 @@ export function StudySettings({
                       学习检验
                       <span aria-live="polite">
                         {s.learningChecks.length
-                          ? `每词 ${checkDirections(s.learningChecks).length} 题`
+                          ? `每词${s.learningChecks.some((id) => id === "reading" || id === "written") ? "最多" : ""} ${checkDirections(s.learningChecks).length} 题`
                           : "跳过检验"}
                       </span>
                     </legend>

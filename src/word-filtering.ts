@@ -22,7 +22,7 @@ export function matchesWord(
   const mastered = Boolean(progress[word.id]?.mastered);
   const initial = word.text.trim().charAt(0).toUpperCase();
   return (
-    `${word.text} ${word.meaning}`
+    `${word.text} ${word.reading ?? ""} ${word.meaning} ${word.alternatives?.join(" ") ?? ""}`
       .toLocaleLowerCase()
       .includes(query.trim().toLocaleLowerCase()) &&
     (filters.learning === "all" ||

@@ -1,4 +1,5 @@
-import { spellingMatches, offeredChoices } from "../quiz.ts";
+import { clue } from "../vocabulary/language.ts";
+import { acceptsSpelling, offeredChoices } from "../quiz.ts";
 import type { State } from "./snapshot.ts";
 import {
   type Answer,
@@ -147,10 +148,10 @@ export function submitAnswer(
   )
     return;
 
-  const correct = direction === "foreign" ? q.word.meaning : q.word.text;
+  const correct = clue(q.word, direction).answer;
   const matches =
     direction === "spelling"
-      ? spellingMatches(choice, correct)
+      ? acceptsSpelling(q.word, choice)
       : choice === correct;
   const result = index === 3 ? "unknown" : matches ? "correct" : "wrong";
   const record: Answer = {

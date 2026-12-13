@@ -37,7 +37,7 @@
 .word-table th:nth-child(1) {
   width: 25%;
 }
-.word-table th:nth-child(3) {
+.word-table th:last-child {
   width: 148px;
 }
 .word-table td {
@@ -88,6 +88,7 @@
   z-index: 1;
 }
 .word-toolbar {
+  margin-top: 12px;
   display: flex;
   align-items: center;
   gap: 9px;

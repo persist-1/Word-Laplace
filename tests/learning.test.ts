@@ -111,39 +111,31 @@ test("学习抽词合并同形同义的不同ID，跨轮识别已学与标熟，
   );
   assert.equal(independentTest.questions.length, input.length);
 });
-test("实际雅思词汇圣经的重复条目不会重复选入新词或在学会后再次作为新词", () => {
+test("实际雅思词库插入同义重复条目后仍然只学一次", () => {
   const input: Word[] = JSON.parse(
     readFileSync(
-      new URL("../public/data/IELTS_vocabularybible.json", import.meta.url),
+      new URL("../public/data/IELTS_Basic.json", import.meta.url),
       "utf8",
     ),
   );
-  const dict = { ...book, learned: 0 };
-  const fresh = createSession(
-    dict,
-    input,
-    {},
-    {
-      mode: "learn",
-      newCount: input.length,
-      reviewCount: 0,
-      order: "顺序学习",
-    },
-  );
-  assert.equal(fresh.all.filter((c) => c.word.text === "core").length, 1);
-  assert.equal(fresh.all.length, 3631);
+  const first = input[0];
+  const repeated = { ...first, id: "duplicate" };
+  const words = [...input, repeated];
+  const options = {
+    mode: "learn" as const,
+    newCount: words.length,
+    reviewCount: 0,
+    order: "顺序学习",
+  };
+  const fresh = createSession({ ...book, learned: 0 }, words, {}, options);
+  assert.equal(fresh.all.length, input.length);
   const next = createSession(
-    dict,
-    input,
-    { "IELTS_vocabularybible:1801": { learned: true } },
-    {
-      mode: "learn",
-      newCount: input.length,
-      reviewCount: 0,
-      order: "乱序学习",
-    },
+    { ...book, learned: 0 },
+    words,
+    { duplicate: { learned: true } },
+    options,
   );
-  assert.ok(next.all.every((c) => c.word.text !== "core"));
+  assert.ok(next.all.every((c) => c.word.text !== first.text));
 });
 test("顺序与乱序只改变新词抽取，已学、标熟和旧词复习顺序照常处理", (t) => {
   t.mock.method(Math, "random", () => 0);

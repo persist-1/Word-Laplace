@@ -1,5 +1,16 @@
+import {
+  clue,
+  readingContext,
+  supportsDirection,
+  spellingTarget,
+} from "./vocabulary/language.ts";
 import { shuffle, spellingBlanks } from "./quiz.ts";
-export type Word = {
+import type { EntryFields, BookType } from "./vocabulary/schema.ts";
+export type Word = EntryFields & {
+  language?: string;
+  type?: BookType;
+  multipleReadings?: boolean;
+  otherReadings?: string[];
   id: string;
   text: string;
   meaning: string;
@@ -13,6 +24,9 @@ export type BookGroup = { id: string; name: string; bookIds: string[] };
 export type TaskGroup = { members: Book[]; merge: boolean };
 export type ScopeBook = Book & { members?: Book[] };
 export type Book = {
+  language?: string;
+  type?: string;
+  hasReadings?: boolean;
   id: string;
   name: string;
   cover: string;
@@ -36,12 +50,16 @@ export const directionLabels = {
   foreign: "词汇 → 中文",
   chinese: "中文 → 词汇",
   spelling: "拼写测试",
+  reading: "原词 → 读音",
+  written: "读音 → 原词",
 };
 export type Direction = keyof typeof directionLabels;
 export const learningChecks = [
   { id: "both", label: "双向巩固", directions: ["foreign", "chinese"] },
   { id: "chinese", label: "看中文选原词", directions: ["chinese"] },
   { id: "foreign", label: "看原词选中文", directions: ["foreign"] },
+  { id: "reading", label: "看原词选读音", directions: ["reading"] },
+  { id: "written", label: "看读音选原词", directions: ["written"] },
   { id: "spelling", label: "拼写测试", directions: ["spelling"] },
 ] as const;
 export type LearningCheck = (typeof learningChecks)[number]["id"];
@@ -163,14 +181,24 @@ export function groupWords(book: Book, words: Word[]) {
     ...word,
     source: book.id,
     // Older imports labelled Hangul books as English. Keep their saved metadata intact.
-    lang: /\p{Script=Hangul}/u.test(word.text) ? "韩语" : book.lang,
+    lang: word.language
+      ? (word.lang ?? book.lang)
+      : /\p{Script=Hangul}/u.test(word.text)
+        ? "韩语"
+        : book.lang,
     initial: index < book.learned,
   }));
 }
 export function duplicateKey(word: Word) {
   const normalize = (value: string) =>
     value.normalize("NFKC").trim().replace(/\s+/gu, " ");
-  return JSON.stringify([normalize(word.text), normalize(word.meaning)]);
+  return JSON.stringify([
+    word.language ?? word.lang,
+    word.type ?? "vocabulary",
+    normalize(word.text),
+    normalize(word.reading ?? ""),
+    (word.meanings ?? [word.meaning]).map(normalize).sort(),
+  ]);
 }
 export function linkedIds(word: Word) {
   return word.linked ?? [word.id];
@@ -246,6 +274,19 @@ type SessionOptions = { order: string; group?: TaskGroup } & (
   | { mode: "test"; scope: string; direction: Direction }
 );
 
+export function testPool(
+  book: Book,
+  words: Word[],
+  progress: Record<string, Progress>,
+  scope: string,
+  merge: boolean,
+) {
+  const pool =
+    scope === "已学词汇"
+      ? words.filter((word, index) => isLearned(word, index, book, progress))
+      : words;
+  return merge ? mergeTestWords(pool) : pool;
+}
 export function createSession(
   book: Book,
   words: Word[],
@@ -253,6 +294,7 @@ export function createSession(
   options: SessionOptions,
 ): Session {
   const { mode, group, order } = options;
+  words = readingContext(words);
   const now = Date.now();
   let all: Card[] = [];
   let questions: Question[] = [];
@@ -270,11 +312,13 @@ export function createSession(
       .map((entry) => entry.card);
     all = [...selected.slice(0, options.newCount), ...reviews];
   } else {
-    const eligible =
-      options.scope === "已学词汇"
-        ? words.filter((word, index) => isLearned(word, index, book, progress))
-        : words;
-    const pool = group?.merge ? mergeTestWords(eligible) : eligible;
+    const pool = testPool(
+      book,
+      words,
+      progress,
+      options.scope,
+      !!group?.merge,
+    ).filter((w) => supportsDirection(w, options.direction));
     const ordered = order === "乱序测试" ? shuffle(pool) : pool;
     questions = ordered.map((word) => ({ word, direction: options.direction }));
   }
@@ -314,7 +358,7 @@ export function prepareQuestion(s: Session): Session {
   return {
     ...s,
     questions: [
-      { ...q, blanks: spellingBlanks(q.word.text) },
+      { ...q, blanks: spellingBlanks(spellingTarget(q.word)) },
       ...s.questions.slice(1),
     ],
   };
@@ -324,7 +368,9 @@ function startChecks(s: Session): Session {
   const questions = s.all
     .filter((c) => !s.excluded?.includes(c.word.id))
     .flatMap(({ word }) =>
-      directions.map((direction) => ({ word, direction })),
+      directions
+        .filter((d) => supportsDirection(word, d))
+        .map((direction) => ({ word, direction })),
     );
   return prepareQuestion({
     ...s,
@@ -470,7 +516,7 @@ export function finishRecord(s: Session): RecordItem {
             direction: s.direction,
             result: "unanswered" as const,
             choice: "—",
-            correct: s.direction === "foreign" ? word.meaning : word.text,
+            correct: clue(word, s.direction).answer,
             ms: 0,
           }))
       : [];

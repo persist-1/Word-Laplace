@@ -271,21 +271,32 @@ export default function Library() {
             <details className="disclosure">
               <summary>格式要求</summary>
               <p>
-                选择 .json 文件，内容为非空词条数组。支持项目词表的 name / trans
-                格式，或原型词表的 text / meaning
-                格式。任一词条无效，整份拒绝导入。
+                使用 UTF-8 JSON，词库内的 ID
+                必须唯一。日语词条需填写完整假名读音。任一条无效，整份拒绝导入。
               </p>
               <pre>
                 {JSON.stringify(
-                  [{ text: "serene", meaning: "宁静的", phone: "səˈriːn" }],
+                  {
+                    schemaVersion: 2,
+                    id: "ja-demo",
+                    name: "日语入门",
+                    language: "ja",
+                    translationLanguage: "zh-CN",
+                    type: "vocabulary",
+                    entries: [
+                      {
+                        id: "au",
+                        text: "会う",
+                        reading: "あう",
+                        meanings: ["见面"],
+                      },
+                    ],
+                  },
                   null,
                   2,
                 )}
               </pre>
-              <p>
-                phone 可省略。项目日语词表可用 notation 保存日文、name
-                保存读音，trans 为空时以读音作为释义。
-              </p>
+              <p>也支持旧版 text / meaning 及 name / trans 数组。</p>
             </details>
             <IconButton
               name="close"

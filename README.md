@@ -22,18 +22,42 @@
 - 原型完整保留在 `demo_v1/`，其数据仍位于自己的 `.runtime/`；两者独立。根目录应用从全新进度开始，不导入原型的学习任务、记录或设置，也不建立自动同步。
 - 内置词表为 `words-list/` 的运行副本；导入不修改来源文件，同名词库不覆盖。
 
-## 词库导入
+## 词库导入与维护
 
-接受 UTF-8 `.json` 文件，内容为非空词条数组，例如：
+以 UTF-8 JSON 保存 v2 词库。每本词库指定一种语言，跨语言练习使用分组。示例可保存为 `ja-demo.json`。
 
 ```json
-[{"text":"serene","meaning":"宁静的","phone":"səˈriːn"}]
+{
+  "schemaVersion": 2,
+  "id": "ja-demo",
+  "name": "日语入门",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "entries": [
+    {"id":"au","text":"会う","reading":"あう","meanings":["见面"]},
+    {"id":"okane","text":"お金","reading":"おかね","meanings":["钱"]}
+  ]
+}
 ```
 
-`phone` 可省略。也支持项目源词表的 `name`、`trans`、`ukphone`、`usphone` 格式；日语可使用 `notation` 保存日文、`name` 保存读音。日语 `trans` 为空数组时，以读音作为释义。任一条不符合要求，整份拒绝并指出位置和原因。
+- `text` 只存写法。日语 `reading` 使用完整假名，纯假名词条复用原词。不同读音分条保存。英语可在 `pronunciations` 中分别保存 `locale` 和 `value`。文字练习书用 `type: "script"`，以 `reading` 表示对照读音，允许省略释义。
+- 保持词条 ID 稳定。内置目录使用 `words-list/<语言>/<词库 ID>.json`，避开 `custom-` 和 `group-` 前缀。开发、构建和测试都会离线校验并生成运行副本。应用导入也接受旧版 `text/meaning`、`name/trans` 数组。导入不会覆盖原词库。
+- `npm run validate:books` 校验全部内置词库。使用 `npm run validate:books -- "文件.json"` 检查单文件。任一错误导致失败，警告需单独复核。
+- 日语 N1～N5 直接维护 `words-list/ja/` 中的 JSON。修订释义或顺序时保留词条 ID，修改写法或读音时先核对学习记录关联。修改后运行 `npm run build` 更新应用。
+- 学习检验支持叠加读音方向。原词与读音相同或缺读音时跳过对应题型。日语普通词汇拼写考假名，原词与读音相同时仅提示释义。独立测试按可考词数结算，不修改学习进度。读音与词义不单独计算掌握度，是否标熟由用户决定。
+
+### 日语词库来源
+
+分级、写法、读音及部分中文简释来自 JLPT Read 的 [N1](https://jlptread.com/zh/kanji/jlpt/n1)、[N2](https://jlptread.com/zh/kanji/jlpt/n2)、[N3](https://jlptread.com/zh/kanji/jlpt/n3)、[N4](https://jlptread.com/zh/kanji/jlpt/n4)、[N5](https://jlptread.com/zh/kanji/jlpt/n5) 词表。正式分发前请另行确认 JLPT Read 的使用授权。
+
+N1～N3 的部分中文义项按写法、读音和英文释义匹配 [Tomoshi 开放词典 v2026-11-16](https://github.com/tomoshi-app/tomoshi-dict-data/releases/tag/v2026-11-16)，经节选、拆分、规范化和部分校正。JMdict © [EDRDG](https://www.edrdg.org/)，中文翻译 © [Y1Z (Tomoshi)](https://tomoshi.app/)。对应词典数据及衍生中文释义遵循 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)。
 
 ## 维护入口
 
+[项目结构与文件职责](structure.md) 列出各目录和文件。启动、资源准备、打包分别放在 `scripts/launch/`、`scripts/prepare/`、`scripts/packaging/`。桌面回归在 `tests/desktop/`，发行包验收在 `tests/packaging/`。优先使用下方 npm 命令运行。
+
+- 词库解析和规范化在 `src/vocabulary/schema.ts`，读音、拼写目标、题面与提示在 `src/vocabulary/language.ts`。
 - 选词、排队和结算统计在 `src/model.ts`，拼写、选项和干扰项在 `src/quiz.ts`。`createSession` 的最后一个参数按 `mode` 区分学习与测试。
 - 影响进度和记录的操作放在 `src/state/tasks.ts`。词库导入、成员变更和删除范围放在 `src/state/catalog.ts`。两处都接收状态并返回结果，可直接用 Node 测试。
 - 存档缺省值和兼容逻辑在 `src/state/snapshot.ts`。界面通过 `src/store.ts` 提交修改，由 `src/state/saves.ts` 管理保存和重试。Electron 主进程负责合并、落盘和广播，只有写入成功后才能发布新状态。
@@ -43,6 +67,7 @@
 
 - `npm run build`：类型检查和前端构建。
 - `npm test` 与发行打包使用相同的测试入口，自动发现 `tests/*.test.ts` 和 `tests/*.test.cjs`。
+- `npm run check:vocabulary` 在隔离目录检查日语搜索、编辑校验、两种读音题、拼写和独立测试结算。
 - `npm run check:storage` 在隔离目录验证写入失败、重试、重载和异常启动数据。
 - `npm run check:groups` 验证分组排序、合并进度、跨语种出题、历史重测和删除范围。
 - `npm run check:spelling` 验证学习检验、拼写输入、跨日记录、续做与独立测试。

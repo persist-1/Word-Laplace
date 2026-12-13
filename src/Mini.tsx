@@ -32,14 +32,25 @@ import {
   enterWord,
   playAnswer,
 } from "./learning-motion";
+import { clue, supportsDirection } from "./vocabulary/language";
 import { buildChoicePool, offeredChoices } from "./quiz";
 import Spelling from "./Spelling";
 
-const nextDirection: Record<Direction, Direction> = {
-  foreign: "chinese",
-  chinese: "spelling",
-  spelling: "foreign",
-};
+function nextDirection(session: Session): Direction {
+  const cycle: Direction[] = [
+    "foreign",
+    "chinese",
+    "spelling",
+    "reading",
+    "written",
+  ];
+  const index = cycle.indexOf(session.direction);
+  return (
+    [...cycle.slice(index + 1), ...cycle.slice(0, index + 1)].find((d) =>
+      session.questions.every((q) => supportsDirection(q.word, d)),
+    ) ?? "foreign"
+  );
+}
 
 function LearningStages({ session }: { session: Session }) {
   const included = session.all.filter(
@@ -52,7 +63,12 @@ function LearningStages({ session }: { session: Session }) {
         ? 1
         : 0
       : 2;
-  const checkCount = included.length * checkDirections(session.checks).length;
+  const checks = checkDirections(session.checks);
+  const checkCount = included.reduce(
+    (sum, { word }) =>
+      sum + checks.filter((d) => supportsDirection(word, d)).length,
+    0,
+  );
   const stages = [
     ...(["new", "review"] as const).map((kind, i) => {
       const cards = included.filter((card) => card.kind === kind);
@@ -200,6 +216,7 @@ export default function Mini() {
     q = session?.questions[0],
     direction = session?.mode === "test" ? session.direction : q?.direction,
     word = feedback?.word || (isQuiz ? q?.word : card?.word);
+  const question = isQuiz && word && direction ? clue(word, direction) : null;
   const options = session ? offeredChoices(session) : undefined;
   const needsPool =
     isQuiz &&
@@ -412,7 +429,7 @@ export default function Mini() {
       ...state,
       session: prepareQuestion({
         ...current,
-        direction: nextDirection[current.direction],
+        direction: nextDirection(current),
       }),
     }));
   }
@@ -493,7 +510,7 @@ export default function Mini() {
             <button
               className="icon-button direction-toggle"
               aria-label="切换出题方向"
-              title={`换为${directionLabels[nextDirection[session.direction]]}`}
+              title={`换为${directionLabels[nextDirection(session)]}`}
               aria-disabled={Boolean(reaction)}
               onClick={changeDirection}
             >
@@ -508,9 +525,15 @@ export default function Mini() {
                 ? "再巩固一次"
                 : direction === "spelling"
                   ? "拼写测试"
-                  : direction === "foreign"
-                    ? "选择中文释义"
-                    : "选择对应词汇"}
+                  : direction === "reading"
+                    ? "选择读音"
+                    : direction === "written"
+                      ? "选择原词"
+                      : direction === "foreign"
+                        ? word?.type === "script"
+                          ? "选择读音"
+                          : "选择中文释义"
+                        : "选择对应词汇"}
             </span>
           ) : null}
           {activeLearning || activeTest ? (
@@ -567,7 +590,13 @@ export default function Mini() {
         <>
           <div ref={prompt} className="mini-word-area">
             <div className="mini-word-row">
-              <h1 className="feedback-word">{feedback.word.text}</h1>
+              <h1 className="feedback-word">
+                {feedback.word.text}
+                {feedback.direction === "spelling" &&
+                feedback.correct !== feedback.word.text
+                  ? " · " + feedback.correct
+                  : ""}
+              </h1>
               {mastery}
             </div>
             <p className="feedback-answer">
@@ -606,10 +635,7 @@ export default function Mini() {
           motion={reaction?.kind ?? motion.answer}
           result={
             reaction?.answer.result as
-              | "correct"
-              | "wrong"
-              | "unknown"
-              | undefined
+              "correct" | "wrong" | "unknown" | undefined
           }
         />
       ) : (
@@ -625,17 +651,26 @@ export default function Mini() {
                     isQuiz && direction === "chinese" ? "meaning-prompt" : ""
                   }
                 >
-                  {isQuiz && direction === "chinese"
-                    ? word?.meaning
-                    : word?.text}
+                  {question?.prompt ?? word?.text}
                 </h1>
-                {!isQuiz && word?.phone ? (
+                {!isQuiz &&
+                word?.type !== "script" &&
+                word?.reading &&
+                word.reading !== word.text ? (
+                  <span className="phonetic" lang={word.language}>
+                    {word.reading}
+                  </span>
+                ) : !isQuiz && word?.phone ? (
                   <span className="phonetic">/{word.phone}/</span>
                 ) : null}
               </div>
               {mastery}
             </div>
-            {!isQuiz ? <p className="mini-meaning">{word?.meaning}</p> : null}
+            {!isQuiz ? (
+              <p className="mini-meaning">{word?.meaning}</p>
+            ) : question?.hint ? (
+              <p className="mini-meaning">{question.hint}</p>
+            ) : null}
           </div>
           {progress}
           <div
@@ -680,9 +715,7 @@ export default function Mini() {
                         kind={reaction.kind}
                         result={
                           reaction.answer.result as
-                            | "correct"
-                            | "wrong"
-                            | "unknown"
+                            "correct" | "wrong" | "unknown"
                         }
                       />
                     ) : null}

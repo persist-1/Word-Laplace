@@ -1,10 +1,19 @@
 import type { Word } from "./model";
-export class WordbookImportError extends Error {}
+import {
+  parseV2,
+  languageName,
+  toWord,
+  WordbookImportError,
+  type BookType,
+} from "./vocabulary/schema.ts";
+export { WordbookImportError };
 
 export type ImportedWordbook = {
   name: string;
   lang: string;
-  words: Omit<Word, "id">[];
+  language?: string;
+  type?: BookType;
+  words: (Omit<Word, "id"> & { id?: string })[];
 };
 export function parseWordbook(
   fileName: string,
@@ -18,7 +27,20 @@ export function parseWordbook(
   } catch {
     throw new WordbookImportError("JSON 格式错误，请检查括号、引号和逗号");
   }
-  if (!Array.isArray(value) || !value.length)
+  if (!Array.isArray(value)) {
+    const book = parseV2(value),
+      lang = languageName(book.language);
+    return {
+      name: book.name,
+      lang,
+      language: book.language,
+      type: book.type,
+      words: book.entries.map((entry) =>
+        toWord(entry, book.language, book.type, lang),
+      ),
+    };
+  }
+  if (!value.length)
     throw new WordbookImportError("词库必须是包含至少一个词条的 JSON 数组");
   const native =
     value[0] &&

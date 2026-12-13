@@ -3,113 +3,35 @@
   "books": [
     {
       "id": "IELTS_Basic",
-      "name": "雅思核心词汇",
-      "cover": "IELTS",
-      "subtitle": "ESSENTIALS",
-      "lang": "英语",
-      "total": 3575,
-      "learned": 429,
-      "tone": 1
-    },
-    {
-      "id": "IELTS_vocabularybible",
-      "name": "雅思词汇圣经",
-      "cover": "IELTS",
-      "subtitle": "VOCABULARY BIBLE",
-      "lang": "英语",
-      "total": 3673,
-      "learned": 293,
-      "tone": 3
-    },
-    {
-      "id": "Daliy_Words",
-      "name": "日常英语",
-      "cover": "DAILY",
-      "subtitle": "EVERYDAY ENGLISH",
-      "lang": "英语",
-      "total": 4174,
-      "learned": 1168,
-      "tone": 0
+      "learned": 429
     },
     {
       "id": "IELTS_Listen_Basic",
-      "name": "雅思听力基础",
-      "cover": "IELTS",
-      "subtitle": "LISTENING",
-      "lang": "英语",
-      "total": 1204,
-      "learned": 770,
-      "tone": 2
+      "learned": 293
     },
     {
-      "id": "JapVocabList.N5_zh",
-      "name": "日语 N5 词汇",
-      "cover": "N5",
-      "subtitle": "日本語能力試験",
-      "lang": "日语",
-      "total": 669,
-      "learned": 120,
-      "tone": 4
+      "id": "Daliy_Words",
+      "learned": 1168
     },
     {
-      "id": "JapVocabList.N4_zh",
-      "name": "日语 N4 词汇",
-      "cover": "N4",
-      "subtitle": "日本語能力試験",
-      "lang": "日语",
-      "total": 634,
-      "learned": 50,
-      "tone": 3
+      "id": "ja-jlpt-n5",
+      "learned": 120
     },
     {
-      "id": "JapaneseHiragana",
-      "name": "平假名",
-      "cover": "かな",
-      "subtitle": "HIRAGANA",
-      "lang": "日语",
-      "total": 280,
-      "learned": 50,
-      "tone": 4
+      "id": "ja-jlpt-n4",
+      "learned": 50
     },
     {
-      "id": "JapaneseKatakana",
-      "name": "片假名",
-      "cover": "カナ",
-      "subtitle": "KATAKANA",
-      "lang": "日语",
-      "total": 280,
-      "learned": 117,
-      "tone": 5
+      "id": "ja-jlpt-n3",
+      "learned": 250
     },
     {
-      "id": "JapVocabList.N1_zh",
-      "name": "日语 N1 词汇",
-      "cover": "N1",
-      "subtitle": "日本語能力試験",
-      "lang": "日语",
-      "total": 3473,
-      "learned": 972,
-      "tone": 0
+      "id": "ja-jlpt-n2",
+      "learned": 220
     },
     {
-      "id": "JapVocabList.N2_zh",
-      "name": "日语 N2 词汇",
-      "cover": "N2",
-      "subtitle": "日本語能力試験",
-      "lang": "日语",
-      "total": 1834,
-      "learned": 220,
-      "tone": 1
-    },
-    {
-      "id": "JapVocabList.N3_zh",
-      "name": "日语 N3 词汇",
-      "cover": "N3",
-      "subtitle": "日本語能力試験",
-      "lang": "日语",
-      "total": 1830,
-      "learned": 1171,
-      "tone": 2
+      "id": "ja-jlpt-n1",
+      "learned": 972
     }
   ],
   "selected": "IELTS_Basic",
@@ -450,8 +372,8 @@
     },
     {
       "id": "sample-1",
-      "bookId": "IELTS_vocabularybible",
-      "bookName": "雅思词汇圣经",
+      "bookId": "IELTS_Listen_Basic",
+      "bookName": "雅思听力基础",
       "mode": "test",
       "started": 1793773200000,
       "ended": 1793773386000,
@@ -794,8 +716,8 @@
     },
     {
       "id": "sample-3",
-      "bookId": "IELTS_Listen_Basic",
-      "bookName": "雅思听力基础",
+      "bookId": "ja-jlpt-n5",
+      "bookName": "日语 N5 词汇",
       "mode": "learn",
       "started": 1793600400000,
       "ended": 1793600586000,
@@ -1122,8 +1044,8 @@
     },
     {
       "id": "sample-4",
-      "bookId": "JapVocabList.N5_zh",
-      "bookName": "日语 N5 词汇",
+      "bookId": "ja-jlpt-n4",
+      "bookName": "日语 N4 词汇",
       "mode": "test",
       "started": 1793496000000,
       "ended": 1793496186000,
@@ -1294,8 +1216,8 @@
     },
     {
       "id": "sample-5",
-      "bookId": "JapVocabList.N4_zh",
-      "bookName": "日语 N4 词汇",
+      "bookId": "ja-jlpt-n3",
+      "bookName": "日语 N3 词汇",
       "mode": "test",
       "started": 1793427600000,
       "ended": 1793427786000,
@@ -1466,8 +1388,8 @@
     },
     {
       "id": "sample-6",
-      "bookId": "JapaneseHiragana",
-      "bookName": "平假名",
+      "bookId": "ja-jlpt-n2",
+      "bookName": "日语 N2 词汇",
       "mode": "learn",
       "started": 1793323200000,
       "ended": 1793323386000,
@@ -1794,8 +1716,8 @@
     },
     {
       "id": "sample-7",
-      "bookId": "JapaneseKatakana",
-      "bookName": "片假名",
+      "bookId": "ja-jlpt-n1",
+      "bookName": "日语 N1 词汇",
       "mode": "test",
       "started": 1793859600000,
       "ended": 1793859786000,
@@ -1966,8 +1888,8 @@
     },
     {
       "id": "sample-8",
-      "bookId": "JapVocabList.N1_zh",
-      "bookName": "日语 N1 词汇",
+      "bookId": "IELTS_Basic",
+      "bookName": "雅思核心词汇",
       "mode": "test",
       "started": 1793755200000,
       "ended": 1793755386000,

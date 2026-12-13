@@ -1,4 +1,5 @@
 import { useRef, useState, type ReactNode, type RefObject } from "react";
+import { clue } from "./vocabulary/language";
 import type { Word } from "./model";
 import { characters, fillSpelling } from "./quiz";
 import { AnswerEffect, type AnswerResult } from "./learning-motion";
@@ -32,14 +33,17 @@ export default function Spelling({
   const [value, setValue] = useState("");
   const [composing, setComposing] = useState(false);
   const input = useRef<HTMLInputElement>(null);
-  const typed = characters(value);
+  const { answer: target, hint } = clue(word, "spelling");
+  const typed = characters(
+    word.language === "ja" ? value.normalize("NFKC") : value,
+  );
   const complete = typed.length === blanks.length && !composing;
   const positions = new Map(blanks.map((position, i) => [position, i]));
   const overflow = !composing && typed.length > blanks.length;
 
   function submit() {
     if (!complete || result) return;
-    answer(fillSpelling(word.text, blanks, value), 0);
+    answer(fillSpelling(target, blanks, typed.join("")), 0);
   }
   return (
     <>
@@ -47,7 +51,7 @@ export default function Spelling({
         <div className="mini-word-row">
           <div className="mini-word-line">
             <h1 dir="auto" onClick={() => input.current?.focus()}>
-              {characters(word.text).map((char, pos) => {
+              {characters(target).map((char, pos) => {
                 const i = positions.get(pos);
                 if (i === undefined) return char;
                 return (
@@ -65,7 +69,10 @@ export default function Spelling({
           </div>
           {mastery}
         </div>
-        <p className="mini-meaning">{word.meaning}</p>
+        <p className="mini-meaning">
+          {hint ? hint + " · " : ""}
+          {word.meaning}
+        </p>
       </div>
       {progress}
       <div

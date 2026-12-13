@@ -1,9 +1,12 @@
-import { useRef, useState } from "react";
+import { readingContext, supportsDirection } from "./vocabulary/language";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Cover } from "./BookCover";
 import type { RetestSelection } from "./records/RecordDialog";
 import {
   checkDirections,
   createSession,
+  testPool,
+  type Word,
   directionLabels,
   type ScopeBook,
   duplicateKey,
@@ -47,6 +50,72 @@ export function StartDialog({
   const active = s.session?.phase === "done" ? null : s.session;
   const current = retest ? book : findScope(s, s.selected) || book;
   const merge = retest?.merge ?? s.mergeDuplicates;
+  const members = current.members ?? [current];
+  const script =
+    members.length > 0 && members.every((b) => b.type === "script");
+  const mayRead = members.some(
+    (b) => b.type !== "script" && (b.language === "ja" || b.hasReadings),
+  );
+  const readingTest =
+    mode === "test" && (direction === "reading" || direction === "written");
+  const key = JSON.stringify([current.id, members.map((b) => b.id)]);
+  const [preview, setPreview] = useState<{ key: string; words?: Word[] }>();
+  useEffect(() => {
+    if (mode !== "test" || !mayRead) return;
+    let live = true;
+    loadScope(current.id, current.members, () => {
+      if (!live) throw Error("已取消");
+    }).then(
+      (words) => {
+        if (live) setPreview({ key, words });
+      },
+      () => {
+        if (live) setPreview({ key });
+      },
+    );
+    return () => {
+      live = false;
+    };
+  }, [mode, key, mayRead]);
+  const previewWords = preview?.key === key ? preview.words : undefined;
+  const counts = useMemo(() => {
+    if (!previewWords) return;
+    const ids = retest ? new Set(retest.wordIds) : null;
+    const pool = testPool(
+      current,
+      ids ? previewWords.filter((w) => ids.has(w.id)) : previewWords,
+      s.progress,
+      retest ? "全部词汇" : scope,
+      !!current.members && merge,
+    );
+    return {
+      total: pool.length,
+      eligible: pool.filter((w) => supportsDirection(w, "reading")).length,
+    };
+  }, [previewWords, key, retest, scope, merge, s.progress]);
+  const unavailable = !mayRead || counts?.eligible === 0;
+  const checks = checkDirections(s.learningChecks);
+  const variable = checks.some((d) => d === "reading" || d === "written");
+  const checkLimit = checks.filter(
+    (d) => mayRead || (d !== "reading" && d !== "written"),
+  ).length;
+  const checkingReading = readingTest && mayRead && preview?.key !== key;
+  const blocked =
+    loading ||
+    !members.length ||
+    (readingTest && unavailable) ||
+    checkingReading;
+  function summary() {
+    if (readingTest) {
+      if (unavailable) return "当前范围无可考读音，请更换范围或方向";
+      if (counts) return `共 ${counts.total} 词 · 可测试 ${counts.eligible} 词`;
+      return checkingReading ? "正在统计可测试词汇…" : "开始时重新读取";
+    }
+    if (retest) return `${retest.filter} · ${retest.wordIds.length} 词`;
+    if (mode === "test") return "每个词只作答一次";
+    if (!checkLimit) return "本轮跳过学习检验";
+    return `学习检验 · 每词${variable && mayRead ? "最多" : ""} ${checkLimit} 题`;
+  }
   const title = retest
     ? "测试筛选词"
     : mode === "learn"
@@ -58,7 +127,7 @@ export function StartDialog({
   }
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (loading) return;
+    if (blocked) return;
     setError("");
     setFailedRead(false);
     if (mode === "learn" && fresh + review === 0) {
@@ -88,7 +157,9 @@ export function StartDialog({
         return;
       }
       if (retest) {
-        const currentWords = new Map(words.map((word) => [word.id, word]));
+        const currentWords = new Map(
+          readingContext(words).map((word) => [word.id, word]),
+        );
         words = retest.wordIds.flatMap((id) => {
           const word = currentWords.get(id);
           if (!word) return [];
@@ -185,13 +256,7 @@ export function StartDialog({
               <strong title={current.name}>{current.name}</strong>
               <small>
                 {current.members && current.members.length + " 本 · "}
-                {retest
-                  ? `${retest.filter} · ${retest.wordIds.length} 词`
-                  : mode === "learn"
-                    ? s.learningChecks.length
-                      ? `学习检验 · 每词 ${checkDirections(s.learningChecks).length} 题`
-                      : "本轮跳过学习检验"
-                    : "每个词只作答一次"}
+                {summary()}
               </small>
             </div>
           </div>
@@ -275,7 +340,18 @@ export function StartDialog({
                       setDirection(value as typeof direction)
                     }
                     options={Object.entries(directionLabels).map(
-                      ([value, label]) => ({ value, label }),
+                      ([value, label]) => ({
+                        value,
+                        label:
+                          script && value === "foreign"
+                            ? "文字 → 读音"
+                            : script && value === "chinese"
+                              ? "读音 → 文字"
+                              : label,
+                        disabled:
+                          (value === "reading" || value === "written") &&
+                          unavailable,
+                      }),
                     )}
                   />
                 </label>
@@ -316,10 +392,7 @@ export function StartDialog({
           <button type="button" className="button secondary" onClick={close}>
             {loading ? "取消读取" : "取消"}
           </button>
-          <button
-            className="button primary"
-            disabled={loading || current.members?.length === 0}
-          >
+          <button className="button primary" disabled={blocked}>
             {loading
               ? "读取中…"
               : failedRead && current.members

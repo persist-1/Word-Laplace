@@ -197,6 +197,11 @@ export function RecordDialog({
                 <div key={card.word.id}>
                   <strong>{card.word.text}</strong>
                   <span>
+                    {card.word.reading &&
+                    card.word.reading !== card.word.text &&
+                    card.word.reading !== card.word.meaning
+                      ? card.word.reading + " · "
+                      : ""}
                     {card.word.meaning}
                     {origins(card.word)}
                   </span>
@@ -300,11 +305,29 @@ export function RecordDialog({
                 >
                   <div>
                     <strong className="word-text">{answer.word.text}</strong>
-                    <small>{answer.word.meaning}</small>
+                    <small>
+                      {[
+                        answer.word.reading !== answer.word.text &&
+                        answer.word.reading !== answer.word.meaning
+                          ? answer.word.reading
+                          : "",
+                        answer.word.meaning,
+                      ]
+                        .filter(Boolean)
+                        .join(" · ")}
+                    </small>
                     {origins(answer.word)}
                   </div>
                   <div className="answer-choice">
-                    <small>{directionLabels[answer.direction]}</small>
+                    <small>
+                      {answer.word.type === "script" &&
+                      answer.direction === "foreign"
+                        ? "文字 → 读音"
+                        : answer.word.type === "script" &&
+                            answer.direction === "chinese"
+                          ? "读音 → 文字"
+                          : directionLabels[answer.direction]}
+                    </small>
                     <span>
                       {answer.result === "unanswered"
                         ? "—"

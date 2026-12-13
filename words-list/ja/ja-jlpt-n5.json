@@ -1,0 +1,6035 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-jlpt-n5",
+  "name": "日语 N5 词汇",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "level": "N5",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/jlpt/n5"
+  },
+  "entries": [
+    {
+      "id": "w-9a2f4d2906a4fbdf",
+      "text": "会う",
+      "reading": "あう",
+      "meanings": [
+        "见面"
+      ]
+    },
+    {
+      "id": "w-d4bbe1ead178a96c",
+      "text": "青",
+      "reading": "あお",
+      "meanings": [
+        "蓝色",
+        "绿色"
+      ]
+    },
+    {
+      "id": "w-25c1d53cb50384ad",
+      "text": "青い",
+      "reading": "あおい",
+      "meanings": [
+        "蓝色的",
+        "蓝"
+      ]
+    },
+    {
+      "id": "w-e6d1fbe39685b3d7",
+      "text": "赤",
+      "reading": "あか",
+      "meanings": [
+        "红色"
+      ]
+    },
+    {
+      "id": "w-a8486cc21d65a75f",
+      "text": "赤い",
+      "reading": "あかい",
+      "meanings": [
+        "红色的"
+      ]
+    },
+    {
+      "id": "w-cad439e8a02af70b",
+      "text": "明るい",
+      "reading": "あかるい",
+      "meanings": [
+        "明亮",
+        "开朗"
+      ]
+    },
+    {
+      "id": "w-62a46d34faacc9cb",
+      "text": "秋",
+      "reading": "あき",
+      "meanings": [
+        "秋天"
+      ]
+    },
+    {
+      "id": "w-94484e6f86dd8b9a",
+      "text": "開く",
+      "reading": "あく",
+      "meanings": [
+        "开",
+        "打开"
+      ]
+    },
+    {
+      "id": "w-9a3e86802c88b743",
+      "text": "開ける",
+      "reading": "あける",
+      "meanings": [
+        "打开"
+      ]
+    },
+    {
+      "id": "w-68002693a6b17fec",
+      "text": "上げる",
+      "reading": "あげる",
+      "meanings": [
+        "举起",
+        "给（别人）"
+      ]
+    },
+    {
+      "id": "w-c78044a085e13226",
+      "text": "朝",
+      "reading": "あさ",
+      "meanings": [
+        "早上",
+        "早饭"
+      ]
+    },
+    {
+      "id": "w-7fc517f475f4acc4",
+      "text": "朝ごはん",
+      "reading": "あさごはん",
+      "meanings": [
+        "早饭"
+      ]
+    },
+    {
+      "id": "w-b8cd68e5a5761223",
+      "text": "明後日",
+      "reading": "あさって",
+      "meanings": [
+        "后天"
+      ]
+    },
+    {
+      "id": "w-351434dae6bc76ac",
+      "text": "足",
+      "reading": "あし",
+      "meanings": [
+        "脚",
+        "腿"
+      ]
+    },
+    {
+      "id": "w-a52a318ad7d4a65f",
+      "text": "明日",
+      "reading": "あした",
+      "meanings": [
+        "明天"
+      ]
+    },
+    {
+      "id": "w-bca874aceeeed12c",
+      "text": "あそこ",
+      "reading": "あそこ",
+      "meanings": [
+        "那里"
+      ]
+    },
+    {
+      "id": "w-bf74d93e211f804f",
+      "text": "遊ぶ",
+      "reading": "あそぶ",
+      "meanings": [
+        "玩",
+        "游玩"
+      ]
+    },
+    {
+      "id": "w-9c4b3eb4f1f8d8cd",
+      "text": "暖かい",
+      "reading": "あたたかい",
+      "meanings": [
+        "温暖"
+      ]
+    },
+    {
+      "id": "w-0316c85f6f8eff22",
+      "text": "頭",
+      "reading": "あたま",
+      "meanings": [
+        "头",
+        "头脑"
+      ]
+    },
+    {
+      "id": "w-9731fff3435c362a",
+      "text": "新しい",
+      "reading": "あたらしい",
+      "meanings": [
+        "新"
+      ]
+    },
+    {
+      "id": "w-5611c6a707ca1c0c",
+      "text": "あちら",
+      "reading": "あちら",
+      "meanings": [
+        "那边"
+      ]
+    },
+    {
+      "id": "w-0d85dac339b11452",
+      "text": "厚い",
+      "reading": "あつい",
+      "meanings": [
+        "厚"
+      ]
+    },
+    {
+      "id": "w-5a43f4c589d09eb3",
+      "text": "暑い",
+      "reading": "あつい",
+      "meanings": [
+        "热（天气）"
+      ]
+    },
+    {
+      "id": "w-da32cdb7f1291ca1",
+      "text": "熱い",
+      "reading": "あつい",
+      "meanings": [
+        "烫",
+        "热"
+      ]
+    },
+    {
+      "id": "w-52edd110a35bd150",
+      "text": "あっち",
+      "reading": "あっち",
+      "meanings": [
+        "那边"
+      ]
+    },
+    {
+      "id": "w-05f7205c7d4b5ecc",
+      "text": "後",
+      "reading": "あと",
+      "meanings": [
+        "之后",
+        "后面"
+      ]
+    },
+    {
+      "id": "w-7611257de1cb4096",
+      "text": "あなた",
+      "reading": "あなた",
+      "meanings": [
+        "你"
+      ]
+    },
+    {
+      "id": "w-d9205a45ff115ecb",
+      "text": "兄",
+      "reading": "あに",
+      "meanings": [
+        "哥哥"
+      ]
+    },
+    {
+      "id": "w-2a9aa226fda8658f",
+      "text": "姉",
+      "reading": "あね",
+      "meanings": [
+        "姐姐"
+      ]
+    },
+    {
+      "id": "w-81330d2f2cf552f7",
+      "text": "あの",
+      "reading": "あの",
+      "meanings": [
+        "那个",
+        "那个……（犹豫）"
+      ]
+    },
+    {
+      "id": "w-e9f09f422b29b3d2",
+      "text": "アパート",
+      "reading": "アパート",
+      "meanings": [
+        "公寓"
+      ]
+    },
+    {
+      "id": "w-0d401c28d3194ed3",
+      "text": "浴びる",
+      "reading": "あびる",
+      "meanings": [
+        "淋",
+        "浴（淋浴）"
+      ]
+    },
+    {
+      "id": "w-4d51bef40ed2e135",
+      "text": "危ない",
+      "reading": "あぶない",
+      "meanings": [
+        "危险"
+      ]
+    },
+    {
+      "id": "w-6843553dd04757d4",
+      "text": "甘い",
+      "reading": "あまい",
+      "meanings": [
+        "甜"
+      ]
+    },
+    {
+      "id": "w-8267998f77ebcc7f",
+      "text": "あまり",
+      "reading": "あまり",
+      "meanings": [
+        "（不）太",
+        "剩余"
+      ]
+    },
+    {
+      "id": "w-6e89a465d5fd4848",
+      "text": "飴",
+      "reading": "あめ",
+      "meanings": [
+        "糖果"
+      ]
+    },
+    {
+      "id": "w-5bdb687ee6321604",
+      "text": "雨",
+      "reading": "あめ",
+      "meanings": [
+        "雨"
+      ]
+    },
+    {
+      "id": "w-6f7938abf7376d5b",
+      "text": "洗う",
+      "reading": "あらう",
+      "meanings": [
+        "洗"
+      ]
+    },
+    {
+      "id": "w-1da4ea4cb955e978",
+      "text": "ある",
+      "reading": "ある",
+      "meanings": [
+        "有",
+        "在（物）"
+      ]
+    },
+    {
+      "id": "w-32d6ad5f5d6cbcd9",
+      "text": "歩く",
+      "reading": "あるく",
+      "meanings": [
+        "走路"
+      ]
+    },
+    {
+      "id": "w-89bceb84b1d75860",
+      "text": "あれ",
+      "reading": "あれ",
+      "meanings": [
+        "那个"
+      ]
+    },
+    {
+      "id": "w-ce8796d36077652a",
+      "text": "いい",
+      "reading": "いい",
+      "meanings": [
+        "好"
+      ]
+    },
+    {
+      "id": "w-de210c449c8fd9b4",
+      "text": "いいえ",
+      "reading": "いいえ",
+      "meanings": [
+        "不",
+        "不是"
+      ]
+    },
+    {
+      "id": "w-4be52227ce9584fc",
+      "text": "言う",
+      "reading": "いう",
+      "meanings": [
+        "说"
+      ]
+    },
+    {
+      "id": "w-71491c4cbccf263c",
+      "text": "家",
+      "reading": "いえ",
+      "meanings": [
+        "房子",
+        "家"
+      ]
+    },
+    {
+      "id": "w-a14c77e39fec5a7f",
+      "text": "いかが",
+      "reading": "いかが",
+      "meanings": [
+        "怎么样"
+      ]
+    },
+    {
+      "id": "w-c1ce6140216f3765",
+      "text": "行く",
+      "reading": "いく",
+      "meanings": [
+        "去"
+      ]
+    },
+    {
+      "id": "w-36fc271a5c4ebd11",
+      "text": "いくつ",
+      "reading": "いくつ",
+      "meanings": [
+        "几个",
+        "几岁"
+      ]
+    },
+    {
+      "id": "w-90bcfecbb526c2ef",
+      "text": "いくら",
+      "reading": "いくら",
+      "meanings": [
+        "多少钱"
+      ]
+    },
+    {
+      "id": "w-bf47e5dd329cf0f4",
+      "text": "池",
+      "reading": "いけ",
+      "meanings": [
+        "池塘"
+      ]
+    },
+    {
+      "id": "w-330cb1b3425ed1e0",
+      "text": "医者",
+      "reading": "いしゃ",
+      "meanings": [
+        "医生"
+      ]
+    },
+    {
+      "id": "w-330471442ce44ec4",
+      "text": "椅子",
+      "reading": "いす",
+      "meanings": [
+        "椅子"
+      ]
+    },
+    {
+      "id": "w-c2c3b7b92db87508",
+      "text": "忙しい",
+      "reading": "いそがしい",
+      "meanings": [
+        "忙"
+      ]
+    },
+    {
+      "id": "w-48b6899ef5ca22c2",
+      "text": "痛い",
+      "reading": "いたい",
+      "meanings": [
+        "疼"
+      ]
+    },
+    {
+      "id": "w-d22f12ed6da4fc17",
+      "text": "一",
+      "reading": "いち",
+      "meanings": [
+        "一（数字1）"
+      ]
+    },
+    {
+      "id": "w-ce9603e5821763c5",
+      "text": "一日",
+      "reading": "いちにち",
+      "meanings": [
+        "一天"
+      ]
+    },
+    {
+      "id": "w-ba48ff9b410cfc13",
+      "text": "一番",
+      "reading": "いちばん",
+      "meanings": [
+        "第一"
+      ]
+    },
+    {
+      "id": "w-4845d7407f2e37dc",
+      "text": "いつ",
+      "reading": "いつ",
+      "meanings": [
+        "什么时候"
+      ]
+    },
+    {
+      "id": "w-c3c8c0c2b2d5de40",
+      "text": "五日",
+      "reading": "いつか",
+      "meanings": [
+        "每月五日"
+      ]
+    },
+    {
+      "id": "w-7a3d43255ccae826",
+      "text": "一緒",
+      "reading": "いっしょ",
+      "meanings": [
+        "（做）一起"
+      ]
+    },
+    {
+      "id": "w-fd1665a992ee9db8",
+      "text": "五つ",
+      "reading": "いつつ",
+      "meanings": [
+        "五个"
+      ]
+    },
+    {
+      "id": "w-917ad9380369d623",
+      "text": "いつも",
+      "reading": "いつも",
+      "meanings": [
+        "总是",
+        "平时"
+      ]
+    },
+    {
+      "id": "w-3818226abcf42364",
+      "text": "犬",
+      "reading": "いぬ",
+      "meanings": [
+        "狗"
+      ]
+    },
+    {
+      "id": "w-69092788da367b9e",
+      "text": "今",
+      "reading": "いま",
+      "meanings": [
+        "现在"
+      ]
+    },
+    {
+      "id": "w-b3dcd183cdf68769",
+      "text": "意味",
+      "reading": "いみ",
+      "meanings": [
+        "意思"
+      ]
+    },
+    {
+      "id": "w-624fe5daf94803b2",
+      "text": "妹",
+      "reading": "いもうと",
+      "meanings": [
+        "妹妹"
+      ]
+    },
+    {
+      "id": "w-7c17ef3d754ab5f2",
+      "text": "嫌",
+      "reading": "いや",
+      "meanings": [
+        "讨厌",
+        "不愿意"
+      ]
+    },
+    {
+      "id": "w-c635ec6c9f84a00f",
+      "text": "入口",
+      "reading": "いりぐち",
+      "meanings": [
+        "入口"
+      ]
+    },
+    {
+      "id": "w-fac6af985fb63816",
+      "text": "いる",
+      "reading": "いる",
+      "meanings": [
+        "在",
+        "有（人或动物）"
+      ]
+    },
+    {
+      "id": "w-3fddcb0061100ea2",
+      "text": "入れる",
+      "reading": "いれる",
+      "meanings": [
+        "放进",
+        "装入"
+      ]
+    },
+    {
+      "id": "w-f85fdafac4f2bd17",
+      "text": "色",
+      "reading": "いろ",
+      "meanings": [
+        "颜色"
+      ]
+    },
+    {
+      "id": "w-40c936d3727bf475",
+      "text": "いろいろ",
+      "reading": "いろいろ",
+      "meanings": [
+        "各种各样"
+      ]
+    },
+    {
+      "id": "w-1f82fdef51500259",
+      "text": "上",
+      "reading": "うえ",
+      "meanings": [
+        "上面"
+      ]
+    },
+    {
+      "id": "w-4d81d164619eca27",
+      "text": "後ろ",
+      "reading": "うしろ",
+      "meanings": [
+        "后面"
+      ]
+    },
+    {
+      "id": "w-dba0341d1752de00",
+      "text": "薄い",
+      "reading": "うすい",
+      "meanings": [
+        "薄",
+        "淡"
+      ]
+    },
+    {
+      "id": "w-e80793927259c9ba",
+      "text": "歌",
+      "reading": "うた",
+      "meanings": [
+        "歌"
+      ]
+    },
+    {
+      "id": "w-5c791d2ddf96a0d0",
+      "text": "歌う",
+      "reading": "うたう",
+      "meanings": [
+        "唱（歌）"
+      ]
+    },
+    {
+      "id": "w-431e7714f6716ff2",
+      "text": "うち",
+      "reading": "うち",
+      "meanings": [
+        "家",
+        "自己家"
+      ]
+    },
+    {
+      "id": "w-8d4417a2ee82fb97",
+      "text": "生まれる",
+      "reading": "うまれる",
+      "meanings": [
+        "出生"
+      ]
+    },
+    {
+      "id": "w-07cb3216bb5edfcf",
+      "text": "海",
+      "reading": "うみ",
+      "meanings": [
+        "海"
+      ]
+    },
+    {
+      "id": "w-27e134b5f7060399",
+      "text": "売る",
+      "reading": "うる",
+      "meanings": [
+        "卖"
+      ]
+    },
+    {
+      "id": "w-0e8c1045cc3a3bcd",
+      "text": "うるさい",
+      "reading": "うるさい",
+      "meanings": [
+        "吵",
+        "烦人"
+      ]
+    },
+    {
+      "id": "w-a2ab96368356c7eb",
+      "text": "上着",
+      "reading": "うわぎ",
+      "meanings": [
+        "外衣",
+        "上衣"
+      ]
+    },
+    {
+      "id": "w-045b17e2a9ac2c51",
+      "text": "絵",
+      "reading": "え",
+      "meanings": [
+        "画"
+      ]
+    },
+    {
+      "id": "w-5e32f2f3673dc2b9",
+      "text": "映画",
+      "reading": "えいが",
+      "meanings": [
+        "电影"
+      ]
+    },
+    {
+      "id": "w-2711ab6a604a9641",
+      "text": "映画館",
+      "reading": "えいがかん",
+      "meanings": [
+        "电影院"
+      ]
+    },
+    {
+      "id": "w-d66c77e8cf73e5e3",
+      "text": "英語",
+      "reading": "えいご",
+      "meanings": [
+        "英语"
+      ]
+    },
+    {
+      "id": "w-e04f95309d399c90",
+      "text": "ええ",
+      "reading": "ええ",
+      "meanings": [
+        "是",
+        "嗯"
+      ]
+    },
+    {
+      "id": "w-f9acf2642d239b06",
+      "text": "駅",
+      "reading": "えき",
+      "meanings": [
+        "车站"
+      ]
+    },
+    {
+      "id": "w-bcd52356d1d36bcc",
+      "text": "エレベーター",
+      "reading": "エレベーター",
+      "meanings": [
+        "电梯"
+      ]
+    },
+    {
+      "id": "w-d85ee3985a5b2a26",
+      "text": "円",
+      "reading": "えん",
+      "meanings": [
+        "日元"
+      ]
+    },
+    {
+      "id": "w-fb370ad7ac8cbbe8",
+      "text": "鉛筆",
+      "reading": "えんぴつ",
+      "meanings": [
+        "铅笔"
+      ]
+    },
+    {
+      "id": "w-a846574e069396a1",
+      "text": "お",
+      "reading": "お",
+      "meanings": [
+        "（敬语前缀）"
+      ]
+    },
+    {
+      "id": "w-0709408d8ed6ee1a",
+      "text": "おいしい",
+      "reading": "おいしい",
+      "meanings": [
+        "好吃"
+      ]
+    },
+    {
+      "id": "w-447cbe6d2715c797",
+      "text": "多い",
+      "reading": "おおい",
+      "meanings": [
+        "多"
+      ]
+    },
+    {
+      "id": "w-79e4c9400f5203d5",
+      "text": "大きい",
+      "reading": "おおきい",
+      "meanings": [
+        "大"
+      ]
+    },
+    {
+      "id": "w-d872dd254114b24f",
+      "text": "大きな",
+      "reading": "おおきな",
+      "meanings": [
+        "大的"
+      ]
+    },
+    {
+      "id": "w-03a8e85a8f7543f9",
+      "text": "大勢",
+      "reading": "おおぜい",
+      "meanings": [
+        "很多人"
+      ]
+    },
+    {
+      "id": "w-31bc36e8ee8085f9",
+      "text": "お母さん",
+      "reading": "おかあさん",
+      "meanings": [
+        "妈妈",
+        "母亲"
+      ]
+    },
+    {
+      "id": "w-dbc930e35d5cb270",
+      "text": "お菓子",
+      "reading": "おかし",
+      "meanings": [
+        "点心",
+        "糖果"
+      ]
+    },
+    {
+      "id": "w-27a07a36f668ebd8",
+      "text": "お金",
+      "reading": "おかね",
+      "meanings": [
+        "钱"
+      ]
+    },
+    {
+      "id": "w-0dec84ad1920a145",
+      "text": "起きる",
+      "reading": "おきる",
+      "meanings": [
+        "起床",
+        "发生"
+      ]
+    },
+    {
+      "id": "w-164e8fd96e167563",
+      "text": "置く",
+      "reading": "おく",
+      "meanings": [
+        "放",
+        "放置"
+      ]
+    },
+    {
+      "id": "w-13d649dd52e8b20e",
+      "text": "奥さん",
+      "reading": "おくさん",
+      "meanings": [
+        "夫人",
+        "（您的）妻子"
+      ]
+    },
+    {
+      "id": "w-568986a0b56a7b11",
+      "text": "お酒",
+      "reading": "おさけ",
+      "meanings": [
+        "酒",
+        "日本酒"
+      ]
+    },
+    {
+      "id": "w-138f76b1b7de3133",
+      "text": "お皿",
+      "reading": "おさら",
+      "meanings": [
+        "盘子"
+      ]
+    },
+    {
+      "id": "w-90f8aaedc7fc7f13",
+      "text": "おじいさん",
+      "reading": "おじいさん",
+      "meanings": [
+        "爷爷",
+        "老爷爷"
+      ]
+    },
+    {
+      "id": "w-6f6dfbb1e15a9363",
+      "text": "教える",
+      "reading": "おしえる",
+      "meanings": [
+        "教",
+        "告诉"
+      ]
+    },
+    {
+      "id": "w-443badcab032a6f8",
+      "text": "おじさん",
+      "reading": "おじさん",
+      "meanings": [
+        "叔叔",
+        "大叔"
+      ]
+    },
+    {
+      "id": "w-202f3841dd2d4451",
+      "text": "押す",
+      "reading": "おす",
+      "meanings": [
+        "推",
+        "按"
+      ]
+    },
+    {
+      "id": "w-02248b0bfb6df068",
+      "text": "遅い",
+      "reading": "おそい",
+      "meanings": [
+        "晚",
+        "慢"
+      ]
+    },
+    {
+      "id": "w-99eabc8fa7d00e1a",
+      "text": "お茶",
+      "reading": "おちゃ",
+      "meanings": [
+        "茶",
+        "绿茶"
+      ]
+    },
+    {
+      "id": "w-c9320e557bc2a7cd",
+      "text": "お手洗い",
+      "reading": "おてあらい",
+      "meanings": [
+        "洗手间"
+      ]
+    },
+    {
+      "id": "w-1e3834b8f179f4b5",
+      "text": "お父さん",
+      "reading": "おとうさん",
+      "meanings": [
+        "爸爸",
+        "父亲"
+      ]
+    },
+    {
+      "id": "w-a82bfe0751fb8efb",
+      "text": "弟",
+      "reading": "おとうと",
+      "meanings": [
+        "弟弟"
+      ]
+    },
+    {
+      "id": "w-0112f18a46a6a58f",
+      "text": "男",
+      "reading": "おとこ",
+      "meanings": [
+        "男人"
+      ]
+    },
+    {
+      "id": "w-aa2004ef3493320c",
+      "text": "男の子",
+      "reading": "おとこのこ",
+      "meanings": [
+        "男孩"
+      ]
+    },
+    {
+      "id": "w-4cdad4894dcdc7bb",
+      "text": "一昨日",
+      "reading": "おととい",
+      "meanings": [
+        "前天"
+      ]
+    },
+    {
+      "id": "w-bc0f7213d69dbdd0",
+      "text": "一昨年",
+      "reading": "おととし",
+      "meanings": [
+        "前年"
+      ]
+    },
+    {
+      "id": "w-fe179683e7d42e5e",
+      "text": "大人",
+      "reading": "おとな",
+      "meanings": [
+        "大人",
+        "成年人"
+      ]
+    },
+    {
+      "id": "w-c5c1a478a6e2dc8e",
+      "text": "お腹",
+      "reading": "おなか",
+      "meanings": [
+        "肚子"
+      ]
+    },
+    {
+      "id": "w-b434d7a56cbf3b25",
+      "text": "同じ",
+      "reading": "おなじ",
+      "meanings": [
+        "相同"
+      ]
+    },
+    {
+      "id": "w-4dfa0c9287e8bb65",
+      "text": "お兄さん",
+      "reading": "おにいさん",
+      "meanings": [
+        "哥哥"
+      ]
+    },
+    {
+      "id": "w-af86fdd2a010f4fa",
+      "text": "お姉さん",
+      "reading": "おねえさん",
+      "meanings": [
+        "姐姐"
+      ]
+    },
+    {
+      "id": "w-cc97f144ff8948ba",
+      "text": "おばあさん",
+      "reading": "おばあさん",
+      "meanings": [
+        "奶奶",
+        "老奶奶"
+      ]
+    },
+    {
+      "id": "w-dc300f1878943e74",
+      "text": "おばさん",
+      "reading": "おばさん",
+      "meanings": [
+        "阿姨",
+        "大妈"
+      ]
+    },
+    {
+      "id": "w-2192ef48e31377e1",
+      "text": "お風呂",
+      "reading": "おふろ",
+      "meanings": [
+        "洗澡",
+        "浴缸"
+      ]
+    },
+    {
+      "id": "w-2fa4432b388ac911",
+      "text": "お弁当",
+      "reading": "おべんとう",
+      "meanings": [
+        "便当",
+        "盒饭"
+      ]
+    },
+    {
+      "id": "w-dfb8744343ac90bd",
+      "text": "覚える",
+      "reading": "おぼえる",
+      "meanings": [
+        "记住"
+      ]
+    },
+    {
+      "id": "w-292331ea12f88dce",
+      "text": "おまわりさん",
+      "reading": "おまわりさん",
+      "meanings": [
+        "警察（亲切称呼）"
+      ]
+    },
+    {
+      "id": "w-317557bb11f253a3",
+      "text": "重い",
+      "reading": "おもい",
+      "meanings": [
+        "重"
+      ]
+    },
+    {
+      "id": "w-ea1caac74e9bb0ad",
+      "text": "面白い",
+      "reading": "おもしろい",
+      "meanings": [
+        "有趣"
+      ]
+    },
+    {
+      "id": "w-579baec92afbc09f",
+      "text": "泳ぐ",
+      "reading": "およぐ",
+      "meanings": [
+        "游泳"
+      ]
+    },
+    {
+      "id": "w-d8918a8bdb945f00",
+      "text": "降りる",
+      "reading": "おりる",
+      "meanings": [
+        "下（车）",
+        "下来"
+      ]
+    },
+    {
+      "id": "w-af9224f3daddcd18",
+      "text": "終る",
+      "reading": "おわる",
+      "meanings": [
+        "结束"
+      ]
+    },
+    {
+      "id": "w-5644322bbef07076",
+      "text": "終わる",
+      "reading": "おわる",
+      "meanings": [
+        "结束"
+      ]
+    },
+    {
+      "id": "w-51432aabfb0f67a1",
+      "text": "音楽",
+      "reading": "おんがく",
+      "meanings": [
+        "音乐"
+      ]
+    },
+    {
+      "id": "w-d2dd9f2d371e49a3",
+      "text": "女",
+      "reading": "おんな",
+      "meanings": [
+        "女人"
+      ]
+    },
+    {
+      "id": "w-7e256ea5ca13b7bb",
+      "text": "女の子",
+      "reading": "おんなのこ",
+      "meanings": [
+        "女孩"
+      ]
+    },
+    {
+      "id": "w-532b065e72890439",
+      "text": "回",
+      "reading": "かい",
+      "meanings": [
+        "次",
+        "回"
+      ]
+    },
+    {
+      "id": "w-1ef24f18a96b5e62",
+      "text": "階",
+      "reading": "かい",
+      "meanings": [
+        "层",
+        "楼"
+      ]
+    },
+    {
+      "id": "w-d34bc28cbacd9233",
+      "text": "外国",
+      "reading": "がいこく",
+      "meanings": [
+        "外国"
+      ]
+    },
+    {
+      "id": "w-350c5227fd49beae",
+      "text": "外国人",
+      "reading": "がいこくじん",
+      "meanings": [
+        "外国人"
+      ]
+    },
+    {
+      "id": "w-efa57a5f7c5019af",
+      "text": "会社",
+      "reading": "かいしゃ",
+      "meanings": [
+        "公司"
+      ]
+    },
+    {
+      "id": "w-c15fc2cca9d5ce35",
+      "text": "階段",
+      "reading": "かいだん",
+      "meanings": [
+        "楼梯"
+      ]
+    },
+    {
+      "id": "w-f706a62af68a64e9",
+      "text": "買い物",
+      "reading": "かいもの",
+      "meanings": [
+        "购物"
+      ]
+    },
+    {
+      "id": "w-478d33e6c033583f",
+      "text": "買う",
+      "reading": "かう",
+      "meanings": [
+        "买"
+      ]
+    },
+    {
+      "id": "w-ed9cdf497b6ccbbc",
+      "text": "返す",
+      "reading": "かえす",
+      "meanings": [
+        "归还"
+      ]
+    },
+    {
+      "id": "w-4acdee0791e9c6e3",
+      "text": "帰る",
+      "reading": "かえる",
+      "meanings": [
+        "回去",
+        "回家"
+      ]
+    },
+    {
+      "id": "w-54e4450df35559c6",
+      "text": "顔",
+      "reading": "かお",
+      "meanings": [
+        "脸",
+        "表情"
+      ]
+    },
+    {
+      "id": "w-5ed6b2beb77620b8",
+      "text": "かかる",
+      "reading": "かかる",
+      "meanings": [
+        "花费（时间、钱）"
+      ]
+    },
+    {
+      "id": "w-21d35c4de1a16de6",
+      "text": "鍵",
+      "reading": "かぎ",
+      "meanings": [
+        "钥匙",
+        "锁"
+      ]
+    },
+    {
+      "id": "w-8dc76a8f5bddbc4a",
+      "text": "書く",
+      "reading": "かく",
+      "meanings": [
+        "写"
+      ]
+    },
+    {
+      "id": "w-6c219345f9fdda2d",
+      "text": "学生",
+      "reading": "がくせい",
+      "meanings": [
+        "学生"
+      ]
+    },
+    {
+      "id": "w-c23ef44099f08745",
+      "text": "かける",
+      "reading": "かける",
+      "meanings": [
+        "打（电话）",
+        "挂"
+      ]
+    },
+    {
+      "id": "w-aa9951036541bbae",
+      "text": "傘",
+      "reading": "かさ",
+      "meanings": [
+        "伞"
+      ]
+    },
+    {
+      "id": "w-a273554b077b8958",
+      "text": "貸す",
+      "reading": "かす",
+      "meanings": [
+        "借（出）",
+        "出租"
+      ]
+    },
+    {
+      "id": "w-3ecba7d04eb46ce9",
+      "text": "風",
+      "reading": "かぜ",
+      "meanings": [
+        "风"
+      ]
+    },
+    {
+      "id": "w-72d1d858a7f7824e",
+      "text": "風邪",
+      "reading": "かぜ",
+      "meanings": [
+        "感冒"
+      ]
+    },
+    {
+      "id": "w-1d9fbac5b4b6a5d7",
+      "text": "家族",
+      "reading": "かぞく",
+      "meanings": [
+        "家人"
+      ]
+    },
+    {
+      "id": "w-018e85bcf54670ac",
+      "text": "方",
+      "reading": "かた",
+      "meanings": [
+        "人（敬称）",
+        "方法"
+      ]
+    },
+    {
+      "id": "w-7f3df059cd9dfb05",
+      "text": "月",
+      "reading": "がつ",
+      "meanings": [
+        "月（一年中的月份）"
+      ]
+    },
+    {
+      "id": "w-ce5ee51475a05a3d",
+      "text": "学校",
+      "reading": "がっこう",
+      "meanings": [
+        "学校"
+      ]
+    },
+    {
+      "id": "w-d6ecfa0d9d53b4f1",
+      "text": "カップ",
+      "reading": "カップ",
+      "meanings": [
+        "杯子"
+      ]
+    },
+    {
+      "id": "w-e3157aefaccbd6ab",
+      "text": "家庭",
+      "reading": "かてい",
+      "meanings": [
+        "家"
+      ]
+    },
+    {
+      "id": "w-b8a237ba4844486b",
+      "text": "角",
+      "reading": "かど",
+      "meanings": [
+        "拐角",
+        "角"
+      ]
+    },
+    {
+      "id": "w-3af3f59b8d63d96b",
+      "text": "かばん",
+      "reading": "かばん",
+      "meanings": [
+        "包",
+        "书包"
+      ]
+    },
+    {
+      "id": "w-54be6385f21797b6",
+      "text": "花瓶",
+      "reading": "かびん",
+      "meanings": [
+        "花瓶"
+      ]
+    },
+    {
+      "id": "w-f0f7c33a85c896c3",
+      "text": "紙",
+      "reading": "かみ",
+      "meanings": [
+        "纸"
+      ]
+    },
+    {
+      "id": "w-98d36f935410530d",
+      "text": "カメラ",
+      "reading": "カメラ",
+      "meanings": [
+        "照相机"
+      ]
+    },
+    {
+      "id": "w-6dcede877f44f582",
+      "text": "火曜日",
+      "reading": "かようび",
+      "meanings": [
+        "星期二"
+      ]
+    },
+    {
+      "id": "w-1ca7a712552ba014",
+      "text": "辛い",
+      "reading": "からい",
+      "meanings": [
+        "辣",
+        "咸"
+      ]
+    },
+    {
+      "id": "w-f2c32f6e0ec30390",
+      "text": "身体",
+      "reading": "からだ",
+      "meanings": [
+        "身体"
+      ]
+    },
+    {
+      "id": "w-b506cd379fe7e653",
+      "text": "体",
+      "reading": "からだ",
+      "meanings": [
+        "身体"
+      ]
+    },
+    {
+      "id": "w-15e04a5b5ac0aa1f",
+      "text": "借りる",
+      "reading": "かりる",
+      "meanings": [
+        "借（入）"
+      ]
+    },
+    {
+      "id": "w-fb237b7eece27151",
+      "text": "がる",
+      "reading": "がる",
+      "meanings": [
+        "（觉得）……",
+        "显出……的样子"
+      ]
+    },
+    {
+      "id": "w-e92167d0f8a2aaac",
+      "text": "軽い",
+      "reading": "かるい",
+      "meanings": [
+        "轻"
+      ]
+    },
+    {
+      "id": "w-accce54b7fbf9b1b",
+      "text": "カレー",
+      "reading": "カレー",
+      "meanings": [
+        "咖喱",
+        "咖喱饭"
+      ]
+    },
+    {
+      "id": "w-1360c78789e2a339",
+      "text": "カレンダー",
+      "reading": "カレンダー",
+      "meanings": [
+        "日历"
+      ]
+    },
+    {
+      "id": "w-cb12a65f2ce5f293",
+      "text": "河",
+      "reading": "かわ",
+      "meanings": [
+        "河"
+      ]
+    },
+    {
+      "id": "w-f49e37e8cb00bba1",
+      "text": "川",
+      "reading": "かわ",
+      "meanings": [
+        "河"
+      ]
+    },
+    {
+      "id": "w-c6ad3922478c3a30",
+      "text": "側",
+      "reading": "がわ",
+      "meanings": [
+        "……侧",
+        "……方"
+      ]
+    },
+    {
+      "id": "w-800aa9de90b5da49",
+      "text": "かわいい",
+      "reading": "かわいい",
+      "meanings": [
+        "可爱"
+      ]
+    },
+    {
+      "id": "w-f6888fa87b386b6b",
+      "text": "漢字",
+      "reading": "かんじ",
+      "meanings": [
+        "汉字"
+      ]
+    },
+    {
+      "id": "w-209ac4ed9d7c7f57",
+      "text": "木",
+      "reading": "き",
+      "meanings": [
+        "树",
+        "木头"
+      ]
+    },
+    {
+      "id": "w-b2a6bd52f7ecdd46",
+      "text": "黄色",
+      "reading": "きいろ",
+      "meanings": [
+        "黄色"
+      ]
+    },
+    {
+      "id": "w-c50101607006e246",
+      "text": "黄色い",
+      "reading": "きいろい",
+      "meanings": [
+        "黄色的"
+      ]
+    },
+    {
+      "id": "w-0672a0c62e3f8b32",
+      "text": "消える",
+      "reading": "きえる",
+      "meanings": [
+        "消失",
+        "熄灭"
+      ]
+    },
+    {
+      "id": "w-ca297ee0e828a3d8",
+      "text": "聞く",
+      "reading": "きく",
+      "meanings": [
+        "听",
+        "问"
+      ]
+    },
+    {
+      "id": "w-702840fef335739f",
+      "text": "北",
+      "reading": "きた",
+      "meanings": [
+        "北"
+      ]
+    },
+    {
+      "id": "w-f9afc6f878057ab9",
+      "text": "ギター",
+      "reading": "ギター",
+      "meanings": [
+        "吉他"
+      ]
+    },
+    {
+      "id": "w-d0c8967ce3fd5a8f",
+      "text": "汚い",
+      "reading": "きたない",
+      "meanings": [
+        "脏"
+      ]
+    },
+    {
+      "id": "w-f7fa1cdfba8c8dc1",
+      "text": "喫茶店",
+      "reading": "きっさてん",
+      "meanings": [
+        "咖啡馆"
+      ]
+    },
+    {
+      "id": "w-3649df8ea7f1ae2b",
+      "text": "切手",
+      "reading": "きって",
+      "meanings": [
+        "邮票"
+      ]
+    },
+    {
+      "id": "w-5b69c6d844d37824",
+      "text": "切符",
+      "reading": "きっぷ",
+      "meanings": [
+        "票",
+        "车票"
+      ]
+    },
+    {
+      "id": "w-baafe47c4df9ddb5",
+      "text": "昨日",
+      "reading": "きのう",
+      "meanings": [
+        "昨天"
+      ]
+    },
+    {
+      "id": "w-231b74b8f32767e9",
+      "text": "九",
+      "reading": "きゅう",
+      "meanings": [
+        "九（数字9）"
+      ]
+    },
+    {
+      "id": "w-27c0a8a9373f6b30",
+      "text": "牛肉",
+      "reading": "ぎゅうにく",
+      "meanings": [
+        "牛肉"
+      ]
+    },
+    {
+      "id": "w-f0d9f887e0e1bf7a",
+      "text": "牛乳",
+      "reading": "ぎゅうにゅう",
+      "meanings": [
+        "牛奶"
+      ]
+    },
+    {
+      "id": "w-d792efd1ffd59b9d",
+      "text": "今日",
+      "reading": "きょう",
+      "meanings": [
+        "今天"
+      ]
+    },
+    {
+      "id": "w-02b35869b8877bf6",
+      "text": "教室",
+      "reading": "きょうしつ",
+      "meanings": [
+        "教室"
+      ]
+    },
+    {
+      "id": "w-5ef2d8a82780f7d5",
+      "text": "兄弟",
+      "reading": "きょうだい",
+      "meanings": [
+        "兄弟姐妹"
+      ]
+    },
+    {
+      "id": "w-8586ee695c6ef7d6",
+      "text": "去年",
+      "reading": "きょねん",
+      "meanings": [
+        "去年"
+      ]
+    },
+    {
+      "id": "w-4011f8b701d5be33",
+      "text": "嫌い",
+      "reading": "きらい",
+      "meanings": [
+        "讨厌",
+        "不喜欢"
+      ]
+    },
+    {
+      "id": "w-9cbb0bdd61d19e92",
+      "text": "切る",
+      "reading": "きる",
+      "meanings": [
+        "切",
+        "剪"
+      ]
+    },
+    {
+      "id": "w-f5e2dcfedc5d5b67",
+      "text": "着る",
+      "reading": "きる",
+      "meanings": [
+        "穿（衣服）"
+      ]
+    },
+    {
+      "id": "w-cf1e31da949b80db",
+      "text": "奇麗",
+      "reading": "きれい",
+      "meanings": [
+        "漂亮",
+        "干净"
+      ]
+    },
+    {
+      "id": "w-d86dc484d2300f79",
+      "text": "キロ",
+      "reading": "キロ",
+      "meanings": [
+        "公斤",
+        "公里"
+      ]
+    },
+    {
+      "id": "w-b5e739bc37ee2775",
+      "text": "キログラム",
+      "reading": "キログラム",
+      "meanings": [
+        "公斤"
+      ]
+    },
+    {
+      "id": "w-13dbc49877cd3373",
+      "text": "キロメートル",
+      "reading": "キロメートル",
+      "meanings": [
+        "公里"
+      ]
+    },
+    {
+      "id": "w-b682e6964cf8b2c3",
+      "text": "銀行",
+      "reading": "ぎんこう",
+      "meanings": [
+        "银行"
+      ]
+    },
+    {
+      "id": "w-97de6e106ca190e1",
+      "text": "金曜日",
+      "reading": "きんようび",
+      "meanings": [
+        "星期五"
+      ]
+    },
+    {
+      "id": "w-a5000ff5b37fadcf",
+      "text": "九",
+      "reading": "く",
+      "meanings": [
+        "九（数字9）"
+      ]
+    },
+    {
+      "id": "w-ec2114f11ee2ae51",
+      "text": "薬",
+      "reading": "くすり",
+      "meanings": [
+        "药"
+      ]
+    },
+    {
+      "id": "w-dcb64cc027b13dc5",
+      "text": "ください",
+      "reading": "ください",
+      "meanings": [
+        "请给我",
+        "请（做）"
+      ]
+    },
+    {
+      "id": "w-bf782277d5c5e836",
+      "text": "果物",
+      "reading": "くだもの",
+      "meanings": [
+        "水果"
+      ]
+    },
+    {
+      "id": "w-ec8c99a29a1d3ffc",
+      "text": "口",
+      "reading": "くち",
+      "meanings": [
+        "嘴",
+        "口"
+      ]
+    },
+    {
+      "id": "w-79dd3137ca885aaa",
+      "text": "靴",
+      "reading": "くつ",
+      "meanings": [
+        "鞋"
+      ]
+    },
+    {
+      "id": "w-67b3a7bf9d049f67",
+      "text": "靴下",
+      "reading": "くつした",
+      "meanings": [
+        "袜子"
+      ]
+    },
+    {
+      "id": "w-036896b312226c82",
+      "text": "国",
+      "reading": "くに",
+      "meanings": [
+        "国家"
+      ]
+    },
+    {
+      "id": "w-527b4e6686c9b6c6",
+      "text": "曇",
+      "reading": "くもり",
+      "meanings": [
+        "阴天"
+      ]
+    },
+    {
+      "id": "w-ef5de317710dd5e6",
+      "text": "曇り",
+      "reading": "くもり",
+      "meanings": [
+        "阴天"
+      ]
+    },
+    {
+      "id": "w-6dd9c92c61e69af1",
+      "text": "曇る",
+      "reading": "くもる",
+      "meanings": [
+        "变阴",
+        "模糊"
+      ]
+    },
+    {
+      "id": "w-aa878fd050f5ce97",
+      "text": "暗い",
+      "reading": "くらい",
+      "meanings": [
+        "暗",
+        "阴沉"
+      ]
+    },
+    {
+      "id": "w-1adf7f691dd08940",
+      "text": "クラス",
+      "reading": "クラス",
+      "meanings": [
+        "班级"
+      ]
+    },
+    {
+      "id": "w-0a7e1075db944999",
+      "text": "グラム",
+      "reading": "グラム",
+      "meanings": [
+        "克"
+      ]
+    },
+    {
+      "id": "w-1e226aee9f47d419",
+      "text": "来る",
+      "reading": "くる",
+      "meanings": [
+        "来"
+      ]
+    },
+    {
+      "id": "w-93aceb77276b9709",
+      "text": "車",
+      "reading": "くるま",
+      "meanings": [
+        "车",
+        "汽车"
+      ]
+    },
+    {
+      "id": "w-98d29e92173d70a8",
+      "text": "黒",
+      "reading": "くろ",
+      "meanings": [
+        "黑色"
+      ]
+    },
+    {
+      "id": "w-3ef0b09700eda314",
+      "text": "黒い",
+      "reading": "くろい",
+      "meanings": [
+        "黑"
+      ]
+    },
+    {
+      "id": "w-cf7f4a279071e11f",
+      "text": "警官",
+      "reading": "けいかん",
+      "meanings": [
+        "警察"
+      ]
+    },
+    {
+      "id": "w-302eaade78290f89",
+      "text": "今朝",
+      "reading": "けさ",
+      "meanings": [
+        "今天早上"
+      ]
+    },
+    {
+      "id": "w-27aff60db03ee02d",
+      "text": "消す",
+      "reading": "けす",
+      "meanings": [
+        "关掉",
+        "擦掉"
+      ]
+    },
+    {
+      "id": "w-30658b453b5eb643",
+      "text": "結構",
+      "reading": "けっこう",
+      "meanings": [
+        "很好",
+        "足够",
+        "相当"
+      ]
+    },
+    {
+      "id": "w-ae54a229e6694525",
+      "text": "結婚",
+      "reading": "けっこん",
+      "meanings": [
+        "结婚"
+      ]
+    },
+    {
+      "id": "w-6f3c60026221cb8c",
+      "text": "月曜日",
+      "reading": "げつようび",
+      "meanings": [
+        "星期一"
+      ]
+    },
+    {
+      "id": "w-905c12f0ea231644",
+      "text": "玄関",
+      "reading": "げんかん",
+      "meanings": [
+        "玄关",
+        "正门"
+      ]
+    },
+    {
+      "id": "w-2b90751d90667149",
+      "text": "元気",
+      "reading": "げんき",
+      "meanings": [
+        "有精神",
+        "健康"
+      ]
+    },
+    {
+      "id": "w-dfbcad36d340b283",
+      "text": "個",
+      "reading": "こ",
+      "meanings": [
+        "个（小物件量词）"
+      ]
+    },
+    {
+      "id": "w-fae06a77c827ef8f",
+      "text": "五",
+      "reading": "ご",
+      "meanings": [
+        "五（数字5）"
+      ]
+    },
+    {
+      "id": "w-295fb2b6fa353951",
+      "text": "語",
+      "reading": "ご",
+      "meanings": [
+        "词"
+      ]
+    },
+    {
+      "id": "w-e601e20330643ed4",
+      "text": "公園",
+      "reading": "こうえん",
+      "meanings": [
+        "公园"
+      ]
+    },
+    {
+      "id": "w-41c1ad89a3f8e987",
+      "text": "交差点",
+      "reading": "こうさてん",
+      "meanings": [
+        "十字路口"
+      ]
+    },
+    {
+      "id": "w-f4d86c6dcb619a33",
+      "text": "紅茶",
+      "reading": "こうちゃ",
+      "meanings": [
+        "红茶"
+      ]
+    },
+    {
+      "id": "w-b4e8b5cb663f12c6",
+      "text": "交番",
+      "reading": "こうばん",
+      "meanings": [
+        "派出所"
+      ]
+    },
+    {
+      "id": "w-ef92d147cf07eaa5",
+      "text": "声",
+      "reading": "こえ",
+      "meanings": [
+        "声音"
+      ]
+    },
+    {
+      "id": "w-8f52cf396d7934d7",
+      "text": "コート",
+      "reading": "コート",
+      "meanings": [
+        "大衣",
+        "球场"
+      ]
+    },
+    {
+      "id": "w-6dfea889690073f4",
+      "text": "コーヒー",
+      "reading": "コーヒー",
+      "meanings": [
+        "咖啡"
+      ]
+    },
+    {
+      "id": "w-e9ab7152fda1e2ca",
+      "text": "ここ",
+      "reading": "ここ",
+      "meanings": [
+        "这里"
+      ]
+    },
+    {
+      "id": "w-e876400d5f577b86",
+      "text": "午後",
+      "reading": "ごご",
+      "meanings": [
+        "下午"
+      ]
+    },
+    {
+      "id": "w-65be29caa69e3697",
+      "text": "九日",
+      "reading": "ここのか",
+      "meanings": [
+        "九号",
+        "九天"
+      ]
+    },
+    {
+      "id": "w-97a2b7c89d2af13c",
+      "text": "九つ",
+      "reading": "ここのつ",
+      "meanings": [
+        "九个"
+      ]
+    },
+    {
+      "id": "w-38d323fe354f7a93",
+      "text": "午前",
+      "reading": "ごぜん",
+      "meanings": [
+        "上午"
+      ]
+    },
+    {
+      "id": "w-50f95bfded814414",
+      "text": "答える",
+      "reading": "こたえる",
+      "meanings": [
+        "回答"
+      ]
+    },
+    {
+      "id": "w-a38bd19f0c3f31fb",
+      "text": "こちら",
+      "reading": "こちら",
+      "meanings": [
+        "这边",
+        "这位"
+      ]
+    },
+    {
+      "id": "w-9484d431b5458aeb",
+      "text": "こっち",
+      "reading": "こっち",
+      "meanings": [
+        "这边"
+      ]
+    },
+    {
+      "id": "w-2e08222fd4428b8d",
+      "text": "コップ",
+      "reading": "コップ",
+      "meanings": [
+        "玻璃杯",
+        "杯子"
+      ]
+    },
+    {
+      "id": "w-327d6b8debeda534",
+      "text": "今年",
+      "reading": "ことし",
+      "meanings": [
+        "今年"
+      ]
+    },
+    {
+      "id": "w-1f8c9a2a648413fc",
+      "text": "言葉",
+      "reading": "ことば",
+      "meanings": [
+        "话",
+        "词语",
+        "语言"
+      ]
+    },
+    {
+      "id": "w-2a367df532e03295",
+      "text": "子供",
+      "reading": "こども",
+      "meanings": [
+        "孩子"
+      ]
+    },
+    {
+      "id": "w-7d2803224480bfd5",
+      "text": "この",
+      "reading": "この",
+      "meanings": [
+        "这个"
+      ]
+    },
+    {
+      "id": "w-c6828ca67f9f8a2f",
+      "text": "御飯",
+      "reading": "ごはん",
+      "meanings": [
+        "米饭",
+        "饭"
+      ]
+    },
+    {
+      "id": "w-c9c09c0164011841",
+      "text": "コピー",
+      "reading": "コピー",
+      "meanings": [
+        "复印"
+      ]
+    },
+    {
+      "id": "w-ae8f6c2e55db459d",
+      "text": "困る",
+      "reading": "こまる",
+      "meanings": [
+        "为难",
+        "困扰"
+      ]
+    },
+    {
+      "id": "w-81fc162d754d5889",
+      "text": "これ",
+      "reading": "これ",
+      "meanings": [
+        "这个"
+      ]
+    },
+    {
+      "id": "w-e67fb0ffe197790b",
+      "text": "今月",
+      "reading": "こんげつ",
+      "meanings": [
+        "这个月"
+      ]
+    },
+    {
+      "id": "w-093caddaee422dff",
+      "text": "今週",
+      "reading": "こんしゅう",
+      "meanings": [
+        "这周"
+      ]
+    },
+    {
+      "id": "w-bbe575c83b26c3f7",
+      "text": "こんな",
+      "reading": "こんな",
+      "meanings": [
+        "这样的"
+      ]
+    },
+    {
+      "id": "w-89648fcc4a23f617",
+      "text": "今晩",
+      "reading": "こんばん",
+      "meanings": [
+        "今晚"
+      ]
+    },
+    {
+      "id": "w-49ec8f0159b20600",
+      "text": "さあ",
+      "reading": "さあ",
+      "meanings": [
+        "来吧",
+        "这个嘛"
+      ]
+    },
+    {
+      "id": "w-6aaaee604b90de06",
+      "text": "歳",
+      "reading": "さい",
+      "meanings": [
+        "……岁"
+      ]
+    },
+    {
+      "id": "w-87eb6fcbc6b90894",
+      "text": "財布",
+      "reading": "さいふ",
+      "meanings": [
+        "钱包"
+      ]
+    },
+    {
+      "id": "w-fe3a71de260c380c",
+      "text": "魚",
+      "reading": "さかな",
+      "meanings": [
+        "鱼"
+      ]
+    },
+    {
+      "id": "w-cb9ef288f9bd920a",
+      "text": "先",
+      "reading": "さき",
+      "meanings": [
+        "前面",
+        "先"
+      ]
+    },
+    {
+      "id": "w-0c79eb4c6e4ec0dd",
+      "text": "咲く",
+      "reading": "さく",
+      "meanings": [
+        "（花）开"
+      ]
+    },
+    {
+      "id": "w-3815542fc1b29988",
+      "text": "作文",
+      "reading": "さくぶん",
+      "meanings": [
+        "作文"
+      ]
+    },
+    {
+      "id": "w-9c5e547e5941a29d",
+      "text": "差す",
+      "reading": "さす",
+      "meanings": [
+        "撑（伞）",
+        "照射"
+      ]
+    },
+    {
+      "id": "w-aeea84770b64c9a7",
+      "text": "冊",
+      "reading": "さつ",
+      "meanings": [
+        "本",
+        "册"
+      ]
+    },
+    {
+      "id": "w-d740b3513f04bbbf",
+      "text": "雑誌",
+      "reading": "ざっし",
+      "meanings": [
+        "杂志"
+      ]
+    },
+    {
+      "id": "w-048ec6d0c745bcac",
+      "text": "砂糖",
+      "reading": "さとう",
+      "meanings": [
+        "糖",
+        "砂糖"
+      ]
+    },
+    {
+      "id": "w-3678244710d2aa1d",
+      "text": "寒い",
+      "reading": "さむい",
+      "meanings": [
+        "冷"
+      ]
+    },
+    {
+      "id": "w-086e4225b3adcecf",
+      "text": "再来年",
+      "reading": "さらいねん",
+      "meanings": [
+        "后年"
+      ]
+    },
+    {
+      "id": "w-46e3c518c06922ea",
+      "text": "さん",
+      "reading": "さん",
+      "meanings": [
+        "先生",
+        "女士（敬称）"
+      ]
+    },
+    {
+      "id": "w-f0fb64cc2ea2a64a",
+      "text": "三",
+      "reading": "さん",
+      "meanings": [
+        "三（数字3）"
+      ]
+    },
+    {
+      "id": "w-9cae8f2bd73cbf33",
+      "text": "散歩",
+      "reading": "さんぽ",
+      "meanings": [
+        "散步"
+      ]
+    },
+    {
+      "id": "w-ce37ca0d73ec47db",
+      "text": "四",
+      "reading": "し",
+      "meanings": [
+        "四（数字4）"
+      ]
+    },
+    {
+      "id": "w-46728813cfb16401",
+      "text": "時",
+      "reading": "じ",
+      "meanings": [
+        "点钟"
+      ]
+    },
+    {
+      "id": "w-6e8c2de0d90b7fca",
+      "text": "塩",
+      "reading": "しお",
+      "meanings": [
+        "盐"
+      ]
+    },
+    {
+      "id": "w-62563470e9e4e0c2",
+      "text": "しかし",
+      "reading": "しかし",
+      "meanings": [
+        "但是"
+      ]
+    },
+    {
+      "id": "w-93c7d89e730e11c6",
+      "text": "時間",
+      "reading": "じかん",
+      "meanings": [
+        "时间",
+        "小时"
+      ]
+    },
+    {
+      "id": "w-90b610338d56e455",
+      "text": "仕事",
+      "reading": "しごと",
+      "meanings": [
+        "工作"
+      ]
+    },
+    {
+      "id": "w-3afd4ef4d95fe92c",
+      "text": "辞書",
+      "reading": "じしょ",
+      "meanings": [
+        "词典"
+      ]
+    },
+    {
+      "id": "w-f055b977c76abc73",
+      "text": "静か",
+      "reading": "しずか",
+      "meanings": [
+        "安静"
+      ]
+    },
+    {
+      "id": "w-025a9cf19b95fbd3",
+      "text": "下",
+      "reading": "した",
+      "meanings": [
+        "下面"
+      ]
+    },
+    {
+      "id": "w-2afc2802cc53d23e",
+      "text": "七",
+      "reading": "しち",
+      "meanings": [
+        "七（数字7）"
+      ]
+    },
+    {
+      "id": "w-b7ffc69698833f4d",
+      "text": "質問",
+      "reading": "しつもん",
+      "meanings": [
+        "问题",
+        "提问"
+      ]
+    },
+    {
+      "id": "w-7d4ecf553485c28f",
+      "text": "自転車",
+      "reading": "じてんしゃ",
+      "meanings": [
+        "自行车"
+      ]
+    },
+    {
+      "id": "w-a556354523830489",
+      "text": "自動車",
+      "reading": "じどうしゃ",
+      "meanings": [
+        "汽车"
+      ]
+    },
+    {
+      "id": "w-7e499798417d1096",
+      "text": "死ぬ",
+      "reading": "しぬ",
+      "meanings": [
+        "死"
+      ]
+    },
+    {
+      "id": "w-69e5f0a0c7600e1d",
+      "text": "字引",
+      "reading": "じびき",
+      "meanings": [
+        "词典"
+      ]
+    },
+    {
+      "id": "w-4606ebdc1d3d03f4",
+      "text": "自分",
+      "reading": "じぶん",
+      "meanings": [
+        "自己"
+      ]
+    },
+    {
+      "id": "w-15c3a3a84b75117c",
+      "text": "閉まる",
+      "reading": "しまる",
+      "meanings": [
+        "关（着）",
+        "关闭"
+      ]
+    },
+    {
+      "id": "w-cbf2ab055fba76da",
+      "text": "締める",
+      "reading": "しめる",
+      "meanings": [
+        "系",
+        "系紧"
+      ]
+    },
+    {
+      "id": "w-4d78c8f9b41cd602",
+      "text": "閉める",
+      "reading": "しめる",
+      "meanings": [
+        "关上"
+      ]
+    },
+    {
+      "id": "w-1fb31cc609cff13e",
+      "text": "じゃ",
+      "reading": "じゃ",
+      "meanings": [
+        "那么"
+      ]
+    },
+    {
+      "id": "w-f9728520117c6cfe",
+      "text": "じゃあ",
+      "reading": "じゃあ",
+      "meanings": [
+        "那么"
+      ]
+    },
+    {
+      "id": "w-1fff8eeddcb0f9a0",
+      "text": "写真",
+      "reading": "しゃしん",
+      "meanings": [
+        "照片"
+      ]
+    },
+    {
+      "id": "w-2fa130f5fe04c3e9",
+      "text": "シャツ",
+      "reading": "シャツ",
+      "meanings": [
+        "衬衫"
+      ]
+    },
+    {
+      "id": "w-b8f358ad4a12b0f3",
+      "text": "シャワー",
+      "reading": "シャワー",
+      "meanings": [
+        "淋浴"
+      ]
+    },
+    {
+      "id": "w-4985d2215efadcef",
+      "text": "十",
+      "reading": "じゅう",
+      "meanings": [
+        "十（数字10）"
+      ]
+    },
+    {
+      "id": "w-d84b38c477c4d0fd",
+      "text": "中",
+      "reading": "じゅう",
+      "meanings": [
+        "整个（如整夜）"
+      ]
+    },
+    {
+      "id": "w-6d49b397c63867e1",
+      "text": "週間",
+      "reading": "しゅうかん",
+      "meanings": [
+        "……周"
+      ]
+    },
+    {
+      "id": "w-c5f93b596242f659",
+      "text": "授業",
+      "reading": "じゅぎょう",
+      "meanings": [
+        "课",
+        "上课"
+      ]
+    },
+    {
+      "id": "w-13a04e8d81a5f27d",
+      "text": "宿題",
+      "reading": "しゅくだい",
+      "meanings": [
+        "作业"
+      ]
+    },
+    {
+      "id": "w-8e6fdf77c474982d",
+      "text": "上手",
+      "reading": "じょうず",
+      "meanings": [
+        "擅长",
+        "高明"
+      ]
+    },
+    {
+      "id": "w-d64a2ee78e8787c2",
+      "text": "丈夫",
+      "reading": "じょうぶ",
+      "meanings": [
+        "结实",
+        "健康"
+      ]
+    },
+    {
+      "id": "w-890ea281f9baf7c9",
+      "text": "醤油",
+      "reading": "しょうゆ",
+      "meanings": [
+        "酱油"
+      ]
+    },
+    {
+      "id": "w-d7cf2dce61be6175",
+      "text": "食堂",
+      "reading": "しょくどう",
+      "meanings": [
+        "食堂",
+        "餐馆"
+      ]
+    },
+    {
+      "id": "w-a4b8d10f9f819f1c",
+      "text": "知る",
+      "reading": "しる",
+      "meanings": [
+        "知道"
+      ]
+    },
+    {
+      "id": "w-8d31dace92944b75",
+      "text": "白",
+      "reading": "しろ",
+      "meanings": [
+        "白色"
+      ]
+    },
+    {
+      "id": "w-12eadcea5691ed00",
+      "text": "白い",
+      "reading": "しろい",
+      "meanings": [
+        "白"
+      ]
+    },
+    {
+      "id": "w-1350df3fe2fc01bb",
+      "text": "人",
+      "reading": "じん",
+      "meanings": [
+        "……人（国籍等）"
+      ]
+    },
+    {
+      "id": "w-c899c96bbf9df34a",
+      "text": "新聞",
+      "reading": "しんぶん",
+      "meanings": [
+        "报纸"
+      ]
+    },
+    {
+      "id": "w-468d6d3c8102f009",
+      "text": "水曜日",
+      "reading": "すいようび",
+      "meanings": [
+        "星期三"
+      ]
+    },
+    {
+      "id": "w-885378641fd402dd",
+      "text": "吸う",
+      "reading": "すう",
+      "meanings": [
+        "吸",
+        "抽（烟）"
+      ]
+    },
+    {
+      "id": "w-2331522e629af0c1",
+      "text": "スカート",
+      "reading": "スカート",
+      "meanings": [
+        "裙子"
+      ]
+    },
+    {
+      "id": "w-e1af3ccb508faa2d",
+      "text": "好き",
+      "reading": "すき",
+      "meanings": [
+        "喜欢"
+      ]
+    },
+    {
+      "id": "w-c49a9c384853ad33",
+      "text": "少ない",
+      "reading": "すくない",
+      "meanings": [
+        "少"
+      ]
+    },
+    {
+      "id": "w-9a95fe4babd3c473",
+      "text": "すぐに",
+      "reading": "すぐに",
+      "meanings": [
+        "马上"
+      ]
+    },
+    {
+      "id": "w-290231a3852cb11d",
+      "text": "少し",
+      "reading": "すこし",
+      "meanings": [
+        "一点儿"
+      ]
+    },
+    {
+      "id": "w-5a6d4c1aad7757d2",
+      "text": "涼しい",
+      "reading": "すずしい",
+      "meanings": [
+        "凉快"
+      ]
+    },
+    {
+      "id": "w-1ffd7de9741115b7",
+      "text": "ずつ",
+      "reading": "ずつ",
+      "meanings": [
+        "各",
+        "每"
+      ]
+    },
+    {
+      "id": "w-12d0e61b91531775",
+      "text": "ストーブ",
+      "reading": "ストーブ",
+      "meanings": [
+        "暖炉",
+        "取暖器"
+      ]
+    },
+    {
+      "id": "w-cb4ca3e839f682cd",
+      "text": "スプーン",
+      "reading": "スプーン",
+      "meanings": [
+        "勺子"
+      ]
+    },
+    {
+      "id": "w-059a2661db73c179",
+      "text": "スポーツ",
+      "reading": "スポーツ",
+      "meanings": [
+        "运动",
+        "体育"
+      ]
+    },
+    {
+      "id": "w-7a9ea6f08b336f07",
+      "text": "ズボン",
+      "reading": "ズボン",
+      "meanings": [
+        "裤子"
+      ]
+    },
+    {
+      "id": "w-2e62d3521eedebf6",
+      "text": "住む",
+      "reading": "すむ",
+      "meanings": [
+        "住"
+      ]
+    },
+    {
+      "id": "w-8d8a9ad2d1e2e5f0",
+      "text": "スリッパ",
+      "reading": "スリッパ",
+      "meanings": [
+        "拖鞋"
+      ]
+    },
+    {
+      "id": "w-43c4e6d7ad120952",
+      "text": "する",
+      "reading": "する",
+      "meanings": [
+        "做"
+      ]
+    },
+    {
+      "id": "w-a12d800f973dc414",
+      "text": "座る",
+      "reading": "すわる",
+      "meanings": [
+        "坐"
+      ]
+    },
+    {
+      "id": "w-b50462952f3af6b9",
+      "text": "背",
+      "reading": "せ",
+      "meanings": [
+        "身高",
+        "背"
+      ]
+    },
+    {
+      "id": "w-9ccdc67c933de0c4",
+      "text": "生徒",
+      "reading": "せいと",
+      "meanings": [
+        "学生"
+      ]
+    },
+    {
+      "id": "w-19c16248a6ef6be8",
+      "text": "セーター",
+      "reading": "セーター",
+      "meanings": [
+        "毛衣"
+      ]
+    },
+    {
+      "id": "w-5129602e6f6fa1f8",
+      "text": "せっけん",
+      "reading": "せっけん",
+      "meanings": [
+        "肥皂"
+      ]
+    },
+    {
+      "id": "w-53fc581d133c6f40",
+      "text": "背広",
+      "reading": "せびろ",
+      "meanings": [
+        "西装"
+      ]
+    },
+    {
+      "id": "w-8a30b17f97ad3211",
+      "text": "狭い",
+      "reading": "せまい",
+      "meanings": [
+        "窄",
+        "狭小"
+      ]
+    },
+    {
+      "id": "w-fc45ff3291d82353",
+      "text": "ゼロ",
+      "reading": "ゼロ",
+      "meanings": [
+        "零"
+      ]
+    },
+    {
+      "id": "w-b98b73192051d4fa",
+      "text": "千",
+      "reading": "せん",
+      "meanings": [
+        "千（数字1000）"
+      ]
+    },
+    {
+      "id": "w-47a6749b1845db2d",
+      "text": "先月",
+      "reading": "せんげつ",
+      "meanings": [
+        "上个月"
+      ]
+    },
+    {
+      "id": "w-45c70e98482d5e35",
+      "text": "先週",
+      "reading": "せんしゅう",
+      "meanings": [
+        "上周"
+      ]
+    },
+    {
+      "id": "w-25d96cdf55e8206c",
+      "text": "先生",
+      "reading": "せんせい",
+      "meanings": [
+        "老师"
+      ]
+    },
+    {
+      "id": "w-b99bbe23b743634f",
+      "text": "洗濯",
+      "reading": "せんたく",
+      "meanings": [
+        "洗衣服"
+      ]
+    },
+    {
+      "id": "w-dd8077b2f8c906ed",
+      "text": "全部",
+      "reading": "ぜんぶ",
+      "meanings": [
+        "全部"
+      ]
+    },
+    {
+      "id": "w-7bc7f45675ab0540",
+      "text": "掃除",
+      "reading": "そうじ",
+      "meanings": [
+        "打扫"
+      ]
+    },
+    {
+      "id": "w-b8701b4216374452",
+      "text": "そうして",
+      "reading": "そうして",
+      "meanings": [
+        "然后",
+        "就这样"
+      ]
+    },
+    {
+      "id": "w-78276cf177cd8448",
+      "text": "そこ",
+      "reading": "そこ",
+      "meanings": [
+        "那里"
+      ]
+    },
+    {
+      "id": "w-bfc2e801fa4dec9a",
+      "text": "そして",
+      "reading": "そして",
+      "meanings": [
+        "然后",
+        "而且"
+      ]
+    },
+    {
+      "id": "w-84f6d3cbbd892373",
+      "text": "そちら",
+      "reading": "そちら",
+      "meanings": [
+        "那边",
+        "您那边"
+      ]
+    },
+    {
+      "id": "w-894bd9ce672c5c0e",
+      "text": "そっち",
+      "reading": "そっち",
+      "meanings": [
+        "那边"
+      ]
+    },
+    {
+      "id": "w-619432a7b39afb00",
+      "text": "外",
+      "reading": "そと",
+      "meanings": [
+        "外面"
+      ]
+    },
+    {
+      "id": "w-e8a24d01f3bf1eee",
+      "text": "その",
+      "reading": "その",
+      "meanings": [
+        "那个"
+      ]
+    },
+    {
+      "id": "w-ae880af5ffdec846",
+      "text": "そば",
+      "reading": "そば",
+      "meanings": [
+        "旁边"
+      ]
+    },
+    {
+      "id": "w-0b5a74c0a1d2a383",
+      "text": "空",
+      "reading": "そら",
+      "meanings": [
+        "天空"
+      ]
+    },
+    {
+      "id": "w-3a7ca6cc6e5359e9",
+      "text": "それ",
+      "reading": "それ",
+      "meanings": [
+        "那个"
+      ]
+    },
+    {
+      "id": "w-00aa9135d0a35b29",
+      "text": "それから",
+      "reading": "それから",
+      "meanings": [
+        "然后",
+        "之后"
+      ]
+    },
+    {
+      "id": "w-e6a4f122f1bcb973",
+      "text": "それでは",
+      "reading": "それでは",
+      "meanings": [
+        "那么"
+      ]
+    },
+    {
+      "id": "w-102595dc36d41bf1",
+      "text": "台",
+      "reading": "だい",
+      "meanings": [
+        "台",
+        "辆"
+      ]
+    },
+    {
+      "id": "w-66c9fa451e40c080",
+      "text": "大学",
+      "reading": "だいがく",
+      "meanings": [
+        "大学"
+      ]
+    },
+    {
+      "id": "w-27086193598819be",
+      "text": "大使館",
+      "reading": "たいしかん",
+      "meanings": [
+        "大使馆"
+      ]
+    },
+    {
+      "id": "w-56aca470b4b7b568",
+      "text": "大丈夫",
+      "reading": "だいじょうぶ",
+      "meanings": [
+        "没问题",
+        "不要紧"
+      ]
+    },
+    {
+      "id": "w-b73d3d2f354634df",
+      "text": "大好き",
+      "reading": "だいすき",
+      "meanings": [
+        "非常喜欢"
+      ]
+    },
+    {
+      "id": "w-5eca6b98be18e03a",
+      "text": "大切",
+      "reading": "たいせつ",
+      "meanings": [
+        "重要",
+        "珍贵"
+      ]
+    },
+    {
+      "id": "w-8f612ce070a13321",
+      "text": "台所",
+      "reading": "だいどころ",
+      "meanings": [
+        "厨房"
+      ]
+    },
+    {
+      "id": "w-d9d354870c27d4b8",
+      "text": "大変",
+      "reading": "たいへん",
+      "meanings": [
+        "非常",
+        "够呛",
+        "严重"
+      ]
+    },
+    {
+      "id": "w-b0484dacccae2dc3",
+      "text": "高い",
+      "reading": "たかい",
+      "meanings": [
+        "高",
+        "贵"
+      ]
+    },
+    {
+      "id": "w-0144230851697428",
+      "text": "たくさん",
+      "reading": "たくさん",
+      "meanings": [
+        "很多"
+      ]
+    },
+    {
+      "id": "w-785348e473588488",
+      "text": "タクシー",
+      "reading": "タクシー",
+      "meanings": [
+        "出租车"
+      ]
+    },
+    {
+      "id": "w-e399d998517de1df",
+      "text": "だけ",
+      "reading": "だけ",
+      "meanings": [
+        "只",
+        "仅"
+      ]
+    },
+    {
+      "id": "w-24ba78dfbcf99a90",
+      "text": "出す",
+      "reading": "だす",
+      "meanings": [
+        "拿出",
+        "交出"
+      ]
+    },
+    {
+      "id": "w-cebb30e55e539759",
+      "text": "たち",
+      "reading": "たち",
+      "meanings": [
+        "们"
+      ]
+    },
+    {
+      "id": "w-0f7dbc7c4c37cc4b",
+      "text": "立つ",
+      "reading": "たつ",
+      "meanings": [
+        "站",
+        "站起来"
+      ]
+    },
+    {
+      "id": "w-a0d7866a4ba56040",
+      "text": "縦",
+      "reading": "たて",
+      "meanings": [
+        "竖",
+        "纵向",
+        "长度"
+      ]
+    },
+    {
+      "id": "w-8958c615bb40f1c7",
+      "text": "建物",
+      "reading": "たてもの",
+      "meanings": [
+        "建筑物"
+      ]
+    },
+    {
+      "id": "w-1f517952fd5c0709",
+      "text": "楽しい",
+      "reading": "たのしい",
+      "meanings": [
+        "愉快",
+        "开心"
+      ]
+    },
+    {
+      "id": "w-ddfe211904a6c530",
+      "text": "頼む",
+      "reading": "たのむ",
+      "meanings": [
+        "请求",
+        "拜托",
+        "点（菜）"
+      ]
+    },
+    {
+      "id": "w-331e1f22c4b15f93",
+      "text": "たばこ",
+      "reading": "たばこ",
+      "meanings": [
+        "香烟"
+      ]
+    },
+    {
+      "id": "w-d0d4b8b818e7f5aa",
+      "text": "多分",
+      "reading": "たぶん",
+      "meanings": [
+        "大概"
+      ]
+    },
+    {
+      "id": "w-e81616a4edff66b3",
+      "text": "食べ物",
+      "reading": "たべもの",
+      "meanings": [
+        "食物"
+      ]
+    },
+    {
+      "id": "w-f5999e7d5ca65f14",
+      "text": "食べる",
+      "reading": "たべる",
+      "meanings": [
+        "吃"
+      ]
+    },
+    {
+      "id": "w-5d9ad790fabed599",
+      "text": "卵",
+      "reading": "たまご",
+      "meanings": [
+        "鸡蛋",
+        "蛋"
+      ]
+    },
+    {
+      "id": "w-f1057aebde3ec5e0",
+      "text": "誰",
+      "reading": "だれ",
+      "meanings": [
+        "谁"
+      ]
+    },
+    {
+      "id": "w-7ea6569807af7037",
+      "text": "誰か",
+      "reading": "だれか",
+      "meanings": [
+        "某人"
+      ]
+    },
+    {
+      "id": "w-8eb3e2e352d6276f",
+      "text": "誕生日",
+      "reading": "たんじょうび",
+      "meanings": [
+        "生日"
+      ]
+    },
+    {
+      "id": "w-dec48fd90ab11fa1",
+      "text": "だんだん",
+      "reading": "だんだん",
+      "meanings": [
+        "渐渐"
+      ]
+    },
+    {
+      "id": "w-9ce452f885aaa756",
+      "text": "小さい",
+      "reading": "ちいさい",
+      "meanings": [
+        "小"
+      ]
+    },
+    {
+      "id": "w-33146748424f00b2",
+      "text": "小さな",
+      "reading": "ちいさな",
+      "meanings": [
+        "小的"
+      ]
+    },
+    {
+      "id": "w-9852f5d4834312c7",
+      "text": "近い",
+      "reading": "ちかい",
+      "meanings": [
+        "近"
+      ]
+    },
+    {
+      "id": "w-bd6237db9a146e4e",
+      "text": "違う",
+      "reading": "ちがう",
+      "meanings": [
+        "不同",
+        "不对"
+      ]
+    },
+    {
+      "id": "w-fe860086f1dc6569",
+      "text": "近く",
+      "reading": "ちかく",
+      "meanings": [
+        "附近"
+      ]
+    },
+    {
+      "id": "w-886a9f4f15ba19ac",
+      "text": "地下鉄",
+      "reading": "ちかてつ",
+      "meanings": [
+        "地铁"
+      ]
+    },
+    {
+      "id": "w-465656f7f1ef689a",
+      "text": "地図",
+      "reading": "ちず",
+      "meanings": [
+        "地图"
+      ]
+    },
+    {
+      "id": "w-013d6ae30b5dcd05",
+      "text": "父",
+      "reading": "ちち",
+      "meanings": [
+        "（我的）父亲"
+      ]
+    },
+    {
+      "id": "w-f510fe8f6fd96073",
+      "text": "茶色",
+      "reading": "ちゃいろ",
+      "meanings": [
+        "棕色"
+      ]
+    },
+    {
+      "id": "w-31bf2979d5dac4b8",
+      "text": "茶碗",
+      "reading": "ちゃわん",
+      "meanings": [
+        "碗",
+        "茶碗"
+      ]
+    },
+    {
+      "id": "w-763197559fe730bc",
+      "text": "中",
+      "reading": "ちゅう",
+      "meanings": [
+        "中等（大小）"
+      ]
+    },
+    {
+      "id": "w-185455289cd9900a",
+      "text": "ちょうど",
+      "reading": "ちょうど",
+      "meanings": [
+        "正好",
+        "恰好"
+      ]
+    },
+    {
+      "id": "w-980cb0b358677c42",
+      "text": "ちょっと",
+      "reading": "ちょっと",
+      "meanings": [
+        "一点儿",
+        "稍微"
+      ]
+    },
+    {
+      "id": "w-da83bc662b225f0e",
+      "text": "一日",
+      "reading": "ついたち",
+      "meanings": [
+        "每月一日"
+      ]
+    },
+    {
+      "id": "w-e0c4c916d157694e",
+      "text": "使う",
+      "reading": "つかう",
+      "meanings": [
+        "使用"
+      ]
+    },
+    {
+      "id": "w-132e4e08e3d41137",
+      "text": "疲れる",
+      "reading": "つかれる",
+      "meanings": [
+        "累"
+      ]
+    },
+    {
+      "id": "w-75d2ad21122831a0",
+      "text": "次",
+      "reading": "つぎ",
+      "meanings": [
+        "下一个"
+      ]
+    },
+    {
+      "id": "w-49ba2bf95125b8d2",
+      "text": "着く",
+      "reading": "つく",
+      "meanings": [
+        "到达"
+      ]
+    },
+    {
+      "id": "w-0f0bfa742c9801a6",
+      "text": "机",
+      "reading": "つくえ",
+      "meanings": [
+        "书桌"
+      ]
+    },
+    {
+      "id": "w-1c0476f47397a52e",
+      "text": "作る",
+      "reading": "つくる",
+      "meanings": [
+        "做",
+        "制作"
+      ]
+    },
+    {
+      "id": "w-4dee0dd4d53923ba",
+      "text": "つける",
+      "reading": "つける",
+      "meanings": [
+        "打开（电器）",
+        "附上"
+      ]
+    },
+    {
+      "id": "w-682dc777a2a5d637",
+      "text": "勤める",
+      "reading": "つとめる",
+      "meanings": [
+        "工作",
+        "任职"
+      ]
+    },
+    {
+      "id": "w-d4d8b8a1ff62490a",
+      "text": "つまらない",
+      "reading": "つまらない",
+      "meanings": [
+        "无聊"
+      ]
+    },
+    {
+      "id": "w-b6209db8770d315a",
+      "text": "冷たい",
+      "reading": "つめたい",
+      "meanings": [
+        "凉",
+        "冷淡"
+      ]
+    },
+    {
+      "id": "w-3a9538eca20334cd",
+      "text": "強い",
+      "reading": "つよい",
+      "meanings": [
+        "强"
+      ]
+    },
+    {
+      "id": "w-7cd504a4100b78b3",
+      "text": "手",
+      "reading": "て",
+      "meanings": [
+        "手"
+      ]
+    },
+    {
+      "id": "w-74d928fbefebab64",
+      "text": "テープ",
+      "reading": "テープ",
+      "meanings": [
+        "磁带",
+        "胶带"
+      ]
+    },
+    {
+      "id": "w-f88b59abc1302469",
+      "text": "テーブル",
+      "reading": "テーブル",
+      "meanings": [
+        "桌子"
+      ]
+    },
+    {
+      "id": "w-9ba235b535f3eacf",
+      "text": "テープレコーダー",
+      "reading": "テープレコーダー",
+      "meanings": [
+        "录音机"
+      ]
+    },
+    {
+      "id": "w-aeec0c4489bcf9c9",
+      "text": "出かける",
+      "reading": "でかける",
+      "meanings": [
+        "出门"
+      ]
+    },
+    {
+      "id": "w-80adafbb771cb0fb",
+      "text": "出掛ける",
+      "reading": "でかける",
+      "meanings": [
+        "出门"
+      ]
+    },
+    {
+      "id": "w-466fb980f08c8470",
+      "text": "手紙",
+      "reading": "てがみ",
+      "meanings": [
+        "信"
+      ]
+    },
+    {
+      "id": "w-b423eeb01236555c",
+      "text": "できる",
+      "reading": "できる",
+      "meanings": [
+        "会",
+        "能"
+      ]
+    },
+    {
+      "id": "w-5e50fbf2d4f0fdad",
+      "text": "出口",
+      "reading": "でぐち",
+      "meanings": [
+        "出口"
+      ]
+    },
+    {
+      "id": "w-da91708838c2aebc",
+      "text": "テスト",
+      "reading": "テスト",
+      "meanings": [
+        "考试",
+        "测验"
+      ]
+    },
+    {
+      "id": "w-bcf8caca101bc75a",
+      "text": "では",
+      "reading": "では",
+      "meanings": [
+        "那么"
+      ]
+    },
+    {
+      "id": "w-66e340e200626892",
+      "text": "デパート",
+      "reading": "デパート",
+      "meanings": [
+        "百货商店"
+      ]
+    },
+    {
+      "id": "w-7839ac2814f06972",
+      "text": "でも",
+      "reading": "でも",
+      "meanings": [
+        "但是"
+      ]
+    },
+    {
+      "id": "w-12337f348ac9c273",
+      "text": "出る",
+      "reading": "でる",
+      "meanings": [
+        "出去",
+        "出来"
+      ]
+    },
+    {
+      "id": "w-bd8569413ddc3974",
+      "text": "テレビ",
+      "reading": "テレビ",
+      "meanings": [
+        "电视"
+      ]
+    },
+    {
+      "id": "w-7043c7dee7f35138",
+      "text": "天気",
+      "reading": "てんき",
+      "meanings": [
+        "天气",
+        "好天气"
+      ]
+    },
+    {
+      "id": "w-055013b62dcf3de6",
+      "text": "電気",
+      "reading": "でんき",
+      "meanings": [
+        "电",
+        "电灯"
+      ]
+    },
+    {
+      "id": "w-859a6d4446c4cd43",
+      "text": "電車",
+      "reading": "でんしゃ",
+      "meanings": [
+        "列车"
+      ]
+    },
+    {
+      "id": "w-7343b0689771bb96",
+      "text": "電話",
+      "reading": "でんわ",
+      "meanings": [
+        "电话"
+      ]
+    },
+    {
+      "id": "w-e8d8f9714cd1267e",
+      "text": "戸",
+      "reading": "と",
+      "meanings": [
+        "门（日式拉门）"
+      ]
+    },
+    {
+      "id": "w-deaeda52805f45cb",
+      "text": "度",
+      "reading": "ど",
+      "meanings": [
+        "度",
+        "次"
+      ]
+    },
+    {
+      "id": "w-ee1c1b734ccfd10d",
+      "text": "ドア",
+      "reading": "ドア",
+      "meanings": [
+        "门"
+      ]
+    },
+    {
+      "id": "w-fd67967c4311981f",
+      "text": "トイレ",
+      "reading": "トイレ",
+      "meanings": [
+        "厕所"
+      ]
+    },
+    {
+      "id": "w-3e209968ac4742bb",
+      "text": "どう",
+      "reading": "どう",
+      "meanings": [
+        "怎么样",
+        "如何"
+      ]
+    },
+    {
+      "id": "w-bab13bc6939390fe",
+      "text": "どうして",
+      "reading": "どうして",
+      "meanings": [
+        "为什么",
+        "怎样"
+      ]
+    },
+    {
+      "id": "w-ddecf6379ac7723f",
+      "text": "どうぞ",
+      "reading": "どうぞ",
+      "meanings": [
+        "请"
+      ]
+    },
+    {
+      "id": "w-27aba01de62fd132",
+      "text": "動物",
+      "reading": "どうぶつ",
+      "meanings": [
+        "动物"
+      ]
+    },
+    {
+      "id": "w-70cdcc476e159c63",
+      "text": "どうも",
+      "reading": "どうも",
+      "meanings": [
+        "谢谢",
+        "实在"
+      ]
+    },
+    {
+      "id": "w-bc871ab0cc17d909",
+      "text": "十",
+      "reading": "とお",
+      "meanings": [
+        "十（数字10）"
+      ]
+    },
+    {
+      "id": "w-92f6beb724921339",
+      "text": "遠い",
+      "reading": "とおい",
+      "meanings": [
+        "远"
+      ]
+    },
+    {
+      "id": "w-f925bf9d84f3da21",
+      "text": "十日",
+      "reading": "とおか",
+      "meanings": [
+        "十号",
+        "十天"
+      ]
+    },
+    {
+      "id": "w-080ed713a57c630d",
+      "text": "時",
+      "reading": "とき",
+      "meanings": [
+        "时候"
+      ]
+    },
+    {
+      "id": "w-78786eb7ce6ed61f",
+      "text": "時々",
+      "reading": "ときどき",
+      "meanings": [
+        "有时"
+      ]
+    },
+    {
+      "id": "w-389a8b3af5f3d351",
+      "text": "時計",
+      "reading": "とけい",
+      "meanings": [
+        "钟表"
+      ]
+    },
+    {
+      "id": "w-b902a86d0be820ef",
+      "text": "どこ",
+      "reading": "どこ",
+      "meanings": [
+        "哪里"
+      ]
+    },
+    {
+      "id": "w-8ae49ec5f814a94a",
+      "text": "所",
+      "reading": "ところ",
+      "meanings": [
+        "地方"
+      ]
+    },
+    {
+      "id": "w-0644847cdd02af36",
+      "text": "年",
+      "reading": "とし",
+      "meanings": [
+        "年",
+        "年龄"
+      ]
+    },
+    {
+      "id": "w-19b00a72a07eb2a7",
+      "text": "図書館",
+      "reading": "としょかん",
+      "meanings": [
+        "图书馆"
+      ]
+    },
+    {
+      "id": "w-17dbd63e43f1aacb",
+      "text": "どちら",
+      "reading": "どちら",
+      "meanings": [
+        "哪边",
+        "哪个"
+      ]
+    },
+    {
+      "id": "w-a42617d642193476",
+      "text": "どっち",
+      "reading": "どっち",
+      "meanings": [
+        "哪边",
+        "哪个"
+      ]
+    },
+    {
+      "id": "w-7616e44f9ab391a5",
+      "text": "とても",
+      "reading": "とても",
+      "meanings": [
+        "非常"
+      ]
+    },
+    {
+      "id": "w-ad4b533e52d87100",
+      "text": "どなた",
+      "reading": "どなた",
+      "meanings": [
+        "哪位"
+      ]
+    },
+    {
+      "id": "w-72d0a953bfdc8ecf",
+      "text": "隣",
+      "reading": "となり",
+      "meanings": [
+        "旁边",
+        "隔壁"
+      ]
+    },
+    {
+      "id": "w-05b857f5cd4989d5",
+      "text": "どの",
+      "reading": "どの",
+      "meanings": [
+        "哪个"
+      ]
+    },
+    {
+      "id": "w-ff84a1a497e40ee4",
+      "text": "飛ぶ",
+      "reading": "とぶ",
+      "meanings": [
+        "飞",
+        "跳"
+      ]
+    },
+    {
+      "id": "w-e4aadd417565f8b4",
+      "text": "止まる",
+      "reading": "とまる",
+      "meanings": [
+        "停"
+      ]
+    },
+    {
+      "id": "w-c274277ef51807dc",
+      "text": "友達",
+      "reading": "ともだち",
+      "meanings": [
+        "朋友"
+      ]
+    },
+    {
+      "id": "w-3ac04f880903c2d6",
+      "text": "土曜日",
+      "reading": "どようび",
+      "meanings": [
+        "星期六"
+      ]
+    },
+    {
+      "id": "w-11c4f42c5c0acdd3",
+      "text": "鳥",
+      "reading": "とり",
+      "meanings": [
+        "鸟"
+      ]
+    },
+    {
+      "id": "w-df8be7ae1bd22848",
+      "text": "鶏肉",
+      "reading": "とりにく",
+      "meanings": [
+        "鸡肉"
+      ]
+    },
+    {
+      "id": "w-078ce28794a91c58",
+      "text": "撮る",
+      "reading": "とる",
+      "meanings": [
+        "拍（照片）"
+      ]
+    },
+    {
+      "id": "w-ed5608d055a6436d",
+      "text": "取る",
+      "reading": "とる",
+      "meanings": [
+        "拿",
+        "取"
+      ]
+    },
+    {
+      "id": "w-3ecdf86bc534a3fb",
+      "text": "どれ",
+      "reading": "どれ",
+      "meanings": [
+        "哪个"
+      ]
+    },
+    {
+      "id": "w-101420bd5b3e07f6",
+      "text": "ない",
+      "reading": "ない",
+      "meanings": [
+        "没有",
+        "不在"
+      ]
+    },
+    {
+      "id": "w-dba6bc5db2adc817",
+      "text": "ナイフ",
+      "reading": "ナイフ",
+      "meanings": [
+        "刀",
+        "餐刀"
+      ]
+    },
+    {
+      "id": "w-09a4f772d4f1c2c5",
+      "text": "中",
+      "reading": "なか",
+      "meanings": [
+        "里面",
+        "中间"
+      ]
+    },
+    {
+      "id": "w-66183e84987ff219",
+      "text": "長い",
+      "reading": "ながい",
+      "meanings": [
+        "长"
+      ]
+    },
+    {
+      "id": "w-4433bfa242ee42f3",
+      "text": "鳴く",
+      "reading": "なく",
+      "meanings": [
+        "（动物）叫",
+        "鸣"
+      ]
+    },
+    {
+      "id": "w-3958323691560daa",
+      "text": "なくす",
+      "reading": "なくす",
+      "meanings": [
+        "丢失"
+      ]
+    },
+    {
+      "id": "w-7e201c729c40cb5b",
+      "text": "なぜ",
+      "reading": "なぜ",
+      "meanings": [
+        "为什么"
+      ]
+    },
+    {
+      "id": "w-37a18653499051d6",
+      "text": "夏",
+      "reading": "なつ",
+      "meanings": [
+        "夏天"
+      ]
+    },
+    {
+      "id": "w-d9f28442835530fd",
+      "text": "夏休み",
+      "reading": "なつやすみ",
+      "meanings": [
+        "暑假"
+      ]
+    },
+    {
+      "id": "w-fa53086dde3e38ae",
+      "text": "など",
+      "reading": "など",
+      "meanings": [
+        "等等"
+      ]
+    },
+    {
+      "id": "w-060bc6d46b557e94",
+      "text": "七",
+      "reading": "なな",
+      "meanings": [
+        "七（数字7）"
+      ]
+    },
+    {
+      "id": "w-f1507f80cabcf222",
+      "text": "七つ",
+      "reading": "ななつ",
+      "meanings": [
+        "七个"
+      ]
+    },
+    {
+      "id": "w-64357bdd068fb5ea",
+      "text": "何",
+      "reading": "なに",
+      "meanings": [
+        "什么"
+      ]
+    },
+    {
+      "id": "w-13095a0897c8bec9",
+      "text": "七日",
+      "reading": "なのか",
+      "meanings": [
+        "七号",
+        "七天"
+      ]
+    },
+    {
+      "id": "w-81c8a7953282619e",
+      "text": "名前",
+      "reading": "なまえ",
+      "meanings": [
+        "名字"
+      ]
+    },
+    {
+      "id": "w-c37be99a6b204f99",
+      "text": "習う",
+      "reading": "ならう",
+      "meanings": [
+        "学习（跟人学）"
+      ]
+    },
+    {
+      "id": "w-df286bb7d3ed1b7a",
+      "text": "並ぶ",
+      "reading": "ならぶ",
+      "meanings": [
+        "排队",
+        "并排"
+      ]
+    },
+    {
+      "id": "w-c3f8d9649ab08acb",
+      "text": "並べる",
+      "reading": "ならべる",
+      "meanings": [
+        "排列",
+        "摆放"
+      ]
+    },
+    {
+      "id": "w-b085f45569a94d92",
+      "text": "なる",
+      "reading": "なる",
+      "meanings": [
+        "变成",
+        "成为"
+      ]
+    },
+    {
+      "id": "w-fd44a41b64102572",
+      "text": "何",
+      "reading": "なん",
+      "meanings": [
+        "什么",
+        "几"
+      ]
+    },
+    {
+      "id": "w-224866301d92bc16",
+      "text": "二",
+      "reading": "に",
+      "meanings": [
+        "二（数字2）"
+      ]
+    },
+    {
+      "id": "w-0e7515341cfbea4c",
+      "text": "賑やか",
+      "reading": "にぎやか",
+      "meanings": [
+        "热闹"
+      ]
+    },
+    {
+      "id": "w-9397f2c54a412f5b",
+      "text": "肉",
+      "reading": "にく",
+      "meanings": [
+        "肉"
+      ]
+    },
+    {
+      "id": "w-bc5279537350efa9",
+      "text": "西",
+      "reading": "にし",
+      "meanings": [
+        "西"
+      ]
+    },
+    {
+      "id": "w-bdedde649fcf0bbd",
+      "text": "日",
+      "reading": "にち",
+      "meanings": [
+        "星期日"
+      ]
+    },
+    {
+      "id": "w-a0d2acb657692201",
+      "text": "日曜日",
+      "reading": "にちようび",
+      "meanings": [
+        "星期日"
+      ]
+    },
+    {
+      "id": "w-2e3230c8c2ce3ab4",
+      "text": "荷物",
+      "reading": "にもつ",
+      "meanings": [
+        "包裹",
+        "行李"
+      ]
+    },
+    {
+      "id": "w-e9b5ebee9880b144",
+      "text": "ニュース",
+      "reading": "ニュース",
+      "meanings": [
+        "新闻"
+      ]
+    },
+    {
+      "id": "w-cb3dde8760c2887d",
+      "text": "庭",
+      "reading": "にわ",
+      "meanings": [
+        "院子"
+      ]
+    },
+    {
+      "id": "w-b115b179272f1078",
+      "text": "人",
+      "reading": "にん",
+      "meanings": [
+        "……个人"
+      ]
+    },
+    {
+      "id": "w-d604e59edc2346f8",
+      "text": "脱ぐ",
+      "reading": "ぬぐ",
+      "meanings": [
+        "脱（衣服、鞋）"
+      ]
+    },
+    {
+      "id": "w-54c5e00bd8ff603e",
+      "text": "ぬるい",
+      "reading": "ぬるい",
+      "meanings": [
+        "温吞",
+        "不够热"
+      ]
+    },
+    {
+      "id": "w-550f25f7b1cb2c2e",
+      "text": "ネクタイ",
+      "reading": "ネクタイ",
+      "meanings": [
+        "领带"
+      ]
+    },
+    {
+      "id": "w-fdf9d40719eb1835",
+      "text": "猫",
+      "reading": "ねこ",
+      "meanings": [
+        "猫",
+        "猫科动物"
+      ]
+    },
+    {
+      "id": "w-1213b79df2f8a659",
+      "text": "寝る",
+      "reading": "ねる",
+      "meanings": [
+        "睡觉"
+      ]
+    },
+    {
+      "id": "w-ae4f2203b17e235e",
+      "text": "年",
+      "reading": "ねん",
+      "meanings": [
+        "年"
+      ]
+    },
+    {
+      "id": "w-a3e3fed517255ad8",
+      "text": "ノート",
+      "reading": "ノート",
+      "meanings": [
+        "笔记本"
+      ]
+    },
+    {
+      "id": "w-f1a8c515fa9249ec",
+      "text": "登る",
+      "reading": "のぼる",
+      "meanings": [
+        "爬",
+        "登"
+      ]
+    },
+    {
+      "id": "w-c3d67a511b74609c",
+      "text": "飲み物",
+      "reading": "のみもの",
+      "meanings": [
+        "饮料"
+      ]
+    },
+    {
+      "id": "w-3f327147fa045fd0",
+      "text": "飲む",
+      "reading": "のむ",
+      "meanings": [
+        "喝",
+        "吃（药）"
+      ]
+    },
+    {
+      "id": "w-c96a9015902608b2",
+      "text": "乗る",
+      "reading": "のる",
+      "meanings": [
+        "乘坐",
+        "骑"
+      ]
+    },
+    {
+      "id": "w-78609d1990b666d1",
+      "text": "歯",
+      "reading": "は",
+      "meanings": [
+        "牙齿"
+      ]
+    },
+    {
+      "id": "w-a8f2aefd1bb1e854",
+      "text": "パーティー",
+      "reading": "パーティー",
+      "meanings": [
+        "聚会"
+      ]
+    },
+    {
+      "id": "w-2c78ff4c8b22e8cd",
+      "text": "はい",
+      "reading": "はい",
+      "meanings": [
+        "是",
+        "好的"
+      ]
+    },
+    {
+      "id": "w-c6ea8d220df84ff3",
+      "text": "灰皿",
+      "reading": "はいざら",
+      "meanings": [
+        "烟灰缸"
+      ]
+    },
+    {
+      "id": "w-bad270907b0cffa1",
+      "text": "入る",
+      "reading": "はいる",
+      "meanings": [
+        "进入"
+      ]
+    },
+    {
+      "id": "w-c31aaa38927ee31e",
+      "text": "はがき",
+      "reading": "はがき",
+      "meanings": [
+        "明信片"
+      ]
+    },
+    {
+      "id": "w-7ed8c5a89c3af189",
+      "text": "履く",
+      "reading": "はく",
+      "meanings": [
+        "穿（鞋、裤子）"
+      ]
+    },
+    {
+      "id": "w-6d688721ee07282e",
+      "text": "箱",
+      "reading": "はこ",
+      "meanings": [
+        "箱子",
+        "盒子"
+      ]
+    },
+    {
+      "id": "w-d23a2a2f38139891",
+      "text": "橋",
+      "reading": "はし",
+      "meanings": [
+        "桥"
+      ]
+    },
+    {
+      "id": "w-dbfa4d3a4155f107",
+      "text": "箸",
+      "reading": "はし",
+      "meanings": [
+        "筷子"
+      ]
+    },
+    {
+      "id": "w-eb8c33adb63e1c68",
+      "text": "始まる",
+      "reading": "はじまる",
+      "meanings": [
+        "开始"
+      ]
+    },
+    {
+      "id": "w-deb5abeac090f557",
+      "text": "始め",
+      "reading": "はじめ",
+      "meanings": [
+        "开始",
+        "开头"
+      ]
+    },
+    {
+      "id": "w-1239a96f3a7a2e75",
+      "text": "初め",
+      "reading": "はじめ",
+      "meanings": [
+        "开始"
+      ]
+    },
+    {
+      "id": "w-f7629f7588b44c39",
+      "text": "初めて",
+      "reading": "はじめて",
+      "meanings": [
+        "第一次"
+      ]
+    },
+    {
+      "id": "w-982b917a794e5fec",
+      "text": "走る",
+      "reading": "はしる",
+      "meanings": [
+        "跑"
+      ]
+    },
+    {
+      "id": "w-e3aa483e441c4430",
+      "text": "バス",
+      "reading": "バス",
+      "meanings": [
+        "公交车"
+      ]
+    },
+    {
+      "id": "w-8e3bef792f825241",
+      "text": "バター",
+      "reading": "バター",
+      "meanings": [
+        "黄油"
+      ]
+    },
+    {
+      "id": "w-d3664f0823eda97d",
+      "text": "二十",
+      "reading": "はたち",
+      "meanings": [
+        "二十岁"
+      ]
+    },
+    {
+      "id": "w-0713029cbad360ca",
+      "text": "二十歳",
+      "reading": "はたち",
+      "meanings": [
+        "二十岁"
+      ]
+    },
+    {
+      "id": "w-c9726f45e22472f6",
+      "text": "働く",
+      "reading": "はたらく",
+      "meanings": [
+        "工作"
+      ]
+    },
+    {
+      "id": "w-081cfca0a58cab06",
+      "text": "八",
+      "reading": "はち",
+      "meanings": [
+        "八（数字8）"
+      ]
+    },
+    {
+      "id": "w-5f06d918b2ed17dd",
+      "text": "二十日",
+      "reading": "はつか",
+      "meanings": [
+        "每月20号"
+      ]
+    },
+    {
+      "id": "w-3a0212e0219f21ac",
+      "text": "花",
+      "reading": "はな",
+      "meanings": [
+        "花"
+      ]
+    },
+    {
+      "id": "w-68d684a455b0db7b",
+      "text": "鼻",
+      "reading": "はな",
+      "meanings": [
+        "鼻子"
+      ]
+    },
+    {
+      "id": "w-d23c157ee3ced330",
+      "text": "話",
+      "reading": "はなし",
+      "meanings": [
+        "话",
+        "故事"
+      ]
+    },
+    {
+      "id": "w-bfeca711e728a948",
+      "text": "話す",
+      "reading": "はなす",
+      "meanings": [
+        "说",
+        "讲"
+      ]
+    },
+    {
+      "id": "w-bc8b6643e888d5e6",
+      "text": "母",
+      "reading": "はは",
+      "meanings": [
+        "（我的）母亲"
+      ]
+    },
+    {
+      "id": "w-b80c8308c2b4bff9",
+      "text": "早い",
+      "reading": "はやい",
+      "meanings": [
+        "早",
+        "快"
+      ]
+    },
+    {
+      "id": "w-2b47ad1718c5665a",
+      "text": "速い",
+      "reading": "はやい",
+      "meanings": [
+        "快"
+      ]
+    },
+    {
+      "id": "w-a6497451931e2a8b",
+      "text": "春",
+      "reading": "はる",
+      "meanings": [
+        "春天"
+      ]
+    },
+    {
+      "id": "w-cbd0d7d6914498d9",
+      "text": "貼る",
+      "reading": "はる",
+      "meanings": [
+        "贴"
+      ]
+    },
+    {
+      "id": "w-8e116db6bc5051a8",
+      "text": "晴れ",
+      "reading": "はれ",
+      "meanings": [
+        "晴天"
+      ]
+    },
+    {
+      "id": "w-4dd8a1194a61f87b",
+      "text": "晴れる",
+      "reading": "はれる",
+      "meanings": [
+        "放晴"
+      ]
+    },
+    {
+      "id": "w-aefbda8412bfc9ec",
+      "text": "半",
+      "reading": "はん",
+      "meanings": [
+        "一半",
+        "……点半"
+      ]
+    },
+    {
+      "id": "w-0b4a208eb7f50813",
+      "text": "晩",
+      "reading": "ばん",
+      "meanings": [
+        "晚上"
+      ]
+    },
+    {
+      "id": "w-3c5eefd48f4b5454",
+      "text": "番",
+      "reading": "ばん",
+      "meanings": [
+        "第……号",
+        "轮班"
+      ]
+    },
+    {
+      "id": "w-952b5d838255422b",
+      "text": "パン",
+      "reading": "パン",
+      "meanings": [
+        "面包"
+      ]
+    },
+    {
+      "id": "w-d5876229faa69cea",
+      "text": "ハンカチ",
+      "reading": "ハンカチ",
+      "meanings": [
+        "手帕"
+      ]
+    },
+    {
+      "id": "w-ea35514f80f2a92f",
+      "text": "番号",
+      "reading": "ばんごう",
+      "meanings": [
+        "号码"
+      ]
+    },
+    {
+      "id": "w-e046f049a5076c91",
+      "text": "晩御飯",
+      "reading": "ばんごはん",
+      "meanings": [
+        "晚饭"
+      ]
+    },
+    {
+      "id": "w-893b8ce53c644828",
+      "text": "半分",
+      "reading": "はんぶん",
+      "meanings": [
+        "一半"
+      ]
+    },
+    {
+      "id": "w-95537ff02ea6ad2c",
+      "text": "東",
+      "reading": "ひがし",
+      "meanings": [
+        "东"
+      ]
+    },
+    {
+      "id": "w-84cc1914c0104245",
+      "text": "匹",
+      "reading": "ひき",
+      "meanings": [
+        "只",
+        "条（小动物）"
+      ]
+    },
+    {
+      "id": "w-169509331391b90a",
+      "text": "引く",
+      "reading": "ひく",
+      "meanings": [
+        "拉",
+        "查（词典）"
+      ]
+    },
+    {
+      "id": "w-4a780e948484c0bc",
+      "text": "弾く",
+      "reading": "ひく",
+      "meanings": [
+        "弹（乐器）"
+      ]
+    },
+    {
+      "id": "w-a97abe70f2aeb1c3",
+      "text": "低い",
+      "reading": "ひくい",
+      "meanings": [
+        "低",
+        "矮"
+      ]
+    },
+    {
+      "id": "w-6ec3d3471d2ac68b",
+      "text": "飛行機",
+      "reading": "ひこうき",
+      "meanings": [
+        "飞机"
+      ]
+    },
+    {
+      "id": "w-d11cf106829acacb",
+      "text": "左",
+      "reading": "ひだり",
+      "meanings": [
+        "左边"
+      ]
+    },
+    {
+      "id": "w-be230491c3a2d067",
+      "text": "人",
+      "reading": "ひと",
+      "meanings": [
+        "人"
+      ]
+    },
+    {
+      "id": "w-fa42c777e158cda9",
+      "text": "一つ",
+      "reading": "ひとつ",
+      "meanings": [
+        "一个"
+      ]
+    },
+    {
+      "id": "w-563fb5101b900c26",
+      "text": "一月",
+      "reading": "ひとつき",
+      "meanings": [
+        "一个月"
+      ]
+    },
+    {
+      "id": "w-436b3180e9d2d7e8",
+      "text": "一人",
+      "reading": "ひとり",
+      "meanings": [
+        "一个人"
+      ]
+    },
+    {
+      "id": "w-af89b6fe49396f5c",
+      "text": "暇",
+      "reading": "ひま",
+      "meanings": [
+        "空闲"
+      ]
+    },
+    {
+      "id": "w-ac0a5050cf86b839",
+      "text": "百",
+      "reading": "ひゃく",
+      "meanings": [
+        "百（数字100）"
+      ]
+    },
+    {
+      "id": "w-9f294776eede1c20",
+      "text": "病院",
+      "reading": "びょういん",
+      "meanings": [
+        "医院"
+      ]
+    },
+    {
+      "id": "w-795617ec4d49b611",
+      "text": "病気",
+      "reading": "びょうき",
+      "meanings": [
+        "病"
+      ]
+    },
+    {
+      "id": "w-16492598cda0006d",
+      "text": "昼",
+      "reading": "ひる",
+      "meanings": [
+        "中午",
+        "白天"
+      ]
+    },
+    {
+      "id": "w-ebd5acf3ddcdc832",
+      "text": "昼御飯",
+      "reading": "ひるごはん",
+      "meanings": [
+        "午饭"
+      ]
+    },
+    {
+      "id": "w-c971b834ba38de41",
+      "text": "広い",
+      "reading": "ひろい",
+      "meanings": [
+        "宽敞"
+      ]
+    },
+    {
+      "id": "w-a82757223a25fc5c",
+      "text": "フィルム",
+      "reading": "フィルム",
+      "meanings": [
+        "胶卷"
+      ]
+    },
+    {
+      "id": "w-ceb1cabebe264b8c",
+      "text": "封筒",
+      "reading": "ふうとう",
+      "meanings": [
+        "信封"
+      ]
+    },
+    {
+      "id": "w-5cfa17f3078c4d24",
+      "text": "プール",
+      "reading": "プール",
+      "meanings": [
+        "游泳池"
+      ]
+    },
+    {
+      "id": "w-c79aca4a7d4e33f4",
+      "text": "フォーク",
+      "reading": "フォーク",
+      "meanings": [
+        "叉子"
+      ]
+    },
+    {
+      "id": "w-27464aee3dbccfcd",
+      "text": "吹く",
+      "reading": "ふく",
+      "meanings": [
+        "吹",
+        "刮（风）"
+      ]
+    },
+    {
+      "id": "w-31e24abcdbefa0c0",
+      "text": "服",
+      "reading": "ふく",
+      "meanings": [
+        "衣服"
+      ]
+    },
+    {
+      "id": "w-0d4e116d7749414a",
+      "text": "二つ",
+      "reading": "ふたつ",
+      "meanings": [
+        "两个"
+      ]
+    },
+    {
+      "id": "w-df2819b766a1abc4",
+      "text": "豚肉",
+      "reading": "ぶたにく",
+      "meanings": [
+        "猪肉"
+      ]
+    },
+    {
+      "id": "w-682609924f5e411e",
+      "text": "二人",
+      "reading": "ふたり",
+      "meanings": [
+        "两个人"
+      ]
+    },
+    {
+      "id": "w-5a706edd0bf0b27b",
+      "text": "二日",
+      "reading": "ふつか",
+      "meanings": [
+        "每月2号"
+      ]
+    },
+    {
+      "id": "w-cdd49920f3e07717",
+      "text": "太い",
+      "reading": "ふとい",
+      "meanings": [
+        "粗"
+      ]
+    },
+    {
+      "id": "w-8b06fcd5f4cb115f",
+      "text": "冬",
+      "reading": "ふゆ",
+      "meanings": [
+        "冬天"
+      ]
+    },
+    {
+      "id": "w-e4db1832e021eb91",
+      "text": "降る",
+      "reading": "ふる",
+      "meanings": [
+        "下（雨、雪）"
+      ]
+    },
+    {
+      "id": "w-e921357d7e94b2ff",
+      "text": "古い",
+      "reading": "ふるい",
+      "meanings": [
+        "旧"
+      ]
+    },
+    {
+      "id": "w-3990eb80bc6e4661",
+      "text": "風呂",
+      "reading": "ふろ",
+      "meanings": [
+        "洗澡",
+        "浴缸"
+      ]
+    },
+    {
+      "id": "w-9911a6cf759db99c",
+      "text": "分",
+      "reading": "ふん",
+      "meanings": [
+        "……分钟"
+      ]
+    },
+    {
+      "id": "w-63e9390660528894",
+      "text": "文章",
+      "reading": "ぶんしょう",
+      "meanings": [
+        "文章"
+      ]
+    },
+    {
+      "id": "w-bbf4be6caa284e14",
+      "text": "ページ",
+      "reading": "ページ",
+      "meanings": [
+        "页"
+      ]
+    },
+    {
+      "id": "w-e602be035c5469a2",
+      "text": "下手",
+      "reading": "へた",
+      "meanings": [
+        "不擅长",
+        "笨拙"
+      ]
+    },
+    {
+      "id": "w-842d20e8c99fcaa9",
+      "text": "ベッド",
+      "reading": "ベッド",
+      "meanings": [
+        "床"
+      ]
+    },
+    {
+      "id": "w-f921074502b25897",
+      "text": "ペット",
+      "reading": "ペット",
+      "meanings": [
+        "宠物"
+      ]
+    },
+    {
+      "id": "w-2df5b992f2a44399",
+      "text": "部屋",
+      "reading": "へや",
+      "meanings": [
+        "房间"
+      ]
+    },
+    {
+      "id": "w-274844b9077a03da",
+      "text": "辺",
+      "reading": "へん",
+      "meanings": [
+        "一带",
+        "附近"
+      ]
+    },
+    {
+      "id": "w-bf53f7e03c9b2f62",
+      "text": "ペン",
+      "reading": "ペン",
+      "meanings": [
+        "笔"
+      ]
+    },
+    {
+      "id": "w-ca78ddfb1d29dfb5",
+      "text": "勉強",
+      "reading": "べんきょう",
+      "meanings": [
+        "学习"
+      ]
+    },
+    {
+      "id": "w-7414686d77d0e7f4",
+      "text": "便利",
+      "reading": "べんり",
+      "meanings": [
+        "方便"
+      ]
+    },
+    {
+      "id": "w-87354010c7f6fe12",
+      "text": "方",
+      "reading": "ほう",
+      "meanings": [
+        "方面",
+        "（比较）……一方"
+      ]
+    },
+    {
+      "id": "w-6776bb5af6222d7e",
+      "text": "帽子",
+      "reading": "ぼうし",
+      "meanings": [
+        "帽子"
+      ]
+    },
+    {
+      "id": "w-6ce045f4028a63b5",
+      "text": "ボールペン",
+      "reading": "ボールペン",
+      "meanings": [
+        "圆珠笔"
+      ]
+    },
+    {
+      "id": "w-080908d369dceefb",
+      "text": "他",
+      "reading": "ほか",
+      "meanings": [
+        "别的",
+        "其他"
+      ]
+    },
+    {
+      "id": "w-6224f78b2eff9c9b",
+      "text": "ポケット",
+      "reading": "ポケット",
+      "meanings": [
+        "口袋"
+      ]
+    },
+    {
+      "id": "w-0cbb138b2f8bbc16",
+      "text": "欲しい",
+      "reading": "ほしい",
+      "meanings": [
+        "想要"
+      ]
+    },
+    {
+      "id": "w-080a691c55ecf473",
+      "text": "ポスト",
+      "reading": "ポスト",
+      "meanings": [
+        "邮筒",
+        "职位"
+      ]
+    },
+    {
+      "id": "w-a44d8d9c694884f9",
+      "text": "細い",
+      "reading": "ほそい",
+      "meanings": [
+        "细"
+      ]
+    },
+    {
+      "id": "w-f975f47c4941b1a1",
+      "text": "ボタン",
+      "reading": "ボタン",
+      "meanings": [
+        "扣子",
+        "按钮"
+      ]
+    },
+    {
+      "id": "w-83716af44b41886b",
+      "text": "ホテル",
+      "reading": "ホテル",
+      "meanings": [
+        "酒店"
+      ]
+    },
+    {
+      "id": "w-67394519b9a64d2d",
+      "text": "本",
+      "reading": "ほん",
+      "meanings": [
+        "书"
+      ]
+    },
+    {
+      "id": "w-01222bca88253cdc",
+      "text": "本棚",
+      "reading": "ほんだな",
+      "meanings": [
+        "书架"
+      ]
+    },
+    {
+      "id": "w-227a91431f7b9500",
+      "text": "本当",
+      "reading": "ほんとう",
+      "meanings": [
+        "真相"
+      ]
+    },
+    {
+      "id": "w-431b469a87641415",
+      "text": "枚",
+      "reading": "まい",
+      "meanings": [
+        "张",
+        "件（薄平物）"
+      ]
+    },
+    {
+      "id": "w-196b04df9be840fe",
+      "text": "毎朝",
+      "reading": "まいあさ",
+      "meanings": [
+        "每天早上"
+      ]
+    },
+    {
+      "id": "w-89c8a6660c7052c6",
+      "text": "毎月",
+      "reading": "まいげつ",
+      "meanings": [
+        "每月"
+      ]
+    },
+    {
+      "id": "w-caf76608b5a80956",
+      "text": "毎週",
+      "reading": "まいしゅう",
+      "meanings": [
+        "每周"
+      ]
+    },
+    {
+      "id": "w-b9383b55d2e8aa1d",
+      "text": "毎月",
+      "reading": "まいつき",
+      "meanings": [
+        "每月"
+      ]
+    },
+    {
+      "id": "w-6904f5032710b9e9",
+      "text": "毎年",
+      "reading": "まいとし",
+      "meanings": [
+        "每年"
+      ]
+    },
+    {
+      "id": "w-1d65ee088e664ed7",
+      "text": "毎日",
+      "reading": "まいにち",
+      "meanings": [
+        "每天"
+      ]
+    },
+    {
+      "id": "w-93d2fc9212a6c709",
+      "text": "毎年",
+      "reading": "まいねん",
+      "meanings": [
+        "每年"
+      ]
+    },
+    {
+      "id": "w-9a32367723b8b99c",
+      "text": "毎晩",
+      "reading": "まいばん",
+      "meanings": [
+        "每天晚上"
+      ]
+    },
+    {
+      "id": "w-d6a982b162e96a36",
+      "text": "前",
+      "reading": "まえ",
+      "meanings": [
+        "前面",
+        "以前"
+      ]
+    },
+    {
+      "id": "w-77d56faa3b968979",
+      "text": "曲がる",
+      "reading": "まがる",
+      "meanings": [
+        "拐弯",
+        "弯曲"
+      ]
+    },
+    {
+      "id": "w-9e9553ec835590fa",
+      "text": "曲る",
+      "reading": "まがる",
+      "meanings": [
+        "拐弯",
+        "弯曲"
+      ]
+    },
+    {
+      "id": "w-655c6540829c788d",
+      "text": "まずい",
+      "reading": "まずい",
+      "meanings": [
+        "难吃",
+        "不妙"
+      ]
+    },
+    {
+      "id": "w-1f430f91a38c0059",
+      "text": "また",
+      "reading": "また",
+      "meanings": [
+        "又",
+        "再"
+      ]
+    },
+    {
+      "id": "w-9b2be241f7e4f64b",
+      "text": "まだ",
+      "reading": "まだ",
+      "meanings": [
+        "还",
+        "尚未"
+      ]
+    },
+    {
+      "id": "w-2f330be8969784f8",
+      "text": "町",
+      "reading": "まち",
+      "meanings": [
+        "城镇",
+        "街区"
+      ]
+    },
+    {
+      "id": "w-a018040455d51c42",
+      "text": "待つ",
+      "reading": "まつ",
+      "meanings": [
+        "等"
+      ]
+    },
+    {
+      "id": "w-f418b416a54199e7",
+      "text": "まっすぐ",
+      "reading": "まっすぐ",
+      "meanings": [
+        "笔直",
+        "一直"
+      ]
+    },
+    {
+      "id": "w-56839106f0392e32",
+      "text": "マッチ",
+      "reading": "マッチ",
+      "meanings": [
+        "火柴"
+      ]
+    },
+    {
+      "id": "w-608127a3d2db658c",
+      "text": "窓",
+      "reading": "まど",
+      "meanings": [
+        "窗户"
+      ]
+    },
+    {
+      "id": "w-c6aa1fff2fbec593",
+      "text": "円い",
+      "reading": "まるい",
+      "meanings": [
+        "圆"
+      ]
+    },
+    {
+      "id": "w-e899d78bf07fb953",
+      "text": "丸い",
+      "reading": "まるい",
+      "meanings": [
+        "圆"
+      ]
+    },
+    {
+      "id": "w-a7f2d79bb1a70f42",
+      "text": "万",
+      "reading": "まん",
+      "meanings": [
+        "万（数字10000）"
+      ]
+    },
+    {
+      "id": "w-179256b7091c5835",
+      "text": "万年筆",
+      "reading": "まんねんひつ",
+      "meanings": [
+        "钢笔"
+      ]
+    },
+    {
+      "id": "w-61b493e62023214f",
+      "text": "磨く",
+      "reading": "みがく",
+      "meanings": [
+        "刷（牙）",
+        "擦亮"
+      ]
+    },
+    {
+      "id": "w-4a605f20d45701e0",
+      "text": "右",
+      "reading": "みぎ",
+      "meanings": [
+        "右边"
+      ]
+    },
+    {
+      "id": "w-bf7558f0ff227f47",
+      "text": "短い",
+      "reading": "みじかい",
+      "meanings": [
+        "短的"
+      ]
+    },
+    {
+      "id": "w-687f43fc9755ee4c",
+      "text": "水",
+      "reading": "みず",
+      "meanings": [
+        "水"
+      ]
+    },
+    {
+      "id": "w-58139b5f6ef90e7f",
+      "text": "店",
+      "reading": "みせ",
+      "meanings": [
+        "商店"
+      ]
+    },
+    {
+      "id": "w-1ce3985bbef9b771",
+      "text": "見せる",
+      "reading": "みせる",
+      "meanings": [
+        "给……看"
+      ]
+    },
+    {
+      "id": "w-a03101d8e22c2d8a",
+      "text": "道",
+      "reading": "みち",
+      "meanings": [
+        "路"
+      ]
+    },
+    {
+      "id": "w-c3a9d9efaf48a2d3",
+      "text": "三日",
+      "reading": "みっか",
+      "meanings": [
+        "三号",
+        "三天"
+      ]
+    },
+    {
+      "id": "w-073b0316974e7e23",
+      "text": "三つ",
+      "reading": "みっつ",
+      "meanings": [
+        "三个"
+      ]
+    },
+    {
+      "id": "w-5e2ab6e122b82e7f",
+      "text": "緑",
+      "reading": "みどり",
+      "meanings": [
+        "绿色"
+      ]
+    },
+    {
+      "id": "w-1aac2aa72f1aec07",
+      "text": "皆さん",
+      "reading": "みなさん",
+      "meanings": [
+        "大家"
+      ]
+    },
+    {
+      "id": "w-cb56a5f1d7cd1319",
+      "text": "南",
+      "reading": "みなみ",
+      "meanings": [
+        "南"
+      ]
+    },
+    {
+      "id": "w-702245360282c130",
+      "text": "耳",
+      "reading": "みみ",
+      "meanings": [
+        "耳朵"
+      ]
+    },
+    {
+      "id": "w-7dae88bb08f28ffc",
+      "text": "観る",
+      "reading": "みる",
+      "meanings": [
+        "看",
+        "观看"
+      ]
+    },
+    {
+      "id": "w-f284ac068ef96cbf",
+      "text": "見る",
+      "reading": "みる",
+      "meanings": [
+        "看"
+      ]
+    },
+    {
+      "id": "w-595e7bcdbb6e782d",
+      "text": "みんな",
+      "reading": "みんな",
+      "meanings": [
+        "大家"
+      ]
+    },
+    {
+      "id": "w-2f0b7ad01edb2a74",
+      "text": "六日",
+      "reading": "むいか",
+      "meanings": [
+        "六号",
+        "六天"
+      ]
+    },
+    {
+      "id": "w-5d03e4a932a4ede6",
+      "text": "向こう",
+      "reading": "むこう",
+      "meanings": [
+        "对面",
+        "那边"
+      ]
+    },
+    {
+      "id": "w-a7add266bc2d834c",
+      "text": "難しい",
+      "reading": "むずかしい",
+      "meanings": [
+        "难"
+      ]
+    },
+    {
+      "id": "w-2532437d0fb545a0",
+      "text": "六つ",
+      "reading": "むっつ",
+      "meanings": [
+        "六个"
+      ]
+    },
+    {
+      "id": "w-de2d9b236f392763",
+      "text": "村",
+      "reading": "むら",
+      "meanings": [
+        "村子"
+      ]
+    },
+    {
+      "id": "w-15470cc2848cc291",
+      "text": "目",
+      "reading": "め",
+      "meanings": [
+        "眼睛"
+      ]
+    },
+    {
+      "id": "w-a508be5386e78cb9",
+      "text": "メートル",
+      "reading": "メートル",
+      "meanings": [
+        "米（长度单位）"
+      ]
+    },
+    {
+      "id": "w-a72809ef45c97b77",
+      "text": "めがね",
+      "reading": "めがね",
+      "meanings": [
+        "眼镜"
+      ]
+    },
+    {
+      "id": "w-dc28d9301332c619",
+      "text": "もう",
+      "reading": "もう",
+      "meanings": [
+        "已经",
+        "再"
+      ]
+    },
+    {
+      "id": "w-219ce6574cd6ed9d",
+      "text": "もう一度",
+      "reading": "もういちど",
+      "meanings": [
+        "再一次"
+      ]
+    },
+    {
+      "id": "w-d61e28061090b64c",
+      "text": "木曜日",
+      "reading": "もくようび",
+      "meanings": [
+        "星期四"
+      ]
+    },
+    {
+      "id": "w-f6822f4b852882af",
+      "text": "もしもし",
+      "reading": "もしもし",
+      "meanings": [
+        "喂（打电话）"
+      ]
+    },
+    {
+      "id": "w-2932d902a0de5f56",
+      "text": "持つ",
+      "reading": "もつ",
+      "meanings": [
+        "拿",
+        "持有"
+      ]
+    },
+    {
+      "id": "w-31e9d35a4790f50d",
+      "text": "もっと",
+      "reading": "もっと",
+      "meanings": [
+        "更"
+      ]
+    },
+    {
+      "id": "w-371959105d086fc4",
+      "text": "物",
+      "reading": "もの",
+      "meanings": [
+        "东西"
+      ]
+    },
+    {
+      "id": "w-aee5b9eab214dfd6",
+      "text": "門",
+      "reading": "もん",
+      "meanings": [
+        "大门",
+        "门"
+      ]
+    },
+    {
+      "id": "w-fa0b6028244280d5",
+      "text": "問題",
+      "reading": "もんだい",
+      "meanings": [
+        "问题",
+        "题目"
+      ]
+    },
+    {
+      "id": "w-528ff18b3806f334",
+      "text": "八百屋",
+      "reading": "やおや",
+      "meanings": [
+        "蔬菜水果店"
+      ]
+    },
+    {
+      "id": "w-578f7eaa0bd7b8ab",
+      "text": "野菜",
+      "reading": "やさい",
+      "meanings": [
+        "蔬菜"
+      ]
+    },
+    {
+      "id": "w-e0130c2823fc30e9",
+      "text": "やさしい",
+      "reading": "やさしい",
+      "meanings": [
+        "容易",
+        "简单"
+      ]
+    },
+    {
+      "id": "w-6d7e795b7c5da256",
+      "text": "安い",
+      "reading": "やすい",
+      "meanings": [
+        "便宜"
+      ]
+    },
+    {
+      "id": "w-20fada4edd65d696",
+      "text": "休み",
+      "reading": "やすみ",
+      "meanings": [
+        "休息",
+        "假期"
+      ]
+    },
+    {
+      "id": "w-f02c8c360a0ec387",
+      "text": "休む",
+      "reading": "やすむ",
+      "meanings": [
+        "休息",
+        "请假"
+      ]
+    },
+    {
+      "id": "w-b042f6ace5d7bebd",
+      "text": "八つ",
+      "reading": "やっつ",
+      "meanings": [
+        "八个"
+      ]
+    },
+    {
+      "id": "w-43b1722f9c56d942",
+      "text": "山",
+      "reading": "やま",
+      "meanings": [
+        "山"
+      ]
+    },
+    {
+      "id": "w-bd596e102ceaefaa",
+      "text": "やる",
+      "reading": "やる",
+      "meanings": [
+        "做",
+        "干"
+      ]
+    },
+    {
+      "id": "w-65fb42d54fa2f4b6",
+      "text": "夕方",
+      "reading": "ゆうがた",
+      "meanings": [
+        "傍晚"
+      ]
+    },
+    {
+      "id": "w-4fe7fd780f84be1d",
+      "text": "夕飯",
+      "reading": "ゆうはん",
+      "meanings": [
+        "晚饭"
+      ]
+    },
+    {
+      "id": "w-49fce5e9882b94a2",
+      "text": "郵便局",
+      "reading": "ゆうびんきょく",
+      "meanings": [
+        "邮局"
+      ]
+    },
+    {
+      "id": "w-0f9fac3623e07cc4",
+      "text": "昨夜",
+      "reading": "ゆうべ",
+      "meanings": [
+        "昨晚"
+      ]
+    },
+    {
+      "id": "w-ba75ebefef8bd485",
+      "text": "有名",
+      "reading": "ゆうめい",
+      "meanings": [
+        "有名"
+      ]
+    },
+    {
+      "id": "w-49160c77635d50e9",
+      "text": "雪",
+      "reading": "ゆき",
+      "meanings": [
+        "雪"
+      ]
+    },
+    {
+      "id": "w-e2f1210dc4c49822",
+      "text": "行く",
+      "reading": "ゆく",
+      "meanings": [
+        "去"
+      ]
+    },
+    {
+      "id": "w-ec6d93d1c047d453",
+      "text": "ゆっくり",
+      "reading": "ゆっくり",
+      "meanings": [
+        "慢慢地"
+      ]
+    },
+    {
+      "id": "w-072296ed579c2321",
+      "text": "良い",
+      "reading": "よい",
+      "meanings": [
+        "好"
+      ]
+    },
+    {
+      "id": "w-f09c3893da8e9299",
+      "text": "八日",
+      "reading": "ようか",
+      "meanings": [
+        "八号",
+        "八天"
+      ]
+    },
+    {
+      "id": "w-323bee8f498c862c",
+      "text": "洋服",
+      "reading": "ようふく",
+      "meanings": [
+        "西服",
+        "西式服装"
+      ]
+    },
+    {
+      "id": "w-0319e49a8980df1f",
+      "text": "よく",
+      "reading": "よく",
+      "meanings": [
+        "经常",
+        "好好地"
+      ]
+    },
+    {
+      "id": "w-1972f27507d0153c",
+      "text": "横",
+      "reading": "よこ",
+      "meanings": [
+        "旁边",
+        "横"
+      ]
+    },
+    {
+      "id": "w-03cfbd559af62770",
+      "text": "四日",
+      "reading": "よっか",
+      "meanings": [
+        "四号",
+        "四天"
+      ]
+    },
+    {
+      "id": "w-5a2e7b303043f123",
+      "text": "四つ",
+      "reading": "よっつ",
+      "meanings": [
+        "四个"
+      ]
+    },
+    {
+      "id": "w-6a45432281d079a9",
+      "text": "呼ぶ",
+      "reading": "よぶ",
+      "meanings": [
+        "叫",
+        "邀请"
+      ]
+    },
+    {
+      "id": "w-92d3e4e1bcc011b8",
+      "text": "読む",
+      "reading": "よむ",
+      "meanings": [
+        "读"
+      ]
+    },
+    {
+      "id": "w-8e1fb52c857fb1be",
+      "text": "より",
+      "reading": "より",
+      "meanings": [
+        "比",
+        "从"
+      ]
+    },
+    {
+      "id": "w-9e654e3def139ff7",
+      "text": "夜",
+      "reading": "よる",
+      "meanings": [
+        "晚上"
+      ]
+    },
+    {
+      "id": "w-6bbfc35032edfbd4",
+      "text": "弱い",
+      "reading": "よわい",
+      "meanings": [
+        "弱"
+      ]
+    },
+    {
+      "id": "w-46b3c8551d6b8a21",
+      "text": "四",
+      "reading": "よん",
+      "meanings": [
+        "四（数字4）"
+      ]
+    },
+    {
+      "id": "w-47b50e1a3ccf54e1",
+      "text": "来月",
+      "reading": "らいげつ",
+      "meanings": [
+        "下个月"
+      ]
+    },
+    {
+      "id": "w-339a34f2fba23141",
+      "text": "来週",
+      "reading": "らいしゅう",
+      "meanings": [
+        "下周"
+      ]
+    },
+    {
+      "id": "w-49a9717818232beb",
+      "text": "来年",
+      "reading": "らいねん",
+      "meanings": [
+        "明年"
+      ]
+    },
+    {
+      "id": "w-e857dfb75624e02a",
+      "text": "ラジオ",
+      "reading": "ラジオ",
+      "meanings": [
+        "收音机"
+      ]
+    },
+    {
+      "id": "w-bd18522d24dd61df",
+      "text": "ラジオカセット",
+      "reading": "ラジオカセット",
+      "meanings": [
+        "收录机"
+      ]
+    },
+    {
+      "id": "w-dbc53e2cef38ffa1",
+      "text": "ラジカセ",
+      "reading": "ラジカセ",
+      "meanings": [
+        "收录机"
+      ]
+    },
+    {
+      "id": "w-92b2e39ca361923c",
+      "text": "立派",
+      "reading": "りっぱ",
+      "meanings": [
+        "壮丽"
+      ]
+    },
+    {
+      "id": "w-03e378946f7b3c78",
+      "text": "留学生",
+      "reading": "りゅうがくせい",
+      "meanings": [
+        "留学生"
+      ]
+    },
+    {
+      "id": "w-bd071653ecf16a83",
+      "text": "両親",
+      "reading": "りょうしん",
+      "meanings": [
+        "父母"
+      ]
+    },
+    {
+      "id": "w-f4a68016368dbfce",
+      "text": "料理",
+      "reading": "りょうり",
+      "meanings": [
+        "料理",
+        "做菜"
+      ]
+    },
+    {
+      "id": "w-012b48336bd7e91a",
+      "text": "旅行",
+      "reading": "りょこう",
+      "meanings": [
+        "旅行"
+      ]
+    },
+    {
+      "id": "w-ac332ef41e125f17",
+      "text": "零",
+      "reading": "れい",
+      "meanings": [
+        "零（数字0）"
+      ]
+    },
+    {
+      "id": "w-338228095ec6a799",
+      "text": "冷蔵庫",
+      "reading": "れいぞうこ",
+      "meanings": [
+        "冰箱"
+      ]
+    },
+    {
+      "id": "w-9da284269768e61a",
+      "text": "レコード",
+      "reading": "レコード",
+      "meanings": [
+        "唱片",
+        "记录"
+      ]
+    },
+    {
+      "id": "w-e467ded379678353",
+      "text": "レストラン",
+      "reading": "レストラン",
+      "meanings": [
+        "餐厅"
+      ]
+    },
+    {
+      "id": "w-a335846b7493aafb",
+      "text": "練習",
+      "reading": "れんしゅう",
+      "meanings": [
+        "练习"
+      ]
+    },
+    {
+      "id": "w-fcc0d7d2ef0adca1",
+      "text": "廊下",
+      "reading": "ろうか",
+      "meanings": [
+        "走廊"
+      ]
+    },
+    {
+      "id": "w-52290e7a72ae85df",
+      "text": "六",
+      "reading": "ろく",
+      "meanings": [
+        "六（数字6）"
+      ]
+    },
+    {
+      "id": "w-4bec13dafe161825",
+      "text": "ワイシャツ",
+      "reading": "ワイシャツ",
+      "meanings": [
+        "衬衫（正装）"
+      ]
+    },
+    {
+      "id": "w-2d8b98ca82932915",
+      "text": "若い",
+      "reading": "わかい",
+      "meanings": [
+        "年轻"
+      ]
+    },
+    {
+      "id": "w-06a599fb6d97db2c",
+      "text": "わかる",
+      "reading": "わかる",
+      "meanings": [
+        "理解"
+      ]
+    },
+    {
+      "id": "w-c6ffaabbb25c5259",
+      "text": "忘れる",
+      "reading": "わすれる",
+      "meanings": [
+        "忘记"
+      ]
+    },
+    {
+      "id": "w-b0699ec95a18c700",
+      "text": "私",
+      "reading": "わたくし",
+      "meanings": [
+        "我（郑重）"
+      ]
+    },
+    {
+      "id": "w-ee9858f34334e5c3",
+      "text": "私",
+      "reading": "わたし",
+      "meanings": [
+        "我"
+      ]
+    },
+    {
+      "id": "w-ecd2470b44b121bf",
+      "text": "渡す",
+      "reading": "わたす",
+      "meanings": [
+        "交给",
+        "递"
+      ]
+    },
+    {
+      "id": "w-dae9a13afd3a5924",
+      "text": "渡る",
+      "reading": "わたる",
+      "meanings": [
+        "过",
+        "渡过"
+      ]
+    },
+    {
+      "id": "w-39ff887b28aa8346",
+      "text": "悪い",
+      "reading": "わるい",
+      "meanings": [
+        "坏",
+        "不好"
+      ]
+    }
+  ]
+}

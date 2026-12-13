@@ -1,10 +1,12 @@
 module.exports = function initialState() {
   const state = structuredClone(require("./initial-state.json"));
-  const additions = require("../../src/books.json").filter((book) =>
-    ["JapaneseHiragana_Basic", "JapaneseKatakana_Basic"].includes(book.id),
-  );
-  state.books.push(...additions);
-  state.addedBuiltinBooks = additions.map((book) => book.id);
+  const catalog = require("../../src/books.json");
+  const counts = new Map(state.books.map((b) => [b.id, b.learned]));
+  state.books = catalog.map((b) => ({
+    ...b,
+    learned: Math.min(b.total, counts.get(b.id) ?? 0),
+  }));
+  state.addedBuiltinBooks = catalog.map((b) => b.id);
   state.records.forEach((record, i) => {
     const date = new Date();
     date.setDate(date.getDate() - (i % 7));

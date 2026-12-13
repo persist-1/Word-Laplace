@@ -25,6 +25,7 @@ import { markMastered } from "./state/tasks";
 import { addWord, editWord, deleteBook, deleteWord } from "./state/catalog";
 import WordFilterControl from "./WordFilters";
 import { defaultWordFilters, matchesWord } from "./word-filtering";
+import { editedWord } from "./vocabulary/schema";
 import { Cover } from "./BookCover";
 import { learnedCount } from "./state/catalog";
 export function BookDialog({
@@ -108,9 +109,26 @@ export function BookDialog({
     s.session?.group?.members.some((b) => b.id === current.id)
       ? "当前分组任务将中止并保存记录。"
       : "";
+  const script = current.type === "script";
+  const reading =
+    script ||
+    current.language === "ja" ||
+    current.language === "ko" ||
+    current.hasReadings ||
+    editing?.reading !== undefined;
   function saveWord(w: Word) {
-    if (!w.text.trim() || !w.meaning.trim()) {
+    if (!w.text.trim() || (!script && !w.meaning.trim())) {
       setError("请填写词汇和释义");
+      return;
+    }
+    try {
+      w = editedWord(
+        w,
+        current.language ?? "en",
+        script ? "script" : "vocabulary",
+      );
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "请检查词条内容");
       return;
     }
     if (adding) {
@@ -209,24 +227,29 @@ export function BookDialog({
               />
             </label>
             <label>
-              音标
+              {reading ? "读音" : "音标"}
               <input
-                value={editing.phone}
+                value={reading ? (editing.reading ?? "") : editing.phone}
                 onChange={(e) =>
-                  setEditing({ ...editing, phone: e.target.value })
+                  setEditing({
+                    ...editing,
+                    [reading ? "reading" : "phone"]: e.target.value,
+                  })
                 }
               />
             </label>
-            <label className="wide-field">
-              中文释义
-              <textarea
-                rows={2}
-                value={editing.meaning}
-                onChange={(e) =>
-                  setEditing({ ...editing, meaning: e.target.value })
-                }
-              />
-            </label>
+            {!script && (
+              <label className="wide-field">
+                中文释义
+                <textarea
+                  rows={2}
+                  value={editing.meaning}
+                  onChange={(e) =>
+                    setEditing({ ...editing, meaning: e.target.value })
+                  }
+                />
+              </label>
+            )}
             {error ? <p className="inline-error">{error}</p> : null}
             <div className="editor-actions">
               <button
@@ -248,7 +271,11 @@ export function BookDialog({
                 <Icon name="search" />
                 <input
                   aria-label="搜索单词"
-                  placeholder="搜索词汇或释义"
+                  placeholder={
+                    current.language === "ja"
+                      ? "搜索词汇、读音或释义"
+                      : "搜索词汇或释义"
+                  }
                   value={query}
                   onChange={(e) => {
                     setQuery(e.target.value);
@@ -294,8 +321,9 @@ export function BookDialog({
                 <table>
                   <thead>
                     <tr>
-                      <th>词汇</th>
-                      <th>中文释义</th>
+                      <th>{script ? "文字" : "词汇"}</th>
+                      {reading && !script && <th>读音</th>}
+                      <th>{script ? "读音" : "中文释义"}</th>
                       <th>操作</th>
                     </tr>
                   </thead>
@@ -324,7 +352,7 @@ export function BookDialog({
                                   w.text
                                 )}
                               </strong>
-                              <small>{w.phone}</small>
+                              {!reading && w.phone && <small>{w.phone}</small>}
                               {learned || s.progress[w.id]?.mastered ? (
                                 <span className="word-status">
                                   {learned ? (
@@ -344,6 +372,13 @@ export function BookDialog({
                                 </span>
                               ) : null}
                             </td>
+                            {reading && !script && (
+                              <td lang={w.language}>
+                                {w.reading === w.text
+                                  ? "—"
+                                  : (w.reading ?? "—")}
+                              </td>
+                            )}
                             <td>{w.meaning}</td>
                             <td>
                               <div className="row-actions">

@@ -90,27 +90,26 @@ test("两种格式的韩文词库均可参与同语种筛选", () => {
     );
   }
 });
-test("兼容有效项目词表，源文件中的空释义或无效释义仍须拒绝", () => {
+test("内置源文件和导入共用 v2 解析，稳定 ID 与词条数一致", () => {
   const source = path.resolve(import.meta.dirname, "../words-list");
-  const invalid: Record<string, number> = {
-    "Daliy_Words.json": 2641,
-    "IELTS_Listen_Basic.json": 1104,
-    "JapVocabList.N1_zh.json": 2511,
-  };
-  for (const lang of ["en", "jp"])
+  for (const lang of ["en", "ja"])
     for (const name of fs
       .readdirSync(path.join(source, lang))
-      .filter((name) => name.endsWith(".json"))) {
-      const raw = fs.readFileSync(path.join(source, lang, name), "utf8");
-      if (invalid[name]) {
-        assert.throws(
-          () => parseWordbook(name, raw),
-          new RegExp(`第 ${invalid[name]} 条.*trans`),
-        );
-        continue;
-      }
+      .filter((n) => n.endsWith(".json"))) {
+      const raw = fs.readFileSync(path.join(source, lang, name), "utf8"),
+        book = JSON.parse(raw);
       const result = parseWordbook(name, raw);
-      assert.equal(result.words.length, JSON.parse(raw).length, name);
-      assert.equal(result.lang, lang === "en" ? "英语" : "日语", name);
+      assert.equal(result.language, lang);
+      assert.equal(result.words.length, book.entries.length);
+      const runtime = JSON.parse(
+        fs.readFileSync(
+          path.resolve(import.meta.dirname, "../public/data", name),
+          "utf8",
+        ),
+      );
+      assert.deepEqual(
+        runtime,
+        result.words.map((w) => ({ ...w, id: book.id + ":" + w.id })),
+      );
     }
 });

@@ -1,3 +1,10 @@
+import {
+  clue,
+  overlap,
+  supportsDirection,
+  spellingInput,
+  spellingTarget,
+} from "./vocabulary/language.ts";
 import type { Word, Question, Direction, Session } from "./model.ts";
 const segmenter = new Intl.Segmenter(undefined, { granularity: "grapheme" });
 export function characters(text: string) {
@@ -44,27 +51,42 @@ export function shuffle<T>(items: readonly T[], random = Math.random): T[] {
 const choiceKey = (value: string) =>
   value.normalize("NFKC").replace(/\s+/g, " ").trim().toLowerCase();
 const recentChoiceLimit = 24;
+export function acceptsSpelling(word: Word, choice: string) {
+  const answers =
+    word.language === "ja" && word.type !== "script"
+      ? [spellingTarget(word), ...(word.otherReadings ?? [])]
+      : [word.text, ...(word.alternatives ?? [])];
+  return answers.some((answer) =>
+    spellingMatches(spellingInput(word, choice), spellingInput(word, answer)),
+  );
+}
+type ChoiceDirection = Exclude<Direction, "spelling">;
+function candidatesFor(words: Word[], direction: ChoiceDirection) {
+  return words
+    .filter((w) => supportsDirection(w, direction))
+    .map((word) => {
+      const { prompt, answer } = clue(word, direction);
+      return {
+        word,
+        lang: word.lang,
+        prompt: choiceKey(prompt),
+        label: answer,
+        key: choiceKey(answer),
+      };
+    });
+}
 export type ChoicePool = Record<
-  Exclude<Direction, "spelling">,
-  { prompt: string; label: string; key: string; lang?: string }[]
+  ChoiceDirection,
+  ReturnType<typeof candidatesFor>
 >;
 export function buildChoicePool(words: Word[]): ChoicePool {
   return {
-    foreign: words.map((w) => ({
-      lang: w.lang,
-      prompt: choiceKey(w.text),
-      label: w.meaning,
-      key: choiceKey(w.meaning),
-    })),
-    chinese: words.map((w) => ({
-      lang: w.lang,
-      prompt: choiceKey(w.meaning),
-      label: w.text,
-      key: choiceKey(w.text),
-    })),
+    foreign: candidatesFor(words, "foreign"),
+    chinese: candidatesFor(words, "chinese"),
+    reading: candidatesFor(words, "reading"),
+    written: candidatesFor(words, "written"),
   };
 }
-
 export function choicesFor(
   q: Question,
   pool: ChoicePool,
@@ -72,11 +94,13 @@ export function choicesFor(
   random = Math.random,
 ): string[] {
   if (q.direction === "spelling") return [];
-  const foreign = q.direction === "foreign";
-  const right = foreign ? q.word.meaning : q.word.text;
-  const prompt = choiceKey(foreign ? q.word.text : q.word.meaning);
+  const question = clue(q.word, q.direction);
+  const right = question.answer,
+    prompt = choiceKey(question.prompt);
   const lang = q.word.lang;
-  const all = pool[q.direction];
+  const all = pool[q.direction].filter(
+    (c) => (c.word.type === "script") === (q.word.type === "script"),
+  );
   const candidates = lang
     ? [
         ...all.filter((c) => c.lang === lang),
@@ -85,21 +109,33 @@ export function choicesFor(
     : all;
   // Another entry for the same prompt can have a valid alternative answer.
   const used = new Set(["", choiceKey(right)]);
-  for (const candidate of candidates)
-    if (candidate.prompt === prompt) used.add(candidate.key);
+  if (q.direction === "chinese" || q.direction === "written")
+    for (const alt of q.word.alternatives ?? []) used.add(choiceKey(alt));
+  for (const c of candidates) {
+    if (
+      c.prompt === prompt ||
+      ((q.direction === "foreign" || q.direction === "chinese") &&
+        overlap(q.word, c.word))
+    )
+      used.add(c.key);
+  }
   const lastSeen = new Map<string, number>();
   history.forEach((offer, i) =>
     offer.forEach((key) => lastSeen.set(key, i + 1)),
   );
   const buckets = Array.from(
-    { length: (history.length + 1) * (lang ? 2 : 1) },
+    { length: (history.length + 1) * (lang ? 2 : 1) * 3 },
     () => [] as string[],
   );
-  for (const { key, label, lang: candidateLang } of candidates) {
+  for (const { key, label, word, lang: candidateLang } of candidates) {
     if (used.has(key)) continue;
     used.add(key);
     const offset = lang && candidateLang !== lang ? history.length + 1 : 0;
-    buckets[offset + (lastSeen.get(key) ?? 0)].push(label);
+    // Recency and language come first. Prefer plausible alternatives within a bucket.
+    const samePos = q.word.pos?.some((pos) => word.pos?.includes(pos));
+    const similarLength = Math.abs(right.length - label.length) <= 1;
+    const rank = (offset + (lastSeen.get(key) ?? 0)) * 3;
+    buckets[rank + (samePos ? 0 : similarLength ? 1 : 2)].push(label);
   }
   const choices = [right];
   // Prefer unseen options; when a small pool runs out, reuse the oldest first.
