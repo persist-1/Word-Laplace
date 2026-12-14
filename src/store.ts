@@ -11,7 +11,7 @@ import { defaults, normalize, type State } from "./state/snapshot";
 import { settleActive } from "./state/tasks";
 import { usable } from "./state/catalog";
 import { createSaveQueue } from "./state/saves";
-const KEY = "word-lapace-state-v1";
+const KEY = "word-laplace-state-v1";
 let state = defaults;
 let saveFailed = false;
 const listeners = new Set<() => void>();
@@ -200,7 +200,7 @@ export function openMini() {
   else
     window.open(
       `${location.pathname}#mini`,
-      "word-lapace-mini",
+      "word-laplace-mini",
       "width=560,height=240",
     );
 }

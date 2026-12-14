@@ -1,8 +1,8 @@
-# word-lapace
+# word-laplace
 
 桌面单词学习、复习与测试应用。主窗口管理词库、记录和设置，小窗口用于随时学习。
 
-双击 **启动应用.cmd** 从项目运行；发行 ZIP 解压后，双击 `word-lapace.exe` 即可使用，无需安装 Node.js。
+双击 **启动应用.cmd** 从项目运行；发行 ZIP 解压后，双击 `word-laplace.exe` 即可使用，无需安装 Node.js。
 
 ## 一键打包
 

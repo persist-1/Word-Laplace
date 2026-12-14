@@ -178,10 +178,10 @@ export default function App() {
         <header className="titlebar">
           <div className="title-brand">
             <span className="brand-mark">W.</span>
-            <span>word-lapace</span>
+            <span>word-laplace</span>
             <IconButton
               name="info"
-              label="关于 word-lapace"
+              label="关于 word-laplace"
               onClick={() => setModal("about")}
             />
           </div>
@@ -354,10 +354,10 @@ export default function App() {
         />
       ) : null}
       {modal === "about" ? (
-        <Modal title="关于 word-lapace" onClose={() => setModal(null)}>
+        <Modal title="关于 word-laplace" onClose={() => setModal(null)}>
           <div className="modal-body about-body">
             <span className="large-mark">W.</span>
-            <h3>word-lapace</h3>
+            <h3>word-laplace</h3>
             <p>利用零碎时间学习、复习和测试单词。</p>
             <details className="disclosure">
               <summary>版本与数据</summary>

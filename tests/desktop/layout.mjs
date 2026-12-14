@@ -82,7 +82,7 @@ async function header() {
       .getByRole("combobox", { name: "当前词库", exact: true })
       .boundingBox();
   assert.ok(actions.x + actions.width <= select.x);
-  const info = title.getByRole("button", { name: "关于 word-lapace", exact: true });
+  const info = title.getByRole("button", { name: "关于 word-laplace", exact: true });
   assert.equal((await info.textContent()).trim(), "");
   assert.equal(
     await info.evaluate((el) => getComputedStyle(el).webkitAppRegion),
@@ -99,7 +99,7 @@ async function header() {
   assert.equal(
     await page
       .locator(".sidebar")
-      .getByRole("button", { name: "关于 word-lapace", exact: true })
+      .getByRole("button", { name: "关于 word-laplace", exact: true })
       .count(),
     0,
   );
@@ -134,12 +134,12 @@ try {
   await bold(page.locator(".book-progress span .stat-number"));
   await bold(page.locator(".pagination > span .stat-number"));
   await shot("01-library-header-counts");
-  await page.getByRole("button", { name: "关于 word-lapace", exact: true }).click();
-  await page.getByRole("heading", { name: "关于 word-lapace", exact: true }).waitFor();
+  await page.getByRole("button", { name: "关于 word-laplace", exact: true }).click();
+  await page.getByRole("heading", { name: "关于 word-laplace", exact: true }).waitFor();
   await page.getByRole("button", { name: "关闭弹窗", exact: true }).click();
   assert.equal(
     await page
-      .getByRole("button", { name: "关于 word-lapace", exact: true })
+      .getByRole("button", { name: "关于 word-laplace", exact: true })
       .evaluate((el) => el === document.activeElement),
     true,
   );

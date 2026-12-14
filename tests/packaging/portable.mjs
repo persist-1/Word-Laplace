@@ -25,8 +25,8 @@ const id = crypto.randomUUID(),
 fs.mkdirSync(relocated, { recursive: true });
 fs.mkdirSync(out, { recursive: true });
 await extract(zip, { dir: relocated });
-const appDir = path.join(relocated, "word-lapace"),
-  executable = path.join(appDir, "word-lapace.exe"),
+const appDir = path.join(relocated, "word-laplace"),
+  executable = path.join(appDir, "word-laplace.exe"),
   manifest = JSON.parse(
     fs.readFileSync(path.join(appDir, "manifest.json"), "utf8"),
   );
@@ -125,7 +125,7 @@ try {
   assert.ok(initial.books.every((book) => book.learned === 0));
   await shot("01-clean-application");
   await page
-    .getByRole("button", { name: "关于 word-lapace", exact: true })
+    .getByRole("button", { name: "关于 word-laplace", exact: true })
     .click();
   const about = page.getByRole("dialog");
   assert.doesNotMatch(await about.textContent(), /原型|示例|demo_v1/);

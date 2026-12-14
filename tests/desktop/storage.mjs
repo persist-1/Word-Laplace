@@ -87,16 +87,16 @@ try {
   web.setDefaultTimeout(6500);
   await web.getByRole("button", { name: "设置", exact: true }).waitFor();
   await web.evaluate(() =>
-    localStorage.setItem("word-lapace-state-v1", "broken"),
+    localStorage.setItem("word-laplace-state-v1", "broken"),
   );
   await web.reload();
   await web.getByRole("alert").waitFor();
   assert.equal(
-    await web.evaluate(() => localStorage.getItem("word-lapace-state-v1")),
+    await web.evaluate(() => localStorage.getItem("word-laplace-state-v1")),
     "broken",
   );
   await web.screenshot({ path: path.join(out, "03-read-error.png") });
-  await web.evaluate(() => localStorage.removeItem("word-lapace-state-v1"));
+  await web.evaluate(() => localStorage.removeItem("word-laplace-state-v1"));
   await web.getByRole("button", { name: "重试" }).click();
   await web.getByRole("button", { name: "设置", exact: true }).waitFor();
   assert.equal(read().learningDefaults.newCount, 13);

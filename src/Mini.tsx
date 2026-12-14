@@ -500,7 +500,7 @@ export default function Mini() {
           className="mini-book"
           title={session?.bookName || findScope(s, s.selected)?.name}
         >
-          {session?.bookName || findScope(s, s.selected)?.name || "word-lapace"}
+          {session?.bookName || findScope(s, s.selected)?.name || "word-laplace"}
         </strong>
         {session?.mode === "test" && session.phase !== "done" ? (
           <span className="mini-mode">独立测试</span>

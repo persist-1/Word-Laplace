@@ -64,8 +64,8 @@ try {
   const [appDir] = await packager({
     dir: stage,
     out: path.join(cache, "output-" + stamp),
-    name: "word-lapace",
-    executableName: "word-lapace",
+    name: "word-laplace",
+    executableName: "word-laplace",
     platform: "win32",
     arch: "x64",
     electronVersion,
@@ -76,8 +76,8 @@ try {
     overwrite: false,
     tmpdir: cache,
     win32metadata: {
-      CompanyName: "word-lapace",
-      ProductName: "word-lapace",
+      CompanyName: "word-laplace",
+      ProductName: "word-laplace",
       FileDescription: "桌面单词学习、复习与测试",
     },
   });
@@ -98,10 +98,10 @@ try {
     path.join(appDir, "manifest.json"),
     JSON.stringify(manifest, null, 2),
   );
-  const zipName = `word-lapace-${pkg.version}-win-x64-${stamp}.zip`,
+  const zipName = `word-laplace-${pkg.version}-win-x64-${stamp}.zip`,
     zip = path.join(release, zipName);
   const candidate = path.join(cache, zipName);
-  await zipDirectory(appDir, candidate, "word-lapace/");
+  await zipDirectory(appDir, candidate, "word-laplace/");
   run(["--run", "check:package", "--", candidate]);
   fs.renameSync(candidate, zip);
   const result = {

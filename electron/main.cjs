@@ -23,14 +23,14 @@ const checkId = process.argv
 if (checkId && !/^[a-zA-Z0-9-]+$/.test(checkId))
   throw new Error("Invalid check instance");
 const runtime = checkId
-  ? path.join(os.tmpdir(), "word-lapace-check", checkId)
+  ? path.join(os.tmpdir(), "word-laplace-check", checkId)
   : path.resolve(
       appDirectory,
       process.env.LAPACE_RUNTIME || process.env.LAPACE_DEMO_RUNTIME || "data",
     );
-app.setName("word-lapace");
+app.setName("word-laplace");
 if (process.platform === "win32")
-  app.setAppUserModelId("com.word-lapace.desktop");
+  app.setAppUserModelId("com.word-laplace.desktop");
 for (const dir of ["", "profile", "session", "logs", "temp", "crashes"])
   fs.mkdirSync(path.join(runtime, dir), { recursive: true });
 app.setPath("appData", runtime);
@@ -315,7 +315,7 @@ app.whenReady().then(() => {
   load(main);
   const image = nativeImage.createFromPath(path.join(root, "dist/tray.png"));
   tray = new Tray(image.resize({ width: 20, height: 20 }));
-  tray.setToolTip("word-lapace");
+  tray.setToolTip("word-laplace");
   tray.on("double-click", showMain);
   registerShortcuts();
 });
