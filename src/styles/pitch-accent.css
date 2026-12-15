@@ -1,0 +1,127 @@
+.pitch-trigger,
+.pitch-heading button {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  color: inherit;
+  -webkit-app-region: no-drag;
+}
+.pitch-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  min-height: 22px;
+  padding: 0 3px;
+  margin-inline-start: 2px;
+  font: 500 var(--text-11)/1 var(--font-sans);
+  color: var(--ink);
+  vertical-align: middle;
+  border-radius: 5px;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+.pitch-trigger span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.38em;
+  height: 1.38em;
+  padding: 0 1px;
+  border: 1px solid color-mix(in srgb, currentColor 65%, transparent);
+  border-radius: 1em;
+  font: inherit;
+}
+.pitch-trigger:hover,
+.pitch-trigger[aria-expanded="true"],
+.pitch-heading button:hover {
+  background: var(--surface-hover);
+}
+.pitch-popup {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  max-width: min(92vw, 460px);
+  max-height: min(88vh, 340px);
+  padding: 8px 13px 12px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 5px 24px #0002;
+  font: 500 var(--text-12)/1.4 var(--font-sans);
+  text-align: left;
+  letter-spacing: normal;
+  text-shadow: none;
+  -webkit-app-region: no-drag;
+}
+/* MiniFrame already scales its 560 × 240 stage. Viewport units scale twice here. */
+.mini-stage .pitch-popup {
+  max-width: 526px;
+  max-height: 158px;
+  bottom: 14px;
+  padding-block: 5px 7px;
+}
+.mini-stage .pitch-popup .pitch-heading {
+  top: -5px;
+}
+.mini-stage .pitch-contour + .pitch-contour {
+  margin-top: 3px;
+}
+.pitch-popup::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+}
+.pitch-popup .pitch-heading,
+.pitch-popup .pitch-contour {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  width: max-content;
+  min-width: 100%;
+}
+.pitch-popup .pitch-heading {
+  position: sticky;
+  top: -8px;
+  left: 0;
+  width: auto;
+  justify-content: space-between;
+  background: var(--card);
+  color: var(--muted-foreground);
+  font-size: var(--text-11);
+}
+.pitch-heading button {
+  display: grid;
+  place-items: center;
+  height: 22px;
+  width: 22px;
+  border-radius: 5px;
+}
+.pitch-contour + .pitch-contour {
+  margin-top: 6px;
+}
+.pitch-kind {
+  min-width: 5.1em;
+}
+.pitch-contour polyline,
+.pitch-contour circle {
+  stroke: currentColor;
+  stroke-width: 1.5;
+  fill: none;
+}
+.pitch-contour circle {
+  fill: var(--card);
+}
+.pitch-contour text {
+  fill: currentColor;
+  font: 13px var(--font-sans);
+}
+.word-editor.with-accent {
+  grid-template-columns: 1fr 1fr minmax(120px, 0.65fr);
+}
+.word-editor .inline-error {
+  grid-column: 1/-1;
+}

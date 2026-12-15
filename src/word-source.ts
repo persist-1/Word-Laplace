@@ -1,3 +1,4 @@
+import { inheritAccent } from "./vocabulary/japanese-accent";
 import { getState } from "./store";
 import { groupWords, type Word, type Book } from "./model";
 const cache = new Map<string, Word[]>();
@@ -13,7 +14,10 @@ export async function loadWords(id: string): Promise<Word[]> {
   return [
     ...(cache.get(id) || [])
       .filter((w) => !deleted.has(w.id))
-      .map((w) => state.wordChanges[w.id] || w),
+      .map((w) => {
+        const edited = state.wordChanges[w.id];
+        return edited ? inheritAccent(w, edited) : w;
+      }),
     ...(state.extraWords[id] || []),
   ];
 }

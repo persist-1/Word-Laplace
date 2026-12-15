@@ -113,6 +113,7 @@
 | --- | --- |
 | [schema.ts](src/vocabulary/schema.ts) | 解析和校验 v2 数据，规范化字段并转换为应用词条。构建与导入共用。 |
 | [language.ts](src/vocabulary/language.ts) | 处理写法、读音、提示和拼写目标，判断词条可用的题型。 |
+| [japanese-accent.ts](src/vocabulary/japanese-accent.ts) | 按假名分拍、校验调型、计算音高示意和补充旧编辑的声调。 |
 
 ### `src/` · 任务与小窗
 
@@ -124,6 +125,7 @@
 | [MiniFrame.tsx](src/MiniFrame.tsx) | 小窗外框、四角拖动与等比缩放。 |
 | [Mini.tsx](src/Mini.tsx) | 小窗任务阶段、题面、答题操作和结算入口。 |
 | [Spelling.tsx](src/Spelling.tsx) | 拼写空位、组合输入、填空计数与提交。 |
+| [PitchAccent.tsx](src/PitchAccent.tsx) | 复用的声调数字、按需展开的多调型音高图。 |
 | [learning-motion.tsx](src/learning-motion.tsx) | 切词和答题反馈动画，以及设置中的预览控件。 |
 
 ### `src/` · 状态入口
@@ -195,6 +197,7 @@
 | [calendar.css](src/styles/calendar.css) | 月份选择器、日历与当日任务布局。 |
 | [settings.css](src/styles/settings.css) | 设置导航、配置面板与表单布局。 |
 | [mini.css](src/styles/mini.css) | 小窗框架、缩放热区、任务进度、题面和作答区域。 |
+| [pitch-accent.css](src/styles/pitch-accent.css) | 调号、音高示意和声调编辑布局。 |
 | [motion.css](src/styles/motion.css) | 置顶状态、切词过渡和答题反馈。 |
 | [compact.css](src/styles/compact.css) | 紧凑布局下的尺寸和间距修正。 |
 
@@ -224,6 +227,7 @@
 | --- | --- |
 | [app-icon.png](public/app-icon.png) | 应用窗口图标，由图标工具生成。 |
 | [tray.png](public/tray.png) | 系统托盘图标，由图标工具生成。 |
+| [JAPANESE-ACCENT-NOTICE.txt](public/JAPANESE-ACCENT-NOTICE.txt) | 日语声调数据署名、来源和许可。 |
 
 ### `public/fonts/zhuque/` · 内置字体
 
@@ -344,7 +348,7 @@
 | [typography.mjs](tests/desktop/typography.mjs) | 字体加载、字号比例、两窗设置和字体失败恢复。 |
 | [ui.mjs](tests/desktop/ui.mjs) | 从导航到学习、测试与报告的主流程，含等待、取消和错误恢复。 |
 | [usability.mjs](tests/desktop/usability.mjs) | 记录组合筛选、快捷键、多主题和最小窗口交互。 |
-| [vocabulary.mjs](tests/desktop/vocabulary.mjs) | 日语检索与编辑、双向读音题、假名拼写及独立测试报告。 |
+| [vocabulary.mjs](tests/desktop/vocabulary.mjs) | 日语检索与编辑、声调开关和曲线、最小小窗、双向读音题、假名拼写及独立测试报告。 |
 | [words.mjs](tests/desktop/words.mjs) | 词条状态、标熟、复习统计、筛选和分页。 |
 | [workflow.mjs](tests/desktop/workflow.mjs) | 中止任务、记录卡片与报告、快捷键和两窗主题衔接。 |
 

@@ -457,9 +457,11 @@ try {
     .getByRole("button", { name: "查看" + builtIn.name, exact: true })
     .click();
   await page.getByText("读取词库", { exact: true }).waitFor();
+  assert.equal(await page.locator(".book-detail .pagination").isVisible(), false);
   await shot("07-loading");
   await page.getByText("词库读取失败", { exact: true }).waitFor();
   assert.equal(await page.locator(".book-detail .spinner").count(), 0);
+  assert.equal(await page.locator(".book-detail .pagination").isVisible(), false);
   await shot("08-load-failure");
   await closeBook();
   await page.reload();

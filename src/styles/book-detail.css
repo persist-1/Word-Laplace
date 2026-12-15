@@ -384,3 +384,6 @@
   justify-content: flex-end;
   gap: 8px;
 }
+.book-detail .pagination[hidden] {
+  display: none;
+}

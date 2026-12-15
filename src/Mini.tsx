@@ -1,3 +1,4 @@
+import { PitchAccent } from "./PitchAccent";
 import { rateWord, submitAnswer, markMastered, endTask } from "./state/tasks";
 import { findScope } from "./state/catalog";
 import { loadScope } from "./word-source";
@@ -369,6 +370,7 @@ export default function Mini() {
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if (
+        document.querySelector(".pitch-popup:popover-open") ||
         e.ctrlKey ||
         e.altKey ||
         e.metaKey ||
@@ -500,7 +502,9 @@ export default function Mini() {
           className="mini-book"
           title={session?.bookName || findScope(s, s.selected)?.name}
         >
-          {session?.bookName || findScope(s, s.selected)?.name || "word-laplace"}
+          {session?.bookName ||
+            findScope(s, s.selected)?.name ||
+            "word-laplace"}
         </strong>
         {session?.mode === "test" && session.phase !== "done" ? (
           <span className="mini-mode">独立测试</span>
@@ -596,6 +600,7 @@ export default function Mini() {
                 feedback.correct !== feedback.word.text
                   ? " · " + feedback.correct
                   : ""}
+                {s.showMiniAccent && <PitchAccent word={feedback.word} />}
               </h1>
               {mastery}
             </div>
@@ -635,7 +640,10 @@ export default function Mini() {
           motion={reaction?.kind ?? motion.answer}
           result={
             reaction?.answer.result as
-              "correct" | "wrong" | "unknown" | undefined
+              | "correct"
+              | "wrong"
+              | "unknown"
+              | undefined
           }
         />
       ) : (
@@ -663,6 +671,14 @@ export default function Mini() {
                 ) : !isQuiz && word?.phone ? (
                   <span className="phonetic">/{word.phone}/</span>
                 ) : null}
+                {s.showMiniAccent &&
+                  word &&
+                  (!isQuiz ||
+                    direction === "written" ||
+                    (direction === "foreign" &&
+                      question?.hint === word.reading)) && (
+                    <PitchAccent key={word.id} word={word} />
+                  )}
               </div>
               {mastery}
             </div>
@@ -715,7 +731,9 @@ export default function Mini() {
                         kind={reaction.kind}
                         result={
                           reaction.answer.result as
-                            "correct" | "wrong" | "unknown"
+                            | "correct"
+                            | "wrong"
+                            | "unknown"
                         }
                       />
                     ) : null}

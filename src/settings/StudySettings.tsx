@@ -53,6 +53,16 @@ export function StudySettings({
                 }
               />
             </label>
+            <label className="setting-row merge-setting">
+              <strong>小窗显示日语声调</strong>
+              <input
+                type="checkbox"
+                checked={s.showMiniAccent}
+                onChange={() =>
+                  update((x) => ({ ...x, showMiniAccent: !x.showMiniAccent }))
+                }
+              />
+            </label>
           </>
         ) : (
           <>

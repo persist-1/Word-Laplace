@@ -1,3 +1,4 @@
+import { accentError } from "./japanese-accent.ts";
 import type { Word } from "../model.ts";
 
 export type EntryFields = {
@@ -104,12 +105,17 @@ export function parseEntry(
   if (raw.ja !== undefined) {
     const ja = object(raw.ja);
     entry.ja = {};
-    if (ja.pitchAccent !== undefined)
+    if (ja.pitchAccent !== undefined) {
+      if (language !== "ja" || type !== "vocabulary" || !entry.reading)
+        fail("声调仅适用于有假名读音的日语词汇");
       entry.ja.pitchAccent = list(ja.pitchAccent, "pitchAccent", (n) =>
         typeof n === "number" && Number.isInteger(n) && n >= 0
           ? n
-          : fail("音调应为非负整数"),
+          : fail("声调应为非负整数"),
       );
+      const error = accentError(entry.reading!, entry.ja.pitchAccent);
+      if (error) fail(error);
+    }
     if (ja.ruby !== undefined) {
       const parts = list(ja.ruby, "ruby", (item) => {
         const p = object(item);
@@ -203,7 +209,24 @@ export function toWord(
       "",
   };
 }
-export function editedWord(word: Word, language: string, type: BookType) {
+export function editedWord(
+  word: Word,
+  language: string,
+  type: BookType,
+  accentInput?: string,
+): Word {
+  const editingAccent =
+    language === "ja" && type === "vocabulary" && accentInput !== undefined;
+  const draft = accentInput?.normalize("NFKC").trim();
+  if (editingAccent && draft && !/^\d+(?:[、,\s]+\d+)*$/.test(draft))
+    fail("声调请填写数字，多种调型用逗号分隔");
+  const ja = editingAccent
+    ? draft
+      ? { ...word.ja, pitchAccent: draft.split(/[、,\s]+/).map(Number) }
+      : word.ja?.ruby
+        ? { ruby: word.ja.ruby }
+        : undefined
+    : word.ja;
   const id = word.id.slice(word.id.indexOf(":") + 1);
   const pronunciations = word.pronunciations?.map((p) => ({ ...p })) ?? [];
   const primary =
@@ -215,6 +238,7 @@ export function editedWord(word: Word, language: string, type: BookType) {
   const entry = parseEntry(
     {
       ...word,
+      ja,
       id,
       reading: word.reading?.trim() || undefined,
       meanings: type === "script" ? undefined : word.meaning.split("；"),
@@ -223,5 +247,11 @@ export function editedWord(word: Word, language: string, type: BookType) {
     language,
     type,
   );
-  return { ...toWord(entry, language, type), id: word.id };
+  return {
+    ...toWord(entry, language, type),
+    id: word.id,
+    ...(!ja?.pitchAccent && (word.accentCleared || word.ja?.pitchAccent)
+      ? { accentCleared: true }
+      : {}),
+  };
 }

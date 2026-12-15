@@ -1,3 +1,8 @@
+import {
+  splitMora,
+  pitchPattern,
+  inheritAccent,
+} from "../src/vocabulary/japanese-accent.ts";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -251,4 +256,84 @@ test("退役内置库不显示，保留个人导入和历史，新分级库只�
   assert.equal(next.selected, custom.id);
   const removed = { ...next, books: next.books.filter((b) => b.id !== n5.id) };
   assert.deepEqual(normalize(removed).books, removed.books);
+});
+
+test("声调按拍计数，尾高型与平板型以助词区分", () => {
+  assert.deepEqual(splitMora("きょう"), ["きょ", "う"]);
+  assert.deepEqual(splitMora("がっこう"), ["が", "っ", "こ", "う"]);
+  assert.deepEqual(splitMora("しゃしん"), ["しゃ", "し", "ん"]);
+  assert.deepEqual(splitMora("ｺｰﾋｰ"), ["コ", "ー", "ヒ", "ー"]);
+  assert.deepEqual(splitMora("パーティー"), ["パ", "ー", "ティ", "ー"]);
+  assert.deepEqual(pitchPattern(2, 0), [false, true, true]);
+  assert.deepEqual(pitchPattern(2, 2), [false, true, false]);
+  assert.deepEqual(pitchPattern(2, 1), [true, false, false]);
+  assert.deepEqual(pitchPattern(1, 1), [true, false]);
+  assert.deepEqual(pitchPattern(4, 3), [false, true, true, false, false]);
+});
+
+test("内置声调保留零调、多调和有意留空项，分组与作答不依赖调型", () => {
+  for (const [text, values] of [
+    ["会う", [1]],
+    ["お金", [0]],
+    ["頭", [2, 3]],
+    ["雨", [1]],
+    ["飴", [0]],
+    ["橋", [2]],
+    ["箸", [1]],
+    ["おいしい", [0, 3]],
+    ["する", [0]],
+    ["月曜日", [3]],
+    ["手", [1]],
+    ["あまり", undefined],
+    ["お", undefined],
+    ["これ", undefined],
+    ["六日", undefined],
+  ] as const)
+    assert.deepEqual(get(text).ja?.pitchAccent, values, text);
+  const bare = { ...au, ja: undefined };
+  assert.equal(duplicateKey(au), duplicateKey(bare));
+  assert.equal(spellingTarget(au), "あう");
+  assert.deepEqual(clue(au, "reading"), clue(bare, "reading"));
+  assert.equal(
+    normalize({ ...defaults, showMiniAccent: false }).showMiniAccent,
+    false,
+  );
+  assert.equal(normalize(defaults).showMiniAccent, true);
+});
+
+test("内置声调按具体读音与释义区分，同一词条跨级保持一致", () => {
+  assert.deepEqual(get("七", "しち").ja?.pitchAccent, [2]);
+  assert.deepEqual(get("七", "なな").ja?.pitchAccent, [1]);
+  const seen = new Map<string, number[] | undefined>();
+  for (const level of [5, 4, 3, 2, 1]) {
+    const list = source("ja-jlpt-n" + level);
+    if (level === 4)
+      assert.deepEqual(list.find((w) => w.text === "動物園")?.ja?.pitchAccent, [4]);
+    for (const w of list) {
+      const key = JSON.stringify([w.text, w.reading, w.meaning]);
+      if (seen.has(key)) assert.deepEqual(w.ja?.pitchAccent, seen.get(key), key);
+      else seen.set(key, w.ja?.pitchAccent);
+    }
+  }
+});
+
+test("导入与编辑遵守声调范围，保留用户修改和主动清空", () => {
+  const entry = { ...sample, text: "今日", reading: "きょう" };
+  for (const pitchAccent of [[3], [0, 0], [], [0.5], ["1"]]) {
+    assert.throws(() =>
+      parseV2({ ...header, entries: [{ ...entry, ja: { pitchAccent } }] }),
+    );
+  }
+  const custom = editedWord(au, "ja", "vocabulary", "０、１");
+  assert.deepEqual(custom.ja?.pitchAccent, [0, 1]);
+  assert.equal(inheritAccent(au, custom), custom);
+  const removed = editedWord(au, "ja", "vocabulary", "");
+  assert.equal(inheritAccent(au, removed).ja?.pitchAccent, undefined);
+  const legacy = { ...au, ja: undefined, meaning: "见面（自定义）" };
+  assert.deepEqual(inheritAccent(au, legacy).ja?.pitchAccent, [1]);
+  assert.equal(inheritAccent(au, legacy).meaning, legacy.meaning);
+  for (const change of [{ reading: "あい" }, { text: "合う" }])
+    assert.equal(inheritAccent(au, { ...legacy, ...change }).ja, undefined);
+  assert.throws(() => editedWord(au, "ja", "vocabulary", "-1"), /声调/);
+  assert.throws(() => editedWord(au, "ja", "vocabulary", "1,1"), /重复/);
 });

@@ -55,16 +55,53 @@ try {
   await search.fill("おかね");
   await role(p, "button", "编辑お金").waitFor();
   await shot("01-search");
+  const flat = role(p, "button", "查看声调 おかね 0");
+  await flat.press("Enter");
+  await p.locator(".pitch-contour").waitFor();
+  await shot("pitch-flat");
+  await p.keyboard.press("Escape");
+  await p.locator(".pitch-popup:popover-open").waitFor({ state: "hidden" });
+  assert.ok(await flat.evaluate((el) => document.activeElement === el));
   await click("编辑お金");
   const input = p.getByLabel("读音", { exact: true });
   assert.equal(await input.inputValue(), "おかね");
+  const accent = role(p, "textbox", "声调");
+  assert.equal(await accent.inputValue(), "0");
+  await accent.fill("4");
+  await click("保存修改");
+  await p.getByText("读音共 3 拍，声调请输入 0–3 的整数").waitFor();
+  await shot("pitch-invalid");
   await input.fill("okane");
+  assert.equal(await accent.inputValue(), "");
   await click("保存修改");
   await p.getByText("日语读音请填写完整假名").waitFor();
   await shot("02-error");
   await input.fill("おかね");
+  await accent.fill("０");
   await click("保存修改");
   await role(p, "button", "编辑お金").waitFor();
+  await flat.waitFor();
+  await click("编辑お金");
+  await accent.fill("");
+  await click("保存修改");
+  await role(p, "button", "编辑お金").waitFor();
+  assert.equal(await flat.count(), 0);
+  await click("编辑お金");
+  await accent.fill("0");
+  await click("保存修改");
+  await flat.waitFor();
+  await search.fill("あたま");
+  await role(p, "button", "查看声调 あたま 2、3").click();
+  await p
+    .locator(".pitch-popup:popover-open .pitch-contour svg")
+    .last()
+    .waitFor();
+  assert.equal(
+    await p.locator(".pitch-popup:popover-open .pitch-contour svg").count(),
+    2,
+  );
+  await shot("pitch-multiple");
+  await click("关闭声调");
   await click("关闭弹窗");
   await click("设置");
   await role(p, "checkbox", "双向巩固").uncheck();
@@ -83,6 +120,32 @@ try {
   assert.equal(await mini.locator(".mini-word-line h1").innerText(), "会う");
   assert.equal(await mini.locator(".phonetic").innerText(), "あう");
   await shot("04-learn", mini);
+  const tone = role(mini, "button", "查看声调 あう 1");
+  assert.equal(await mini.locator(".pitch-popup:popover-open").count(), 0);
+  await role(p, "tab", "通用").click();
+  const toggle = role(p, "checkbox", "小窗显示日语声调");
+  await toggle.uncheck();
+  await tone.waitFor({ state: "hidden" });
+  await toggle.check();
+  await tone.waitFor();
+  await shot("pitch-settings");
+  await tone.click();
+  await mini.locator(".pitch-contour").waitFor();
+  await shot("pitch-learn", mini);
+  await mini.keyboard.press("Escape");
+  const grip = mini.locator('.mini-grip[data-corner="se"]');
+  for (let i = 0; i < 9; i++) await grip.press("ArrowLeft");
+  await mini.waitForFunction(() => innerWidth === 350);
+  await shot("pitch-min", mini);
+  await tone.press("Enter");
+  await mini.locator(".pitch-contour").waitFor();
+  await shot("pitch-min-open", mini);
+  const bounds = await mini.locator(".pitch-popup:popover-open").boundingBox();
+  assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= 351);
+  assert.ok(bounds.y >= 0 && bounds.y + bounds.height <= 151);
+  await mini.keyboard.press("Escape");
+  await grip.press("Home");
+  await mini.waitForFunction(() => innerWidth === 560);
   await mini.locator(".rate-3").click();
   const choose = async (value, name) => {
     const item = mini
@@ -99,6 +162,9 @@ try {
         .evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
       "Short question should fit",
     );
+    if (name === "05-reading" || name === "09-test")
+      assert.equal(await mini.locator(".pitch-trigger").count(), 0);
+    if (name === "06-written") assert.ok(await tone.isVisible());
     await shot(name, mini);
     await item.click();
   };
@@ -109,14 +175,23 @@ try {
   const q = (await saved()).session.questions[0];
   assert.equal(q.word.reading, "あう");
   assert.equal(await mini.locator(".mini-meaning").innerText(), "会う · 见面");
+  assert.equal(await mini.locator(".pitch-trigger").count(), 0);
   await shot("07-spell", mini);
-  await spelling.fill(q.blanks.map((i) => q.word.reading[i]).join(""));
+  await spelling.fill("ん");
+  await spelling.press("Enter");
+  await mini.locator(".feedback-word .pitch-trigger").waitFor();
+  await shot("pitch-feedback", mini);
+  await click("继续", mini);
+  await spelling.waitFor();
+  const retry = (await saved()).session.questions[0];
+  assert.equal(await mini.locator(".pitch-trigger").count(), 0);
+  await spelling.fill(retry.blanks.map((i) => retry.word.reading[i]).join(""));
   await spelling.press("Enter");
   await role(mini, "button", "查看学习记录").waitFor();
   const completed = await saved();
   assert.deepEqual(
     completed.records[0].answers.map((a) => a.result),
-    ["correct", "correct", "correct"],
+    ["correct", "correct", "wrong", "correct"],
   );
   await click("测试");
   await select("词汇范围", "全部词汇");
@@ -138,6 +213,7 @@ try {
     556,
   );
   assert.deepEqual(finished.progress, completed.progress);
+  await p.locator(".answer-row .pitch-trigger").first().waitFor();
   await shot("10-report");
   await click("关闭弹窗");
   await click("词库管理");
@@ -193,10 +269,41 @@ try {
   assert.equal(copy.language, "ja");
   assert.equal(imported.extraWords[copy.id].length, 725);
   assert.equal(imported.extraWords[copy.id][0].reading, "あう");
+  assert.deepEqual(imported.extraWords[copy.id][0].ja.pitchAccent, [1]);
   assert.equal(
     imported.extraWords[copy.id][0].id.split(":")[1],
     q.word.id.split(":")[1],
   );
+  // Exercise the densest built-in pattern on an isolated, editable import.
+  await click("查看" + copy.name);
+  await click("编辑会う");
+  await role(p, "textbox", "词汇").fill("切り替える");
+  await input.fill("きりかえる");
+  await accent.fill("0,3,4");
+  await role(p, "textbox", "中文释义").fill("切换");
+  await click("保存修改");
+  await role(p, "button", "编辑切り替える").waitFor();
+  await click("关闭弹窗");
+  await select("当前词库", copy.name);
+  await click("学习");
+  await p.getByLabel("新词数量", { exact: true }).fill("1");
+  await click("开始学习");
+  await mini.locator(".rate-3").waitFor();
+  for (let i = 0; i < 9; i++) await grip.press("ArrowLeft");
+  await mini.waitForFunction(() => innerWidth === 350);
+  await click("查看声调 きりかえる 0、3、4", mini);
+  await mini.locator(".pitch-contour").nth(2).waitFor();
+  await shot("pitch-min-triple", mini);
+  const popup = mini.locator(".pitch-popup:popover-open");
+  assert.ok(
+    await popup.evaluate((el) => el.scrollHeight <= el.clientHeight + 1),
+  );
+  const rect = await popup.boundingBox();
+  const actions = await mini.locator(".rate-3").boundingBox();
+  assert.ok(rect.y + rect.height <= actions.y);
+  await mini.keyboard.press("Escape");
+  await grip.press("Home");
+  await click("结束学习", mini);
   assert.deepEqual(errors, []);
   console.log(
     "JLPT search, editing, both reading directions, spelling, learning and independent report passed",

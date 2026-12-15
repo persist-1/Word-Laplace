@@ -18,7 +18,12 @@
       "reading": "あう",
       "meanings": [
         "见面"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-d4bbe1ead178a96c",
@@ -27,7 +32,12 @@
       "meanings": [
         "蓝色",
         "绿色"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-25c1d53cb50384ad",
@@ -36,7 +46,12 @@
       "meanings": [
         "蓝色的",
         "蓝"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-e6d1fbe39685b3d7",
@@ -44,7 +59,12 @@
       "reading": "あか",
       "meanings": [
         "红色"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-a8486cc21d65a75f",
@@ -52,7 +72,12 @@
       "reading": "あかい",
       "meanings": [
         "红色的"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-cad439e8a02af70b",
@@ -61,7 +86,13 @@
       "meanings": [
         "明亮",
         "开朗"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
     },
     {
       "id": "w-62a46d34faacc9cb",
@@ -69,7 +100,12 @@
       "reading": "あき",
       "meanings": [
         "秋天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-94484e6f86dd8b9a",
@@ -78,7 +114,12 @@
       "meanings": [
         "开",
         "打开"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-9a3e86802c88b743",
@@ -86,7 +127,12 @@
       "reading": "あける",
       "meanings": [
         "打开"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-68002693a6b17fec",
@@ -95,7 +141,12 @@
       "meanings": [
         "举起",
         "给（别人）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c78044a085e13226",
@@ -104,7 +155,12 @@
       "meanings": [
         "早上",
         "早饭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-7fc517f475f4acc4",
@@ -112,7 +168,12 @@
       "reading": "あさごはん",
       "meanings": [
         "早饭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-b8cd68e5a5761223",
@@ -120,7 +181,12 @@
       "reading": "あさって",
       "meanings": [
         "后天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-351434dae6bc76ac",
@@ -129,7 +195,12 @@
       "meanings": [
         "脚",
         "腿"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-a52a318ad7d4a65f",
@@ -145,7 +216,12 @@
       "reading": "あそこ",
       "meanings": [
         "那里"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-bf74d93e211f804f",
@@ -154,7 +230,12 @@
       "meanings": [
         "玩",
         "游玩"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-9c4b3eb4f1f8d8cd",
@@ -162,7 +243,12 @@
       "reading": "あたたかい",
       "meanings": [
         "温暖"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
     },
     {
       "id": "w-0316c85f6f8eff22",
@@ -171,7 +257,13 @@
       "meanings": [
         "头",
         "头脑"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
     },
     {
       "id": "w-9731fff3435c362a",
@@ -179,7 +271,12 @@
       "reading": "あたらしい",
       "meanings": [
         "新"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
     },
     {
       "id": "w-5611c6a707ca1c0c",
@@ -187,7 +284,12 @@
       "reading": "あちら",
       "meanings": [
         "那边"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-0d85dac339b11452",
@@ -203,7 +305,12 @@
       "reading": "あつい",
       "meanings": [
         "热（天气）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-da32cdb7f1291ca1",
@@ -212,7 +319,12 @@
       "meanings": [
         "烫",
         "热"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-52edd110a35bd150",
@@ -220,7 +332,12 @@
       "reading": "あっち",
       "meanings": [
         "那边"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-05f7205c7d4b5ecc",
@@ -229,7 +346,12 @@
       "meanings": [
         "之后",
         "后面"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-7611257de1cb4096",
@@ -237,7 +359,12 @@
       "reading": "あなた",
       "meanings": [
         "你"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-d9205a45ff115ecb",
@@ -245,7 +372,12 @@
       "reading": "あに",
       "meanings": [
         "哥哥"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-2a9aa226fda8658f",
@@ -253,7 +385,12 @@
       "reading": "あね",
       "meanings": [
         "姐姐"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-81330d2f2cf552f7",
@@ -262,7 +399,12 @@
       "meanings": [
         "那个",
         "那个……（犹豫）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-e9f09f422b29b3d2",
@@ -270,7 +412,12 @@
       "reading": "アパート",
       "meanings": [
         "公寓"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-0d401c28d3194ed3",
@@ -279,7 +426,12 @@
       "meanings": [
         "淋",
         "浴（淋浴）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-4d51bef40ed2e135",
@@ -287,7 +439,13 @@
       "reading": "あぶない",
       "meanings": [
         "危险"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
     },
     {
       "id": "w-6843553dd04757d4",
@@ -295,7 +453,12 @@
       "reading": "あまい",
       "meanings": [
         "甜"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-8267998f77ebcc7f",
@@ -312,7 +475,12 @@
       "reading": "あめ",
       "meanings": [
         "糖果"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-5bdb687ee6321604",
@@ -320,7 +488,12 @@
       "reading": "あめ",
       "meanings": [
         "雨"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-6f7938abf7376d5b",
@@ -328,7 +501,12 @@
       "reading": "あらう",
       "meanings": [
         "洗"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-1da4ea4cb955e978",
@@ -337,7 +515,12 @@
       "meanings": [
         "有",
         "在（物）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-32d6ad5f5d6cbcd9",
@@ -345,7 +528,12 @@
       "reading": "あるく",
       "meanings": [
         "走路"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-89bceb84b1d75860",
@@ -353,7 +541,12 @@
       "reading": "あれ",
       "meanings": [
         "那个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ce8796d36077652a",
@@ -361,7 +554,12 @@
       "reading": "いい",
       "meanings": [
         "好"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-de210c449c8fd9b4",
@@ -378,7 +576,12 @@
       "reading": "いう",
       "meanings": [
         "说"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-71491c4cbccf263c",
@@ -387,7 +590,12 @@
       "meanings": [
         "房子",
         "家"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-a14c77e39fec5a7f",
@@ -395,7 +603,12 @@
       "reading": "いかが",
       "meanings": [
         "怎么样"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-c1ce6140216f3765",
@@ -403,7 +616,12 @@
       "reading": "いく",
       "meanings": [
         "去"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-36fc271a5c4ebd11",
@@ -412,7 +630,12 @@
       "meanings": [
         "几个",
         "几岁"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-90bcfecbb526c2ef",
@@ -428,7 +651,12 @@
       "reading": "いけ",
       "meanings": [
         "池塘"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-330cb1b3425ed1e0",
@@ -436,7 +664,12 @@
       "reading": "いしゃ",
       "meanings": [
         "医生"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-330471442ce44ec4",
@@ -444,7 +677,12 @@
       "reading": "いす",
       "meanings": [
         "椅子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c2c3b7b92db87508",
@@ -452,7 +690,12 @@
       "reading": "いそがしい",
       "meanings": [
         "忙"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
     },
     {
       "id": "w-48b6899ef5ca22c2",
@@ -460,7 +703,12 @@
       "reading": "いたい",
       "meanings": [
         "疼"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-d22f12ed6da4fc17",
@@ -468,7 +716,12 @@
       "reading": "いち",
       "meanings": [
         "一（数字1）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-ce9603e5821763c5",
@@ -484,7 +737,13 @@
       "reading": "いちばん",
       "meanings": [
         "第一"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
     },
     {
       "id": "w-4845d7407f2e37dc",
@@ -492,7 +751,12 @@
       "reading": "いつ",
       "meanings": [
         "什么时候"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-c3c8c0c2b2d5de40",
@@ -508,7 +772,12 @@
       "reading": "いっしょ",
       "meanings": [
         "（做）一起"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-fd1665a992ee9db8",
@@ -516,7 +785,12 @@
       "reading": "いつつ",
       "meanings": [
         "五个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-917ad9380369d623",
@@ -525,7 +799,12 @@
       "meanings": [
         "总是",
         "平时"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-3818226abcf42364",
@@ -533,7 +812,12 @@
       "reading": "いぬ",
       "meanings": [
         "狗"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-69092788da367b9e",
@@ -541,7 +825,12 @@
       "reading": "いま",
       "meanings": [
         "现在"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-b3dcd183cdf68769",
@@ -549,7 +838,12 @@
       "reading": "いみ",
       "meanings": [
         "意思"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-624fe5daf94803b2",
@@ -557,7 +851,12 @@
       "reading": "いもうと",
       "meanings": [
         "妹妹"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
     },
     {
       "id": "w-7c17ef3d754ab5f2",
@@ -566,7 +865,12 @@
       "meanings": [
         "讨厌",
         "不愿意"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-c635ec6c9f84a00f",
@@ -574,7 +878,12 @@
       "reading": "いりぐち",
       "meanings": [
         "入口"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-fac6af985fb63816",
@@ -583,7 +892,12 @@
       "meanings": [
         "在",
         "有（人或动物）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-3fddcb0061100ea2",
@@ -592,7 +906,12 @@
       "meanings": [
         "放进",
         "装入"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-f85fdafac4f2bd17",
@@ -600,7 +919,12 @@
       "reading": "いろ",
       "meanings": [
         "颜色"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-40c936d3727bf475",
@@ -624,7 +948,12 @@
       "reading": "うしろ",
       "meanings": [
         "后面"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-dba0341d1752de00",
@@ -633,7 +962,13 @@
       "meanings": [
         "薄",
         "淡"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
     },
     {
       "id": "w-e80793927259c9ba",
@@ -641,7 +976,12 @@
       "reading": "うた",
       "meanings": [
         "歌"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-5c791d2ddf96a0d0",
@@ -649,7 +989,12 @@
       "reading": "うたう",
       "meanings": [
         "唱（歌）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-431e7714f6716ff2",
@@ -658,7 +1003,12 @@
       "meanings": [
         "家",
         "自己家"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-8d4417a2ee82fb97",
@@ -666,7 +1016,12 @@
       "reading": "うまれる",
       "meanings": [
         "出生"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-07cb3216bb5edfcf",
@@ -674,7 +1029,12 @@
       "reading": "うみ",
       "meanings": [
         "海"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-27e134b5f7060399",
@@ -682,7 +1042,12 @@
       "reading": "うる",
       "meanings": [
         "卖"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-0e8c1045cc3a3bcd",
@@ -691,7 +1056,12 @@
       "meanings": [
         "吵",
         "烦人"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-a2ab96368356c7eb",
@@ -700,7 +1070,12 @@
       "meanings": [
         "外衣",
         "上衣"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-045b17e2a9ac2c51",
@@ -708,7 +1083,12 @@
       "reading": "え",
       "meanings": [
         "画"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-5e32f2f3673dc2b9",
@@ -716,7 +1096,13 @@
       "reading": "えいが",
       "meanings": [
         "电影"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          1
+        ]
+      }
     },
     {
       "id": "w-2711ab6a604a9641",
@@ -724,7 +1110,12 @@
       "reading": "えいがかん",
       "meanings": [
         "电影院"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-d66c77e8cf73e5e3",
@@ -732,7 +1123,12 @@
       "reading": "えいご",
       "meanings": [
         "英语"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-e04f95309d399c90",
@@ -749,7 +1145,12 @@
       "reading": "えき",
       "meanings": [
         "车站"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-bcd52356d1d36bcc",
@@ -757,7 +1158,12 @@
       "reading": "エレベーター",
       "meanings": [
         "电梯"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-d85ee3985a5b2a26",
@@ -765,7 +1171,12 @@
       "reading": "えん",
       "meanings": [
         "日元"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-fb370ad7ac8cbbe8",
@@ -773,7 +1184,12 @@
       "reading": "えんぴつ",
       "meanings": [
         "铅笔"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-a846574e069396a1",
@@ -789,7 +1205,13 @@
       "reading": "おいしい",
       "meanings": [
         "好吃"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
     },
     {
       "id": "w-447cbe6d2715c797",
@@ -797,7 +1219,13 @@
       "reading": "おおい",
       "meanings": [
         "多"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
     },
     {
       "id": "w-79e4c9400f5203d5",
@@ -805,7 +1233,12 @@
       "reading": "おおきい",
       "meanings": [
         "大"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-d872dd254114b24f",
@@ -813,7 +1246,12 @@
       "reading": "おおきな",
       "meanings": [
         "大的"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-03a8e85a8f7543f9",
@@ -830,7 +1268,12 @@
       "meanings": [
         "妈妈",
         "母亲"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-dbc930e35d5cb270",
@@ -839,7 +1282,12 @@
       "meanings": [
         "点心",
         "糖果"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-27a07a36f668ebd8",
@@ -847,7 +1295,12 @@
       "reading": "おかね",
       "meanings": [
         "钱"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-0dec84ad1920a145",
@@ -856,7 +1309,12 @@
       "meanings": [
         "起床",
         "发生"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-164e8fd96e167563",
@@ -865,7 +1323,12 @@
       "meanings": [
         "放",
         "放置"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-13d649dd52e8b20e",
@@ -874,7 +1337,12 @@
       "meanings": [
         "夫人",
         "（您的）妻子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-568986a0b56a7b11",
@@ -900,7 +1368,12 @@
       "meanings": [
         "爷爷",
         "老爷爷"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-6f6dfbb1e15a9363",
@@ -909,7 +1382,12 @@
       "meanings": [
         "教",
         "告诉"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-443badcab032a6f8",
@@ -927,7 +1405,12 @@
       "meanings": [
         "推",
         "按"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-02248b0bfb6df068",
@@ -936,7 +1419,13 @@
       "meanings": [
         "晚",
         "慢"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
     },
     {
       "id": "w-99eabc8fa7d00e1a",
@@ -945,7 +1434,12 @@
       "meanings": [
         "茶",
         "绿茶"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c9320e557bc2a7cd",
@@ -962,7 +1456,12 @@
       "meanings": [
         "爸爸",
         "父亲"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-a82bfe0751fb8efb",
@@ -970,7 +1469,12 @@
       "reading": "おとうと",
       "meanings": [
         "弟弟"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
     },
     {
       "id": "w-0112f18a46a6a58f",
@@ -978,7 +1482,12 @@
       "reading": "おとこ",
       "meanings": [
         "男人"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-aa2004ef3493320c",
@@ -986,7 +1495,12 @@
       "reading": "おとこのこ",
       "meanings": [
         "男孩"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-4cdad4894dcdc7bb",
@@ -1002,7 +1516,12 @@
       "reading": "おととし",
       "meanings": [
         "前年"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-fe179683e7d42e5e",
@@ -1011,7 +1530,12 @@
       "meanings": [
         "大人",
         "成年人"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c5c1a478a6e2dc8e",
@@ -1019,7 +1543,12 @@
       "reading": "おなか",
       "meanings": [
         "肚子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b434d7a56cbf3b25",
@@ -1027,7 +1556,12 @@
       "reading": "おなじ",
       "meanings": [
         "相同"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-4dfa0c9287e8bb65",
@@ -1035,7 +1569,12 @@
       "reading": "おにいさん",
       "meanings": [
         "哥哥"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-af86fdd2a010f4fa",
@@ -1043,7 +1582,12 @@
       "reading": "おねえさん",
       "meanings": [
         "姐姐"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-cc97f144ff8948ba",
@@ -1079,7 +1623,12 @@
       "meanings": [
         "便当",
         "盒饭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-dfb8744343ac90bd",
@@ -1087,7 +1636,12 @@
       "reading": "おぼえる",
       "meanings": [
         "记住"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-292331ea12f88dce",
@@ -1103,7 +1657,12 @@
       "reading": "おもい",
       "meanings": [
         "重"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ea1caac74e9bb0ad",
@@ -1111,7 +1670,12 @@
       "reading": "おもしろい",
       "meanings": [
         "有趣"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
     },
     {
       "id": "w-579baec92afbc09f",
@@ -1119,7 +1683,12 @@
       "reading": "およぐ",
       "meanings": [
         "游泳"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-d8918a8bdb945f00",
@@ -1128,7 +1697,12 @@
       "meanings": [
         "下（车）",
         "下来"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-af9224f3daddcd18",
@@ -1136,7 +1710,12 @@
       "reading": "おわる",
       "meanings": [
         "结束"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-5644322bbef07076",
@@ -1144,7 +1723,12 @@
       "reading": "おわる",
       "meanings": [
         "结束"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-51432aabfb0f67a1",
@@ -1160,7 +1744,12 @@
       "reading": "おんな",
       "meanings": [
         "女人"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-7e256ea5ca13b7bb",
@@ -1168,7 +1757,12 @@
       "reading": "おんなのこ",
       "meanings": [
         "女孩"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-532b065e72890439",
@@ -1186,7 +1780,12 @@
       "meanings": [
         "层",
         "楼"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-d34bc28cbacd9233",
@@ -1194,7 +1793,12 @@
       "reading": "がいこく",
       "meanings": [
         "外国"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-350c5227fd49beae",
@@ -1202,7 +1806,12 @@
       "reading": "がいこくじん",
       "meanings": [
         "外国人"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
     },
     {
       "id": "w-efa57a5f7c5019af",
@@ -1210,7 +1819,12 @@
       "reading": "かいしゃ",
       "meanings": [
         "公司"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c15fc2cca9d5ce35",
@@ -1218,7 +1832,12 @@
       "reading": "かいだん",
       "meanings": [
         "楼梯"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-f706a62af68a64e9",
@@ -1226,7 +1845,12 @@
       "reading": "かいもの",
       "meanings": [
         "购物"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-478d33e6c033583f",
@@ -1234,7 +1858,12 @@
       "reading": "かう",
       "meanings": [
         "买"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ed9cdf497b6ccbbc",
@@ -1242,7 +1871,12 @@
       "reading": "かえす",
       "meanings": [
         "归还"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-4acdee0791e9c6e3",
@@ -1251,7 +1885,12 @@
       "meanings": [
         "回去",
         "回家"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-54e4450df35559c6",
@@ -1260,7 +1899,12 @@
       "meanings": [
         "脸",
         "表情"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-5ed6b2beb77620b8",
@@ -1268,7 +1912,12 @@
       "reading": "かかる",
       "meanings": [
         "花费（时间、钱）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-21d35c4de1a16de6",
@@ -1277,7 +1926,12 @@
       "meanings": [
         "钥匙",
         "锁"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-8dc76a8f5bddbc4a",
@@ -1285,7 +1939,12 @@
       "reading": "かく",
       "meanings": [
         "写"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-6c219345f9fdda2d",
@@ -1293,7 +1952,12 @@
       "reading": "がくせい",
       "meanings": [
         "学生"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c23ef44099f08745",
@@ -1302,7 +1966,12 @@
       "meanings": [
         "打（电话）",
         "挂"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-aa9951036541bbae",
@@ -1310,7 +1979,12 @@
       "reading": "かさ",
       "meanings": [
         "伞"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-a273554b077b8958",
@@ -1319,7 +1993,12 @@
       "meanings": [
         "借（出）",
         "出租"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-3ecba7d04eb46ce9",
@@ -1327,7 +2006,12 @@
       "reading": "かぜ",
       "meanings": [
         "风"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-72d1d858a7f7824e",
@@ -1335,7 +2019,12 @@
       "reading": "かぜ",
       "meanings": [
         "感冒"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-1d9fbac5b4b6a5d7",
@@ -1343,7 +2032,12 @@
       "reading": "かぞく",
       "meanings": [
         "家人"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-018e85bcf54670ac",
@@ -1352,7 +2046,12 @@
       "meanings": [
         "人（敬称）",
         "方法"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-7f3df059cd9dfb05",
@@ -1368,7 +2067,12 @@
       "reading": "がっこう",
       "meanings": [
         "学校"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-d6ecfa0d9d53b4f1",
@@ -1376,7 +2080,12 @@
       "reading": "カップ",
       "meanings": [
         "杯子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-e3157aefaccbd6ab",
@@ -1384,7 +2093,12 @@
       "reading": "かてい",
       "meanings": [
         "家"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b8a237ba4844486b",
@@ -1393,7 +2107,12 @@
       "meanings": [
         "拐角",
         "角"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-3af3f59b8d63d96b",
@@ -1402,7 +2121,12 @@
       "meanings": [
         "包",
         "书包"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-54be6385f21797b6",
@@ -1410,7 +2134,12 @@
       "reading": "かびん",
       "meanings": [
         "花瓶"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-f0f7c33a85c896c3",
@@ -1418,7 +2147,12 @@
       "reading": "かみ",
       "meanings": [
         "纸"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-98d36f935410530d",
@@ -1426,7 +2160,12 @@
       "reading": "カメラ",
       "meanings": [
         "照相机"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-6dcede877f44f582",
@@ -1434,7 +2173,12 @@
       "reading": "かようび",
       "meanings": [
         "星期二"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-1ca7a712552ba014",
@@ -1443,7 +2187,12 @@
       "meanings": [
         "辣",
         "咸"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-f2c32f6e0ec30390",
@@ -1451,7 +2200,12 @@
       "reading": "からだ",
       "meanings": [
         "身体"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b506cd379fe7e653",
@@ -1459,7 +2213,12 @@
       "reading": "からだ",
       "meanings": [
         "身体"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-15e04a5b5ac0aa1f",
@@ -1467,7 +2226,12 @@
       "reading": "かりる",
       "meanings": [
         "借（入）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-fb237b7eece27151",
@@ -1484,7 +2248,12 @@
       "reading": "かるい",
       "meanings": [
         "轻"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-accce54b7fbf9b1b",
@@ -1493,7 +2262,12 @@
       "meanings": [
         "咖喱",
         "咖喱饭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-1360c78789e2a339",
@@ -1501,7 +2275,12 @@
       "reading": "カレンダー",
       "meanings": [
         "日历"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-cb12a65f2ce5f293",
@@ -1509,7 +2288,12 @@
       "reading": "かわ",
       "meanings": [
         "河"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-f49e37e8cb00bba1",
@@ -1517,7 +2301,12 @@
       "reading": "かわ",
       "meanings": [
         "河"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-c6ad3922478c3a30",
@@ -1534,7 +2323,12 @@
       "reading": "かわいい",
       "meanings": [
         "可爱"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-f6888fa87b386b6b",
@@ -1542,7 +2336,12 @@
       "reading": "かんじ",
       "meanings": [
         "汉字"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-209ac4ed9d7c7f57",
@@ -1551,7 +2350,12 @@
       "meanings": [
         "树",
         "木头"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-b2a6bd52f7ecdd46",
@@ -1559,7 +2363,12 @@
       "reading": "きいろ",
       "meanings": [
         "黄色"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c50101607006e246",
@@ -1567,7 +2376,12 @@
       "reading": "きいろい",
       "meanings": [
         "黄色的"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-0672a0c62e3f8b32",
@@ -1576,7 +2390,12 @@
       "meanings": [
         "消失",
         "熄灭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ca297ee0e828a3d8",
@@ -1585,7 +2404,12 @@
       "meanings": [
         "听",
         "问"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-702840fef335739f",
@@ -1609,7 +2433,12 @@
       "reading": "きたない",
       "meanings": [
         "脏"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-f7fa1cdfba8c8dc1",
@@ -1634,7 +2463,12 @@
       "meanings": [
         "票",
         "车票"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-baafe47c4df9ddb5",
@@ -1650,7 +2484,12 @@
       "reading": "きゅう",
       "meanings": [
         "九（数字9）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-27c0a8a9373f6b30",
@@ -1658,7 +2497,12 @@
       "reading": "ぎゅうにく",
       "meanings": [
         "牛肉"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-f0d9f887e0e1bf7a",
@@ -1666,7 +2510,12 @@
       "reading": "ぎゅうにゅう",
       "meanings": [
         "牛奶"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-d792efd1ffd59b9d",
@@ -1674,7 +2523,12 @@
       "reading": "きょう",
       "meanings": [
         "今天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-02b35869b8877bf6",
@@ -1682,7 +2536,12 @@
       "reading": "きょうしつ",
       "meanings": [
         "教室"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-5ef2d8a82780f7d5",
@@ -1690,7 +2549,12 @@
       "reading": "きょうだい",
       "meanings": [
         "兄弟姐妹"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-8586ee695c6ef7d6",
@@ -1698,7 +2562,12 @@
       "reading": "きょねん",
       "meanings": [
         "去年"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-4011f8b701d5be33",
@@ -1707,7 +2576,12 @@
       "meanings": [
         "讨厌",
         "不喜欢"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-9cbb0bdd61d19e92",
@@ -1716,7 +2590,12 @@
       "meanings": [
         "切",
         "剪"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f5e2dcfedc5d5b67",
@@ -1724,7 +2603,12 @@
       "reading": "きる",
       "meanings": [
         "穿（衣服）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-cf1e31da949b80db",
@@ -1733,7 +2617,12 @@
       "meanings": [
         "漂亮",
         "干净"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-d86dc484d2300f79",
@@ -1742,7 +2631,12 @@
       "meanings": [
         "公斤",
         "公里"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-b5e739bc37ee2775",
@@ -1766,7 +2660,12 @@
       "reading": "ぎんこう",
       "meanings": [
         "银行"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-97de6e106ca190e1",
@@ -1774,7 +2673,12 @@
       "reading": "きんようび",
       "meanings": [
         "星期五"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-a5000ff5b37fadcf",
@@ -1782,7 +2686,12 @@
       "reading": "く",
       "meanings": [
         "九（数字9）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-ec2114f11ee2ae51",
@@ -1790,7 +2699,12 @@
       "reading": "くすり",
       "meanings": [
         "药"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-dcb64cc027b13dc5",
@@ -1807,7 +2721,12 @@
       "reading": "くだもの",
       "meanings": [
         "水果"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-ec8c99a29a1d3ffc",
@@ -1816,7 +2735,12 @@
       "meanings": [
         "嘴",
         "口"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-79dd3137ca885aaa",
@@ -1824,7 +2748,12 @@
       "reading": "くつ",
       "meanings": [
         "鞋"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-67b3a7bf9d049f67",
@@ -1832,7 +2761,13 @@
       "reading": "くつした",
       "meanings": [
         "袜子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          4
+        ]
+      }
     },
     {
       "id": "w-036896b312226c82",
@@ -1840,7 +2775,12 @@
       "reading": "くに",
       "meanings": [
         "国家"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-527b4e6686c9b6c6",
@@ -1848,7 +2788,12 @@
       "reading": "くもり",
       "meanings": [
         "阴天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-ef5de317710dd5e6",
@@ -1856,7 +2801,12 @@
       "reading": "くもり",
       "meanings": [
         "阴天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-6dd9c92c61e69af1",
@@ -1865,7 +2815,12 @@
       "meanings": [
         "变阴",
         "模糊"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-aa878fd050f5ce97",
@@ -1882,7 +2837,12 @@
       "reading": "クラス",
       "meanings": [
         "班级"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-0a7e1075db944999",
@@ -1898,7 +2858,12 @@
       "reading": "くる",
       "meanings": [
         "来"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-93aceb77276b9709",
@@ -1907,7 +2872,12 @@
       "meanings": [
         "车",
         "汽车"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-98d29e92173d70a8",
@@ -1915,7 +2885,12 @@
       "reading": "くろ",
       "meanings": [
         "黑色"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-3ef0b09700eda314",
@@ -1923,7 +2898,12 @@
       "reading": "くろい",
       "meanings": [
         "黑"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-cf7f4a279071e11f",
@@ -1931,7 +2911,12 @@
       "reading": "けいかん",
       "meanings": [
         "警察"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-302eaade78290f89",
@@ -1939,7 +2924,12 @@
       "reading": "けさ",
       "meanings": [
         "今天早上"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-27aff60db03ee02d",
@@ -1948,7 +2938,12 @@
       "meanings": [
         "关掉",
         "擦掉"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-30658b453b5eb643",
@@ -1958,7 +2953,12 @@
         "很好",
         "足够",
         "相当"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-ae54a229e6694525",
@@ -1966,7 +2966,12 @@
       "reading": "けっこん",
       "meanings": [
         "结婚"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-6f3c60026221cb8c",
@@ -1974,7 +2979,12 @@
       "reading": "げつようび",
       "meanings": [
         "星期一"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-905c12f0ea231644",
@@ -1983,7 +2993,12 @@
       "meanings": [
         "玄关",
         "正门"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-2b90751d90667149",
@@ -1992,7 +3007,12 @@
       "meanings": [
         "有精神",
         "健康"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-dfbcad36d340b283",
@@ -2008,7 +3028,12 @@
       "reading": "ご",
       "meanings": [
         "五（数字5）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-295fb2b6fa353951",
@@ -2016,7 +3041,12 @@
       "reading": "ご",
       "meanings": [
         "词"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-e601e20330643ed4",
@@ -2024,7 +3054,12 @@
       "reading": "こうえん",
       "meanings": [
         "公园"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-41c1ad89a3f8e987",
@@ -2040,7 +3075,12 @@
       "reading": "こうちゃ",
       "meanings": [
         "红茶"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b4e8b5cb663f12c6",
@@ -2048,7 +3088,12 @@
       "reading": "こうばん",
       "meanings": [
         "派出所"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ef92d147cf07eaa5",
@@ -2056,7 +3101,12 @@
       "reading": "こえ",
       "meanings": [
         "声音"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-8f52cf396d7934d7",
@@ -2065,7 +3115,12 @@
       "meanings": [
         "大衣",
         "球场"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-6dfea889690073f4",
@@ -2073,7 +3128,12 @@
       "reading": "コーヒー",
       "meanings": [
         "咖啡"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-e9ab7152fda1e2ca",
@@ -2081,7 +3141,12 @@
       "reading": "ここ",
       "meanings": [
         "这里"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-e876400d5f577b86",
@@ -2089,7 +3154,12 @@
       "reading": "ごご",
       "meanings": [
         "下午"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-65be29caa69e3697",
@@ -2106,7 +3176,12 @@
       "reading": "ここのつ",
       "meanings": [
         "九个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-38d323fe354f7a93",
@@ -2114,7 +3189,12 @@
       "reading": "ごぜん",
       "meanings": [
         "上午"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-50f95bfded814414",
@@ -2122,7 +3202,13 @@
       "reading": "こたえる",
       "meanings": [
         "回答"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
     },
     {
       "id": "w-a38bd19f0c3f31fb",
@@ -2131,7 +3217,12 @@
       "meanings": [
         "这边",
         "这位"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-9484d431b5458aeb",
@@ -2139,7 +3230,12 @@
       "reading": "こっち",
       "meanings": [
         "这边"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-2e08222fd4428b8d",
@@ -2148,7 +3244,12 @@
       "meanings": [
         "玻璃杯",
         "杯子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-327d6b8debeda534",
@@ -2156,7 +3257,12 @@
       "reading": "ことし",
       "meanings": [
         "今年"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-1f8c9a2a648413fc",
@@ -2166,7 +3272,12 @@
         "话",
         "词语",
         "语言"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-2a367df532e03295",
@@ -2174,7 +3285,12 @@
       "reading": "こども",
       "meanings": [
         "孩子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-7d2803224480bfd5",
@@ -2182,7 +3298,12 @@
       "reading": "この",
       "meanings": [
         "这个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c6828ca67f9f8a2f",
@@ -2191,7 +3312,12 @@
       "meanings": [
         "米饭",
         "饭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-c9c09c0164011841",
@@ -2199,7 +3325,12 @@
       "reading": "コピー",
       "meanings": [
         "复印"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-ae8f6c2e55db459d",
@@ -2208,7 +3339,12 @@
       "meanings": [
         "为难",
         "困扰"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-81fc162d754d5889",
@@ -2224,7 +3360,12 @@
       "reading": "こんげつ",
       "meanings": [
         "这个月"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-093caddaee422dff",
@@ -2232,7 +3373,12 @@
       "reading": "こんしゅう",
       "meanings": [
         "这周"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-bbe575c83b26c3f7",
@@ -2240,7 +3386,12 @@
       "reading": "こんな",
       "meanings": [
         "这样的"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-89648fcc4a23f617",
@@ -2248,7 +3399,12 @@
       "reading": "こんばん",
       "meanings": [
         "今晚"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-49ec8f0159b20600",
@@ -2273,7 +3429,12 @@
       "reading": "さいふ",
       "meanings": [
         "钱包"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-fe3a71de260c380c",
@@ -2281,7 +3442,12 @@
       "reading": "さかな",
       "meanings": [
         "鱼"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-cb9ef288f9bd920a",
@@ -2290,7 +3456,12 @@
       "meanings": [
         "前面",
         "先"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-0c79eb4c6e4ec0dd",
@@ -2298,7 +3469,12 @@
       "reading": "さく",
       "meanings": [
         "（花）开"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-3815542fc1b29988",
@@ -2306,7 +3482,12 @@
       "reading": "さくぶん",
       "meanings": [
         "作文"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-9c5e547e5941a29d",
@@ -2315,7 +3496,12 @@
       "meanings": [
         "撑（伞）",
         "照射"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-aeea84770b64c9a7",
@@ -2332,7 +3518,12 @@
       "reading": "ざっし",
       "meanings": [
         "杂志"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-048ec6d0c745bcac",
@@ -2341,7 +3532,12 @@
       "meanings": [
         "糖",
         "砂糖"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-3678244710d2aa1d",
@@ -2349,7 +3545,12 @@
       "reading": "さむい",
       "meanings": [
         "冷"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-086e4225b3adcecf",
@@ -2357,7 +3558,12 @@
       "reading": "さらいねん",
       "meanings": [
         "后年"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-46e3c518c06922ea",
@@ -2382,7 +3588,12 @@
       "reading": "さんぽ",
       "meanings": [
         "散步"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ce37ca0d73ec47db",
@@ -2390,7 +3601,12 @@
       "reading": "し",
       "meanings": [
         "四（数字4）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-46728813cfb16401",
@@ -2406,7 +3622,12 @@
       "reading": "しお",
       "meanings": [
         "盐"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-62563470e9e4e0c2",
@@ -2414,7 +3635,12 @@
       "reading": "しかし",
       "meanings": [
         "但是"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-93c7d89e730e11c6",
@@ -2423,7 +3649,12 @@
       "meanings": [
         "时间",
         "小时"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-90b610338d56e455",
@@ -2431,7 +3662,12 @@
       "reading": "しごと",
       "meanings": [
         "工作"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-3afd4ef4d95fe92c",
@@ -2439,7 +3675,12 @@
       "reading": "じしょ",
       "meanings": [
         "词典"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f055b977c76abc73",
@@ -2447,7 +3688,12 @@
       "reading": "しずか",
       "meanings": [
         "安静"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-025a9cf19b95fbd3",
@@ -2455,7 +3701,12 @@
       "reading": "した",
       "meanings": [
         "下面"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-2afc2802cc53d23e",
@@ -2463,7 +3714,12 @@
       "reading": "しち",
       "meanings": [
         "七（数字7）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-b7ffc69698833f4d",
@@ -2472,7 +3728,12 @@
       "meanings": [
         "问题",
         "提问"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-7d4ecf553485c28f",
@@ -2496,7 +3757,12 @@
       "reading": "しぬ",
       "meanings": [
         "死"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-69e5f0a0c7600e1d",
@@ -2504,7 +3770,12 @@
       "reading": "じびき",
       "meanings": [
         "词典"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-4606ebdc1d3d03f4",
@@ -2512,7 +3783,12 @@
       "reading": "じぶん",
       "meanings": [
         "自己"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-15c3a3a84b75117c",
@@ -2521,7 +3797,12 @@
       "meanings": [
         "关（着）",
         "关闭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-cbf2ab055fba76da",
@@ -2530,7 +3811,12 @@
       "meanings": [
         "系",
         "系紧"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-4d78c8f9b41cd602",
@@ -2538,7 +3824,12 @@
       "reading": "しめる",
       "meanings": [
         "关上"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-1fb31cc609cff13e",
@@ -2554,7 +3845,12 @@
       "reading": "じゃあ",
       "meanings": [
         "那么"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-1fff8eeddcb0f9a0",
@@ -2562,7 +3858,12 @@
       "reading": "しゃしん",
       "meanings": [
         "照片"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-2fa130f5fe04c3e9",
@@ -2570,7 +3871,12 @@
       "reading": "シャツ",
       "meanings": [
         "衬衫"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-b8f358ad4a12b0f3",
@@ -2578,7 +3884,12 @@
       "reading": "シャワー",
       "meanings": [
         "淋浴"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-4985d2215efadcef",
@@ -2586,7 +3897,12 @@
       "reading": "じゅう",
       "meanings": [
         "十（数字10）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-d84b38c477c4d0fd",
@@ -2611,7 +3927,12 @@
       "meanings": [
         "课",
         "上课"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-13a04e8d81a5f27d",
@@ -2619,7 +3940,12 @@
       "reading": "しゅくだい",
       "meanings": [
         "作业"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-8e6fdf77c474982d",
@@ -2628,7 +3954,12 @@
       "meanings": [
         "擅长",
         "高明"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-d64a2ee78e8787c2",
@@ -2637,7 +3968,12 @@
       "meanings": [
         "结实",
         "健康"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-890ea281f9baf7c9",
@@ -2645,7 +3981,12 @@
       "reading": "しょうゆ",
       "meanings": [
         "酱油"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-d7cf2dce61be6175",
@@ -2654,7 +3995,12 @@
       "meanings": [
         "食堂",
         "餐馆"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-a4b8d10f9f819f1c",
@@ -2662,7 +4008,12 @@
       "reading": "しる",
       "meanings": [
         "知道"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-8d31dace92944b75",
@@ -2670,7 +4021,12 @@
       "reading": "しろ",
       "meanings": [
         "白色"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-12eadcea5691ed00",
@@ -2678,7 +4034,12 @@
       "reading": "しろい",
       "meanings": [
         "白"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-1350df3fe2fc01bb",
@@ -2694,7 +4055,12 @@
       "reading": "しんぶん",
       "meanings": [
         "报纸"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-468d6d3c8102f009",
@@ -2702,7 +4068,12 @@
       "reading": "すいようび",
       "meanings": [
         "星期三"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-885378641fd402dd",
@@ -2711,7 +4082,12 @@
       "meanings": [
         "吸",
         "抽（烟）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-2331522e629af0c1",
@@ -2719,7 +4095,12 @@
       "reading": "スカート",
       "meanings": [
         "裙子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-e1af3ccb508faa2d",
@@ -2727,7 +4108,12 @@
       "reading": "すき",
       "meanings": [
         "喜欢"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-c49a9c384853ad33",
@@ -2735,7 +4121,12 @@
       "reading": "すくない",
       "meanings": [
         "少"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-9a95fe4babd3c473",
@@ -2743,7 +4134,12 @@
       "reading": "すぐに",
       "meanings": [
         "马上"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-290231a3852cb11d",
@@ -2751,7 +4147,12 @@
       "reading": "すこし",
       "meanings": [
         "一点儿"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-5a6d4c1aad7757d2",
@@ -2759,7 +4160,12 @@
       "reading": "すずしい",
       "meanings": [
         "凉快"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-1ffd7de9741115b7",
@@ -2777,7 +4183,12 @@
       "meanings": [
         "暖炉",
         "取暖器"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-cb4ca3e839f682cd",
@@ -2785,7 +4196,12 @@
       "reading": "スプーン",
       "meanings": [
         "勺子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-059a2661db73c179",
@@ -2794,7 +4210,12 @@
       "meanings": [
         "运动",
         "体育"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-7a9ea6f08b336f07",
@@ -2802,7 +4223,13 @@
       "reading": "ズボン",
       "meanings": [
         "裤子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
     },
     {
       "id": "w-2e62d3521eedebf6",
@@ -2810,7 +4237,12 @@
       "reading": "すむ",
       "meanings": [
         "住"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-8d8a9ad2d1e2e5f0",
@@ -2818,7 +4250,13 @@
       "reading": "スリッパ",
       "meanings": [
         "拖鞋"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
     },
     {
       "id": "w-43c4e6d7ad120952",
@@ -2826,7 +4264,12 @@
       "reading": "する",
       "meanings": [
         "做"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-a12d800f973dc414",
@@ -2834,7 +4277,12 @@
       "reading": "すわる",
       "meanings": [
         "坐"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b50462952f3af6b9",
@@ -2851,7 +4299,12 @@
       "reading": "せいと",
       "meanings": [
         "学生"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-19c16248a6ef6be8",
@@ -2859,7 +4312,12 @@
       "reading": "セーター",
       "meanings": [
         "毛衣"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-5129602e6f6fa1f8",
@@ -2867,7 +4325,12 @@
       "reading": "せっけん",
       "meanings": [
         "肥皂"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-53fc581d133c6f40",
@@ -2875,7 +4338,12 @@
       "reading": "せびろ",
       "meanings": [
         "西装"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-8a30b17f97ad3211",
@@ -2884,7 +4352,12 @@
       "meanings": [
         "窄",
         "狭小"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-fc45ff3291d82353",
@@ -2892,7 +4365,12 @@
       "reading": "ゼロ",
       "meanings": [
         "零"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-b98b73192051d4fa",
@@ -2900,7 +4378,12 @@
       "reading": "せん",
       "meanings": [
         "千（数字1000）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-47a6749b1845db2d",
@@ -2908,7 +4391,12 @@
       "reading": "せんげつ",
       "meanings": [
         "上个月"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-45c70e98482d5e35",
@@ -2916,7 +4404,12 @@
       "reading": "せんしゅう",
       "meanings": [
         "上周"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-25d96cdf55e8206c",
@@ -2924,7 +4417,12 @@
       "reading": "せんせい",
       "meanings": [
         "老师"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-b99bbe23b743634f",
@@ -2932,7 +4430,12 @@
       "reading": "せんたく",
       "meanings": [
         "洗衣服"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-dd8077b2f8c906ed",
@@ -2940,7 +4443,12 @@
       "reading": "ぜんぶ",
       "meanings": [
         "全部"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-7bc7f45675ab0540",
@@ -2948,7 +4456,12 @@
       "reading": "そうじ",
       "meanings": [
         "打扫"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b8701b4216374452",
@@ -2965,7 +4478,12 @@
       "reading": "そこ",
       "meanings": [
         "那里"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-bfc2e801fa4dec9a",
@@ -2974,7 +4492,12 @@
       "meanings": [
         "然后",
         "而且"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-84f6d3cbbd892373",
@@ -2983,7 +4506,12 @@
       "meanings": [
         "那边",
         "您那边"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-894bd9ce672c5c0e",
@@ -2991,7 +4519,12 @@
       "reading": "そっち",
       "meanings": [
         "那边"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-619432a7b39afb00",
@@ -2999,7 +4532,12 @@
       "reading": "そと",
       "meanings": [
         "外面"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-e8a24d01f3bf1eee",
@@ -3007,7 +4545,12 @@
       "reading": "その",
       "meanings": [
         "那个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ae880af5ffdec846",
@@ -3015,7 +4558,12 @@
       "reading": "そば",
       "meanings": [
         "旁边"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-0b5a74c0a1d2a383",
@@ -3023,7 +4571,12 @@
       "reading": "そら",
       "meanings": [
         "天空"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-3a7ca6cc6e5359e9",
@@ -3040,7 +4593,12 @@
       "meanings": [
         "然后",
         "之后"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-e6a4f122f1bcb973",
@@ -3048,7 +4606,12 @@
       "reading": "それでは",
       "meanings": [
         "那么"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-102595dc36d41bf1",
@@ -3065,7 +4628,12 @@
       "reading": "だいがく",
       "meanings": [
         "大学"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-27086193598819be",
@@ -3073,7 +4641,12 @@
       "reading": "たいしかん",
       "meanings": [
         "大使馆"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-56aca470b4b7b568",
@@ -3082,7 +4655,12 @@
       "meanings": [
         "没问题",
         "不要紧"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-b73d3d2f354634df",
@@ -3090,7 +4668,12 @@
       "reading": "だいすき",
       "meanings": [
         "非常喜欢"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-5eca6b98be18e03a",
@@ -3099,7 +4682,12 @@
       "meanings": [
         "重要",
         "珍贵"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-8f612ce070a13321",
@@ -3107,7 +4695,12 @@
       "reading": "だいどころ",
       "meanings": [
         "厨房"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-d9d354870c27d4b8",
@@ -3117,7 +4710,12 @@
         "非常",
         "够呛",
         "严重"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b0484dacccae2dc3",
@@ -3126,7 +4724,12 @@
       "meanings": [
         "高",
         "贵"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-0144230851697428",
@@ -3142,7 +4745,12 @@
       "reading": "タクシー",
       "meanings": [
         "出租车"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-e399d998517de1df",
@@ -3160,7 +4768,12 @@
       "meanings": [
         "拿出",
         "交出"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-cebb30e55e539759",
@@ -3177,7 +4790,12 @@
       "meanings": [
         "站",
         "站起来"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-a0d7866a4ba56040",
@@ -3187,7 +4805,12 @@
         "竖",
         "纵向",
         "长度"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-8958c615bb40f1c7",
@@ -3195,7 +4818,13 @@
       "reading": "たてもの",
       "meanings": [
         "建筑物"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
     },
     {
       "id": "w-1f517952fd5c0709",
@@ -3204,7 +4833,12 @@
       "meanings": [
         "愉快",
         "开心"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-ddfe211904a6c530",
@@ -3214,7 +4848,12 @@
         "请求",
         "拜托",
         "点（菜）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-331e1f22c4b15f93",
@@ -3222,7 +4861,12 @@
       "reading": "たばこ",
       "meanings": [
         "香烟"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-d0d4b8b818e7f5aa",
@@ -3230,7 +4874,12 @@
       "reading": "たぶん",
       "meanings": [
         "大概"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-e81616a4edff66b3",
@@ -3238,7 +4887,13 @@
       "reading": "たべもの",
       "meanings": [
         "食物"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
     },
     {
       "id": "w-f5999e7d5ca65f14",
@@ -3246,7 +4901,12 @@
       "reading": "たべる",
       "meanings": [
         "吃"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-5d9ad790fabed599",
@@ -3255,7 +4915,13 @@
       "meanings": [
         "鸡蛋",
         "蛋"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
     },
     {
       "id": "w-f1057aebde3ec5e0",
@@ -3263,7 +4929,12 @@
       "reading": "だれ",
       "meanings": [
         "谁"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-7ea6569807af7037",
@@ -3271,7 +4942,12 @@
       "reading": "だれか",
       "meanings": [
         "某人"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-8eb3e2e352d6276f",
@@ -3279,7 +4955,12 @@
       "reading": "たんじょうび",
       "meanings": [
         "生日"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-dec48fd90ab11fa1",
@@ -3295,7 +4976,12 @@
       "reading": "ちいさい",
       "meanings": [
         "小"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-33146748424f00b2",
@@ -3303,7 +4989,12 @@
       "reading": "ちいさな",
       "meanings": [
         "小的"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-9852f5d4834312c7",
@@ -3311,7 +5002,12 @@
       "reading": "ちかい",
       "meanings": [
         "近"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-bd6237db9a146e4e",
@@ -3320,7 +5016,12 @@
       "meanings": [
         "不同",
         "不对"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-fe860086f1dc6569",
@@ -3328,7 +5029,13 @@
       "reading": "ちかく",
       "meanings": [
         "附近"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
     },
     {
       "id": "w-886a9f4f15ba19ac",
@@ -3336,7 +5043,12 @@
       "reading": "ちかてつ",
       "meanings": [
         "地铁"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-465656f7f1ef689a",
@@ -3344,7 +5056,12 @@
       "reading": "ちず",
       "meanings": [
         "地图"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-013d6ae30b5dcd05",
@@ -3352,7 +5069,13 @@
       "reading": "ちち",
       "meanings": [
         "（我的）父亲"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
     },
     {
       "id": "w-f510fe8f6fd96073",
@@ -3360,7 +5083,12 @@
       "reading": "ちゃいろ",
       "meanings": [
         "棕色"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-31bf2979d5dac4b8",
@@ -3369,7 +5097,12 @@
       "meanings": [
         "碗",
         "茶碗"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-763197559fe730bc",
@@ -3377,7 +5110,12 @@
       "reading": "ちゅう",
       "meanings": [
         "中等（大小）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-185455289cd9900a",
@@ -3403,7 +5141,12 @@
       "reading": "ついたち",
       "meanings": [
         "每月一日"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
     },
     {
       "id": "w-e0c4c916d157694e",
@@ -3411,7 +5154,12 @@
       "reading": "つかう",
       "meanings": [
         "使用"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-132e4e08e3d41137",
@@ -3419,7 +5167,12 @@
       "reading": "つかれる",
       "meanings": [
         "累"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-75d2ad21122831a0",
@@ -3427,7 +5180,12 @@
       "reading": "つぎ",
       "meanings": [
         "下一个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-49ba2bf95125b8d2",
@@ -3435,7 +5193,13 @@
       "reading": "つく",
       "meanings": [
         "到达"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
     },
     {
       "id": "w-0f0bfa742c9801a6",
@@ -3443,7 +5207,12 @@
       "reading": "つくえ",
       "meanings": [
         "书桌"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-1c0476f47397a52e",
@@ -3452,7 +5221,12 @@
       "meanings": [
         "做",
         "制作"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-4dee0dd4d53923ba",
@@ -3461,7 +5235,12 @@
       "meanings": [
         "打开（电器）",
         "附上"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-682dc777a2a5d637",
@@ -3470,7 +5249,12 @@
       "meanings": [
         "工作",
         "任职"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-d4d8b8a1ff62490a",
@@ -3478,7 +5262,12 @@
       "reading": "つまらない",
       "meanings": [
         "无聊"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-b6209db8770d315a",
@@ -3487,7 +5276,13 @@
       "meanings": [
         "凉",
         "冷淡"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
     },
     {
       "id": "w-3a9538eca20334cd",
@@ -3495,7 +5290,12 @@
       "reading": "つよい",
       "meanings": [
         "强"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-7cd504a4100b78b3",
@@ -3503,7 +5303,12 @@
       "reading": "て",
       "meanings": [
         "手"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-74d928fbefebab64",
@@ -3512,7 +5317,12 @@
       "meanings": [
         "磁带",
         "胶带"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f88b59abc1302469",
@@ -3520,7 +5330,12 @@
       "reading": "テーブル",
       "meanings": [
         "桌子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-9ba235b535f3eacf",
@@ -3528,7 +5343,12 @@
       "reading": "テープレコーダー",
       "meanings": [
         "录音机"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          5
+        ]
+      }
     },
     {
       "id": "w-aeec0c4489bcf9c9",
@@ -3536,7 +5356,12 @@
       "reading": "でかける",
       "meanings": [
         "出门"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-80adafbb771cb0fb",
@@ -3544,7 +5369,12 @@
       "reading": "でかける",
       "meanings": [
         "出门"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-466fb980f08c8470",
@@ -3552,7 +5382,12 @@
       "reading": "てがみ",
       "meanings": [
         "信"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b423eeb01236555c",
@@ -3561,7 +5396,12 @@
       "meanings": [
         "会",
         "能"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-5e50fbf2d4f0fdad",
@@ -3569,7 +5409,12 @@
       "reading": "でぐち",
       "meanings": [
         "出口"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-da91708838c2aebc",
@@ -3578,7 +5423,12 @@
       "meanings": [
         "考试",
         "测验"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-bcf8caca101bc75a",
@@ -3586,7 +5436,12 @@
       "reading": "では",
       "meanings": [
         "那么"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-66e340e200626892",
@@ -3594,7 +5449,12 @@
       "reading": "デパート",
       "meanings": [
         "百货商店"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-7839ac2814f06972",
@@ -3602,7 +5462,12 @@
       "reading": "でも",
       "meanings": [
         "但是"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-12337f348ac9c273",
@@ -3611,7 +5476,12 @@
       "meanings": [
         "出去",
         "出来"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-bd8569413ddc3974",
@@ -3619,7 +5489,12 @@
       "reading": "テレビ",
       "meanings": [
         "电视"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-7043c7dee7f35138",
@@ -3628,7 +5503,12 @@
       "meanings": [
         "天气",
         "好天气"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-055013b62dcf3de6",
@@ -3637,7 +5517,12 @@
       "meanings": [
         "电",
         "电灯"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-859a6d4446c4cd43",
@@ -3645,7 +5530,13 @@
       "reading": "でんしゃ",
       "meanings": [
         "列车"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          1
+        ]
+      }
     },
     {
       "id": "w-7343b0689771bb96",
@@ -3653,7 +5544,12 @@
       "reading": "でんわ",
       "meanings": [
         "电话"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-e8d8f9714cd1267e",
@@ -3661,7 +5557,12 @@
       "reading": "と",
       "meanings": [
         "门（日式拉门）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-deaeda52805f45cb",
@@ -3678,7 +5579,12 @@
       "reading": "ドア",
       "meanings": [
         "门"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-fd67967c4311981f",
@@ -3686,7 +5592,12 @@
       "reading": "トイレ",
       "meanings": [
         "厕所"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-3e209968ac4742bb",
@@ -3695,7 +5606,12 @@
       "meanings": [
         "怎么样",
         "如何"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-bab13bc6939390fe",
@@ -3704,7 +5620,12 @@
       "meanings": [
         "为什么",
         "怎样"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-ddecf6379ac7723f",
@@ -3712,7 +5633,12 @@
       "reading": "どうぞ",
       "meanings": [
         "请"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-27aba01de62fd132",
@@ -3720,7 +5646,12 @@
       "reading": "どうぶつ",
       "meanings": [
         "动物"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-70cdcc476e159c63",
@@ -3729,7 +5660,12 @@
       "meanings": [
         "谢谢",
         "实在"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-bc871ab0cc17d909",
@@ -3745,7 +5681,12 @@
       "reading": "とおい",
       "meanings": [
         "远"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-f925bf9d84f3da21",
@@ -3754,7 +5695,12 @@
       "meanings": [
         "十号",
         "十天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-080ed713a57c630d",
@@ -3762,7 +5708,12 @@
       "reading": "とき",
       "meanings": [
         "时候"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-78786eb7ce6ed61f",
@@ -3770,7 +5721,13 @@
       "reading": "ときどき",
       "meanings": [
         "有时"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
     },
     {
       "id": "w-389a8b3af5f3d351",
@@ -3778,7 +5735,12 @@
       "reading": "とけい",
       "meanings": [
         "钟表"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b902a86d0be820ef",
@@ -3786,7 +5748,12 @@
       "reading": "どこ",
       "meanings": [
         "哪里"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-8ae49ec5f814a94a",
@@ -3803,7 +5770,12 @@
       "meanings": [
         "年",
         "年龄"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-19b00a72a07eb2a7",
@@ -3811,7 +5783,12 @@
       "reading": "としょかん",
       "meanings": [
         "图书馆"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-17dbd63e43f1aacb",
@@ -3820,7 +5797,12 @@
       "meanings": [
         "哪边",
         "哪个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-a42617d642193476",
@@ -3829,7 +5811,12 @@
       "meanings": [
         "哪边",
         "哪个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-7616e44f9ab391a5",
@@ -3845,7 +5832,12 @@
       "reading": "どなた",
       "meanings": [
         "哪位"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-72d0a953bfdc8ecf",
@@ -3854,7 +5846,12 @@
       "meanings": [
         "旁边",
         "隔壁"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-05b857f5cd4989d5",
@@ -3862,7 +5859,12 @@
       "reading": "どの",
       "meanings": [
         "哪个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-ff84a1a497e40ee4",
@@ -3871,7 +5873,12 @@
       "meanings": [
         "飞",
         "跳"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-e4aadd417565f8b4",
@@ -3879,7 +5886,12 @@
       "reading": "とまる",
       "meanings": [
         "停"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c274277ef51807dc",
@@ -3887,7 +5899,12 @@
       "reading": "ともだち",
       "meanings": [
         "朋友"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-3ac04f880903c2d6",
@@ -3895,7 +5912,12 @@
       "reading": "どようび",
       "meanings": [
         "星期六"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-11c4f42c5c0acdd3",
@@ -3903,7 +5925,12 @@
       "reading": "とり",
       "meanings": [
         "鸟"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-df8be7ae1bd22848",
@@ -3911,7 +5938,12 @@
       "reading": "とりにく",
       "meanings": [
         "鸡肉"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-078ce28794a91c58",
@@ -3919,7 +5951,12 @@
       "reading": "とる",
       "meanings": [
         "拍（照片）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-ed5608d055a6436d",
@@ -3928,7 +5965,12 @@
       "meanings": [
         "拿",
         "取"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-3ecdf86bc534a3fb",
@@ -3936,7 +5978,12 @@
       "reading": "どれ",
       "meanings": [
         "哪个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-101420bd5b3e07f6",
@@ -3945,7 +5992,12 @@
       "meanings": [
         "没有",
         "不在"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-dba6bc5db2adc817",
@@ -3954,7 +6006,12 @@
       "meanings": [
         "刀",
         "餐刀"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-09a4f772d4f1c2c5",
@@ -3963,7 +6020,12 @@
       "meanings": [
         "里面",
         "中间"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-66183e84987ff219",
@@ -3971,7 +6033,12 @@
       "reading": "ながい",
       "meanings": [
         "长"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-4433bfa242ee42f3",
@@ -3980,7 +6047,12 @@
       "meanings": [
         "（动物）叫",
         "鸣"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-3958323691560daa",
@@ -3988,7 +6060,12 @@
       "reading": "なくす",
       "meanings": [
         "丢失"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-7e201c729c40cb5b",
@@ -3996,7 +6073,12 @@
       "reading": "なぜ",
       "meanings": [
         "为什么"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-37a18653499051d6",
@@ -4004,7 +6086,12 @@
       "reading": "なつ",
       "meanings": [
         "夏天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-d9f28442835530fd",
@@ -4012,7 +6099,12 @@
       "reading": "なつやすみ",
       "meanings": [
         "暑假"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-fa53086dde3e38ae",
@@ -4028,7 +6120,12 @@
       "reading": "なな",
       "meanings": [
         "七（数字7）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f1507f80cabcf222",
@@ -4036,7 +6133,12 @@
       "reading": "ななつ",
       "meanings": [
         "七个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-64357bdd068fb5ea",
@@ -4053,7 +6155,12 @@
       "meanings": [
         "七号",
         "七天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-81c8a7953282619e",
@@ -4061,7 +6168,12 @@
       "reading": "なまえ",
       "meanings": [
         "名字"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c37be99a6b204f99",
@@ -4069,7 +6181,12 @@
       "reading": "ならう",
       "meanings": [
         "学习（跟人学）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-df286bb7d3ed1b7a",
@@ -4078,7 +6195,12 @@
       "meanings": [
         "排队",
         "并排"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c3f8d9649ab08acb",
@@ -4087,7 +6209,12 @@
       "meanings": [
         "排列",
         "摆放"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b085f45569a94d92",
@@ -4096,7 +6223,12 @@
       "meanings": [
         "变成",
         "成为"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-fd44a41b64102572",
@@ -4105,7 +6237,12 @@
       "meanings": [
         "什么",
         "几"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-224866301d92bc16",
@@ -4113,7 +6250,12 @@
       "reading": "に",
       "meanings": [
         "二（数字2）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-0e7515341cfbea4c",
@@ -4121,7 +6263,12 @@
       "reading": "にぎやか",
       "meanings": [
         "热闹"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-9397f2c54a412f5b",
@@ -4129,7 +6276,12 @@
       "reading": "にく",
       "meanings": [
         "肉"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-bc5279537350efa9",
@@ -4137,7 +6289,12 @@
       "reading": "にし",
       "meanings": [
         "西"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-bdedde649fcf0bbd",
@@ -4153,7 +6310,12 @@
       "reading": "にちようび",
       "meanings": [
         "星期日"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-2e3230c8c2ce3ab4",
@@ -4162,7 +6324,12 @@
       "meanings": [
         "包裹",
         "行李"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-e9b5ebee9880b144",
@@ -4170,7 +6337,12 @@
       "reading": "ニュース",
       "meanings": [
         "新闻"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-cb3dde8760c2887d",
@@ -4178,7 +6350,12 @@
       "reading": "にわ",
       "meanings": [
         "院子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b115b179272f1078",
@@ -4194,7 +6371,12 @@
       "reading": "ぬぐ",
       "meanings": [
         "脱（衣服、鞋）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-54c5e00bd8ff603e",
@@ -4203,7 +6385,12 @@
       "meanings": [
         "温吞",
         "不够热"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-550f25f7b1cb2c2e",
@@ -4211,7 +6398,12 @@
       "reading": "ネクタイ",
       "meanings": [
         "领带"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-fdf9d40719eb1835",
@@ -4220,7 +6412,12 @@
       "meanings": [
         "猫",
         "猫科动物"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-1213b79df2f8a659",
@@ -4228,7 +6425,12 @@
       "reading": "ねる",
       "meanings": [
         "睡觉"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ae4f2203b17e235e",
@@ -4244,7 +6446,12 @@
       "reading": "ノート",
       "meanings": [
         "笔记本"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f1a8c515fa9249ec",
@@ -4253,7 +6460,12 @@
       "meanings": [
         "爬",
         "登"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c3d67a511b74609c",
@@ -4261,7 +6473,13 @@
       "reading": "のみもの",
       "meanings": [
         "饮料"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
     },
     {
       "id": "w-3f327147fa045fd0",
@@ -4270,7 +6488,12 @@
       "meanings": [
         "喝",
         "吃（药）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-c96a9015902608b2",
@@ -4279,7 +6502,12 @@
       "meanings": [
         "乘坐",
         "骑"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-78609d1990b666d1",
@@ -4287,7 +6515,12 @@
       "reading": "は",
       "meanings": [
         "牙齿"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-a8f2aefd1bb1e854",
@@ -4295,7 +6528,12 @@
       "reading": "パーティー",
       "meanings": [
         "聚会"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-2c78ff4c8b22e8cd",
@@ -4320,7 +6558,12 @@
       "reading": "はいる",
       "meanings": [
         "进入"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-c31aaa38927ee31e",
@@ -4328,7 +6571,12 @@
       "reading": "はがき",
       "meanings": [
         "明信片"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-7ed8c5a89c3af189",
@@ -4336,7 +6584,12 @@
       "reading": "はく",
       "meanings": [
         "穿（鞋、裤子）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-6d688721ee07282e",
@@ -4345,7 +6598,12 @@
       "meanings": [
         "箱子",
         "盒子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-d23a2a2f38139891",
@@ -4353,7 +6611,12 @@
       "reading": "はし",
       "meanings": [
         "桥"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-dbfa4d3a4155f107",
@@ -4361,7 +6624,12 @@
       "reading": "はし",
       "meanings": [
         "筷子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-eb8c33adb63e1c68",
@@ -4369,7 +6637,12 @@
       "reading": "はじまる",
       "meanings": [
         "开始"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-deb5abeac090f557",
@@ -4378,7 +6651,12 @@
       "meanings": [
         "开始",
         "开头"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-1239a96f3a7a2e75",
@@ -4386,7 +6664,12 @@
       "reading": "はじめ",
       "meanings": [
         "开始"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-f7629f7588b44c39",
@@ -4394,7 +6677,12 @@
       "reading": "はじめて",
       "meanings": [
         "第一次"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-982b917a794e5fec",
@@ -4402,7 +6690,12 @@
       "reading": "はしる",
       "meanings": [
         "跑"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-e3aa483e441c4430",
@@ -4410,7 +6703,12 @@
       "reading": "バス",
       "meanings": [
         "公交车"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-8e3bef792f825241",
@@ -4418,7 +6716,12 @@
       "reading": "バター",
       "meanings": [
         "黄油"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-d3664f0823eda97d",
@@ -4426,7 +6729,12 @@
       "reading": "はたち",
       "meanings": [
         "二十岁"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-0713029cbad360ca",
@@ -4434,7 +6742,12 @@
       "reading": "はたち",
       "meanings": [
         "二十岁"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-c9726f45e22472f6",
@@ -4442,7 +6755,12 @@
       "reading": "はたらく",
       "meanings": [
         "工作"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-081cfca0a58cab06",
@@ -4450,7 +6768,12 @@
       "reading": "はち",
       "meanings": [
         "八（数字8）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-5f06d918b2ed17dd",
@@ -4458,7 +6781,12 @@
       "reading": "はつか",
       "meanings": [
         "每月20号"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-3a0212e0219f21ac",
@@ -4466,7 +6794,12 @@
       "reading": "はな",
       "meanings": [
         "花"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-68d684a455b0db7b",
@@ -4474,7 +6807,12 @@
       "reading": "はな",
       "meanings": [
         "鼻子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-d23c157ee3ced330",
@@ -4483,7 +6821,12 @@
       "meanings": [
         "话",
         "故事"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-bfeca711e728a948",
@@ -4492,7 +6835,12 @@
       "meanings": [
         "说",
         "讲"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-bc8b6643e888d5e6",
@@ -4500,7 +6848,12 @@
       "reading": "はは",
       "meanings": [
         "（我的）母亲"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-b80c8308c2b4bff9",
@@ -4509,7 +6862,12 @@
       "meanings": [
         "早",
         "快"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-2b47ad1718c5665a",
@@ -4517,7 +6875,12 @@
       "reading": "はやい",
       "meanings": [
         "快"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-a6497451931e2a8b",
@@ -4525,7 +6888,12 @@
       "reading": "はる",
       "meanings": [
         "春天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-cbd0d7d6914498d9",
@@ -4533,7 +6901,12 @@
       "reading": "はる",
       "meanings": [
         "贴"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-8e116db6bc5051a8",
@@ -4541,7 +6914,12 @@
       "reading": "はれ",
       "meanings": [
         "晴天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-4dd8a1194a61f87b",
@@ -4549,7 +6927,12 @@
       "reading": "はれる",
       "meanings": [
         "放晴"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-aefbda8412bfc9ec",
@@ -4566,7 +6949,12 @@
       "reading": "ばん",
       "meanings": [
         "晚上"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-3c5eefd48f4b5454",
@@ -4583,7 +6971,12 @@
       "reading": "パン",
       "meanings": [
         "面包"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-d5876229faa69cea",
@@ -4599,7 +6992,12 @@
       "reading": "ばんごう",
       "meanings": [
         "号码"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-e046f049a5076c91",
@@ -4607,7 +7005,12 @@
       "reading": "ばんごはん",
       "meanings": [
         "晚饭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-893b8ce53c644828",
@@ -4615,7 +7018,12 @@
       "reading": "はんぶん",
       "meanings": [
         "一半"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-95537ff02ea6ad2c",
@@ -4641,7 +7049,12 @@
       "meanings": [
         "拉",
         "查（词典）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-4a780e948484c0bc",
@@ -4649,7 +7062,12 @@
       "reading": "ひく",
       "meanings": [
         "弹（乐器）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-a97abe70f2aeb1c3",
@@ -4658,7 +7076,12 @@
       "meanings": [
         "低",
         "矮"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-6ec3d3471d2ac68b",
@@ -4666,7 +7089,12 @@
       "reading": "ひこうき",
       "meanings": [
         "飞机"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-d11cf106829acacb",
@@ -4674,7 +7102,12 @@
       "reading": "ひだり",
       "meanings": [
         "左边"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-be230491c3a2d067",
@@ -4682,7 +7115,12 @@
       "reading": "ひと",
       "meanings": [
         "人"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-fa42c777e158cda9",
@@ -4690,7 +7128,12 @@
       "reading": "ひとつ",
       "meanings": [
         "一个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-563fb5101b900c26",
@@ -4706,7 +7149,12 @@
       "reading": "ひとり",
       "meanings": [
         "一个人"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-af89b6fe49396f5c",
@@ -4714,7 +7162,12 @@
       "reading": "ひま",
       "meanings": [
         "空闲"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ac0a5050cf86b839",
@@ -4722,7 +7175,12 @@
       "reading": "ひゃく",
       "meanings": [
         "百（数字100）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-9f294776eede1c20",
@@ -4730,7 +7188,12 @@
       "reading": "びょういん",
       "meanings": [
         "医院"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-795617ec4d49b611",
@@ -4738,7 +7201,12 @@
       "reading": "びょうき",
       "meanings": [
         "病"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-16492598cda0006d",
@@ -4747,7 +7215,12 @@
       "meanings": [
         "中午",
         "白天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-ebd5acf3ddcdc832",
@@ -4755,7 +7228,12 @@
       "reading": "ひるごはん",
       "meanings": [
         "午饭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-c971b834ba38de41",
@@ -4763,7 +7241,12 @@
       "reading": "ひろい",
       "meanings": [
         "宽敞"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-a82757223a25fc5c",
@@ -4771,7 +7254,12 @@
       "reading": "フィルム",
       "meanings": [
         "胶卷"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-ceb1cabebe264b8c",
@@ -4779,7 +7267,12 @@
       "reading": "ふうとう",
       "meanings": [
         "信封"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-5cfa17f3078c4d24",
@@ -4787,7 +7280,12 @@
       "reading": "プール",
       "meanings": [
         "游泳池"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-c79aca4a7d4e33f4",
@@ -4795,7 +7293,12 @@
       "reading": "フォーク",
       "meanings": [
         "叉子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-27464aee3dbccfcd",
@@ -4804,7 +7307,13 @@
       "meanings": [
         "吹",
         "刮（风）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
     },
     {
       "id": "w-31e24abcdbefa0c0",
@@ -4812,7 +7321,12 @@
       "reading": "ふく",
       "meanings": [
         "衣服"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-0d4e116d7749414a",
@@ -4820,7 +7334,12 @@
       "reading": "ふたつ",
       "meanings": [
         "两个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-df2819b766a1abc4",
@@ -4828,7 +7347,12 @@
       "reading": "ぶたにく",
       "meanings": [
         "猪肉"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-682609924f5e411e",
@@ -4844,7 +7368,12 @@
       "reading": "ふつか",
       "meanings": [
         "每月2号"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-cdd49920f3e07717",
@@ -4852,7 +7381,12 @@
       "reading": "ふとい",
       "meanings": [
         "粗"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-8b06fcd5f4cb115f",
@@ -4860,7 +7394,12 @@
       "reading": "ふゆ",
       "meanings": [
         "冬天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-e4db1832e021eb91",
@@ -4868,7 +7407,12 @@
       "reading": "ふる",
       "meanings": [
         "下（雨、雪）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-e921357d7e94b2ff",
@@ -4876,7 +7420,12 @@
       "reading": "ふるい",
       "meanings": [
         "旧"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-3990eb80bc6e4661",
@@ -4885,7 +7434,13 @@
       "meanings": [
         "洗澡",
         "浴缸"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
     },
     {
       "id": "w-9911a6cf759db99c",
@@ -4901,7 +7456,12 @@
       "reading": "ぶんしょう",
       "meanings": [
         "文章"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-bbf4be6caa284e14",
@@ -4909,7 +7469,12 @@
       "reading": "ページ",
       "meanings": [
         "页"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-e602be035c5469a2",
@@ -4918,7 +7483,12 @@
       "meanings": [
         "不擅长",
         "笨拙"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-842d20e8c99fcaa9",
@@ -4926,7 +7496,12 @@
       "reading": "ベッド",
       "meanings": [
         "床"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f921074502b25897",
@@ -4934,7 +7509,12 @@
       "reading": "ペット",
       "meanings": [
         "宠物"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-2df5b992f2a44399",
@@ -4942,7 +7522,12 @@
       "reading": "へや",
       "meanings": [
         "房间"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-274844b9077a03da",
@@ -4959,7 +7544,12 @@
       "reading": "ペン",
       "meanings": [
         "笔"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-ca78ddfb1d29dfb5",
@@ -4967,7 +7557,12 @@
       "reading": "べんきょう",
       "meanings": [
         "学习"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-7414686d77d0e7f4",
@@ -4975,7 +7570,12 @@
       "reading": "べんり",
       "meanings": [
         "方便"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-87354010c7f6fe12",
@@ -4992,7 +7592,12 @@
       "reading": "ぼうし",
       "meanings": [
         "帽子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-6ce045f4028a63b5",
@@ -5000,7 +7605,12 @@
       "reading": "ボールペン",
       "meanings": [
         "圆珠笔"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-080908d369dceefb",
@@ -5009,7 +7619,12 @@
       "meanings": [
         "别的",
         "其他"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-6224f78b2eff9c9b",
@@ -5017,7 +7632,13 @@
       "reading": "ポケット",
       "meanings": [
         "口袋"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
     },
     {
       "id": "w-0cbb138b2f8bbc16",
@@ -5025,7 +7646,12 @@
       "reading": "ほしい",
       "meanings": [
         "想要"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-080a691c55ecf473",
@@ -5034,7 +7660,12 @@
       "meanings": [
         "邮筒",
         "职位"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-a44d8d9c694884f9",
@@ -5042,7 +7673,12 @@
       "reading": "ほそい",
       "meanings": [
         "细"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-f975f47c4941b1a1",
@@ -5059,7 +7695,12 @@
       "reading": "ホテル",
       "meanings": [
         "酒店"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-67394519b9a64d2d",
@@ -5067,7 +7708,12 @@
       "reading": "ほん",
       "meanings": [
         "书"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-01222bca88253cdc",
@@ -5075,7 +7721,12 @@
       "reading": "ほんだな",
       "meanings": [
         "书架"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-227a91431f7b9500",
@@ -5083,7 +7734,12 @@
       "reading": "ほんとう",
       "meanings": [
         "真相"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-431b469a87641415",
@@ -5100,7 +7756,13 @@
       "reading": "まいあさ",
       "meanings": [
         "每天早上"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          1
+        ]
+      }
     },
     {
       "id": "w-89c8a6660c7052c6",
@@ -5108,7 +7770,12 @@
       "reading": "まいげつ",
       "meanings": [
         "每月"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-caf76608b5a80956",
@@ -5116,7 +7783,12 @@
       "reading": "まいしゅう",
       "meanings": [
         "每周"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b9383b55d2e8aa1d",
@@ -5124,7 +7796,12 @@
       "reading": "まいつき",
       "meanings": [
         "每月"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-6904f5032710b9e9",
@@ -5132,7 +7809,12 @@
       "reading": "まいとし",
       "meanings": [
         "每年"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-1d65ee088e664ed7",
@@ -5148,7 +7830,12 @@
       "reading": "まいねん",
       "meanings": [
         "每年"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-9a32367723b8b99c",
@@ -5156,7 +7843,13 @@
       "reading": "まいばん",
       "meanings": [
         "每天晚上"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          1
+        ]
+      }
     },
     {
       "id": "w-d6a982b162e96a36",
@@ -5165,7 +7858,12 @@
       "meanings": [
         "前面",
         "以前"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-77d56faa3b968979",
@@ -5174,7 +7872,12 @@
       "meanings": [
         "拐弯",
         "弯曲"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-9e9553ec835590fa",
@@ -5183,7 +7886,12 @@
       "meanings": [
         "拐弯",
         "弯曲"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-655c6540829c788d",
@@ -5192,7 +7900,12 @@
       "meanings": [
         "难吃",
         "不妙"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-1f430f91a38c0059",
@@ -5210,7 +7923,12 @@
       "meanings": [
         "还",
         "尚未"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-2f330be8969784f8",
@@ -5219,7 +7937,12 @@
       "meanings": [
         "城镇",
         "街区"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-a018040455d51c42",
@@ -5227,7 +7950,12 @@
       "reading": "まつ",
       "meanings": [
         "等"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f418b416a54199e7",
@@ -5236,7 +7964,12 @@
       "meanings": [
         "笔直",
         "一直"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-56839106f0392e32",
@@ -5244,7 +7977,12 @@
       "reading": "マッチ",
       "meanings": [
         "火柴"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-608127a3d2db658c",
@@ -5252,7 +7990,12 @@
       "reading": "まど",
       "meanings": [
         "窗户"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-c6aa1fff2fbec593",
@@ -5260,7 +8003,13 @@
       "reading": "まるい",
       "meanings": [
         "圆"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
     },
     {
       "id": "w-e899d78bf07fb953",
@@ -5268,7 +8017,13 @@
       "reading": "まるい",
       "meanings": [
         "圆"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
     },
     {
       "id": "w-a7f2d79bb1a70f42",
@@ -5284,7 +8039,12 @@
       "reading": "まんねんひつ",
       "meanings": [
         "钢笔"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-61b493e62023214f",
@@ -5293,7 +8053,12 @@
       "meanings": [
         "刷（牙）",
         "擦亮"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-4a605f20d45701e0",
@@ -5309,7 +8074,12 @@
       "reading": "みじかい",
       "meanings": [
         "短的"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-687f43fc9755ee4c",
@@ -5317,7 +8087,12 @@
       "reading": "みず",
       "meanings": [
         "水"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-58139b5f6ef90e7f",
@@ -5325,7 +8100,12 @@
       "reading": "みせ",
       "meanings": [
         "商店"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-1ce3985bbef9b771",
@@ -5333,7 +8113,12 @@
       "reading": "みせる",
       "meanings": [
         "给……看"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-a03101d8e22c2d8a",
@@ -5341,7 +8126,12 @@
       "reading": "みち",
       "meanings": [
         "路"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-c3a9d9efaf48a2d3",
@@ -5350,7 +8140,12 @@
       "meanings": [
         "三号",
         "三天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-073b0316974e7e23",
@@ -5358,7 +8153,12 @@
       "reading": "みっつ",
       "meanings": [
         "三个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-5e2ab6e122b82e7f",
@@ -5366,7 +8166,12 @@
       "reading": "みどり",
       "meanings": [
         "绿色"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-1aac2aa72f1aec07",
@@ -5374,7 +8179,12 @@
       "reading": "みなさん",
       "meanings": [
         "大家"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-cb56a5f1d7cd1319",
@@ -5382,7 +8192,12 @@
       "reading": "みなみ",
       "meanings": [
         "南"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-702245360282c130",
@@ -5390,7 +8205,12 @@
       "reading": "みみ",
       "meanings": [
         "耳朵"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-7dae88bb08f28ffc",
@@ -5399,7 +8219,12 @@
       "meanings": [
         "看",
         "观看"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f284ac068ef96cbf",
@@ -5407,7 +8232,12 @@
       "reading": "みる",
       "meanings": [
         "看"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-595e7bcdbb6e782d",
@@ -5433,7 +8263,13 @@
       "meanings": [
         "对面",
         "那边"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
     },
     {
       "id": "w-a7add266bc2d834c",
@@ -5441,7 +8277,13 @@
       "reading": "むずかしい",
       "meanings": [
         "难"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          4
+        ]
+      }
     },
     {
       "id": "w-2532437d0fb545a0",
@@ -5449,7 +8291,12 @@
       "reading": "むっつ",
       "meanings": [
         "六个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-de2d9b236f392763",
@@ -5457,7 +8304,12 @@
       "reading": "むら",
       "meanings": [
         "村子"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-15470cc2848cc291",
@@ -5465,7 +8317,12 @@
       "reading": "め",
       "meanings": [
         "眼睛"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-a508be5386e78cb9",
@@ -5481,7 +8338,12 @@
       "reading": "めがね",
       "meanings": [
         "眼镜"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-dc28d9301332c619",
@@ -5498,7 +8360,12 @@
       "reading": "もういちど",
       "meanings": [
         "再一次"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-d61e28061090b64c",
@@ -5506,7 +8373,12 @@
       "reading": "もくようび",
       "meanings": [
         "星期四"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-f6822f4b852882af",
@@ -5514,7 +8386,12 @@
       "reading": "もしもし",
       "meanings": [
         "喂（打电话）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-2932d902a0de5f56",
@@ -5523,7 +8400,12 @@
       "meanings": [
         "拿",
         "持有"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-31e9d35a4790f50d",
@@ -5531,7 +8413,12 @@
       "reading": "もっと",
       "meanings": [
         "更"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-371959105d086fc4",
@@ -5539,7 +8426,13 @@
       "reading": "もの",
       "meanings": [
         "东西"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
     },
     {
       "id": "w-aee5b9eab214dfd6",
@@ -5548,7 +8441,12 @@
       "meanings": [
         "大门",
         "门"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-fa0b6028244280d5",
@@ -5557,7 +8455,12 @@
       "meanings": [
         "问题",
         "题目"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-528ff18b3806f334",
@@ -5565,7 +8468,12 @@
       "reading": "やおや",
       "meanings": [
         "蔬菜水果店"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-578f7eaa0bd7b8ab",
@@ -5573,7 +8481,12 @@
       "reading": "やさい",
       "meanings": [
         "蔬菜"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-e0130c2823fc30e9",
@@ -5590,7 +8503,12 @@
       "reading": "やすい",
       "meanings": [
         "便宜"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-20fada4edd65d696",
@@ -5599,7 +8517,12 @@
       "meanings": [
         "休息",
         "假期"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-f02c8c360a0ec387",
@@ -5608,7 +8531,12 @@
       "meanings": [
         "休息",
         "请假"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-b042f6ace5d7bebd",
@@ -5616,7 +8544,12 @@
       "reading": "やっつ",
       "meanings": [
         "八个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-43b1722f9c56d942",
@@ -5624,7 +8557,12 @@
       "reading": "やま",
       "meanings": [
         "山"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-bd596e102ceaefaa",
@@ -5633,7 +8571,12 @@
       "meanings": [
         "做",
         "干"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-65fb42d54fa2f4b6",
@@ -5641,7 +8584,12 @@
       "reading": "ゆうがた",
       "meanings": [
         "傍晚"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-4fe7fd780f84be1d",
@@ -5649,7 +8597,12 @@
       "reading": "ゆうはん",
       "meanings": [
         "晚饭"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-49fce5e9882b94a2",
@@ -5657,7 +8610,12 @@
       "reading": "ゆうびんきょく",
       "meanings": [
         "邮局"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-0f9fac3623e07cc4",
@@ -5673,7 +8631,12 @@
       "reading": "ゆうめい",
       "meanings": [
         "有名"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-49160c77635d50e9",
@@ -5681,7 +8644,12 @@
       "reading": "ゆき",
       "meanings": [
         "雪"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-e2f1210dc4c49822",
@@ -5689,7 +8657,12 @@
       "reading": "ゆく",
       "meanings": [
         "去"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ec6d93d1c047d453",
@@ -5697,7 +8670,12 @@
       "reading": "ゆっくり",
       "meanings": [
         "慢慢地"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-072296ed579c2321",
@@ -5705,7 +8683,12 @@
       "reading": "よい",
       "meanings": [
         "好"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f09c3893da8e9299",
@@ -5714,7 +8697,12 @@
       "meanings": [
         "八号",
         "八天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-323bee8f498c862c",
@@ -5723,7 +8711,12 @@
       "meanings": [
         "西服",
         "西式服装"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-0319e49a8980df1f",
@@ -5732,7 +8725,12 @@
       "meanings": [
         "经常",
         "好好地"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-1972f27507d0153c",
@@ -5741,7 +8739,12 @@
       "meanings": [
         "旁边",
         "横"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-03cfbd559af62770",
@@ -5750,7 +8753,12 @@
       "meanings": [
         "四号",
         "四天"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-5a2e7b303043f123",
@@ -5758,7 +8766,12 @@
       "reading": "よっつ",
       "meanings": [
         "四个"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-6a45432281d079a9",
@@ -5767,7 +8780,12 @@
       "meanings": [
         "叫",
         "邀请"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-92d3e4e1bcc011b8",
@@ -5775,7 +8793,12 @@
       "reading": "よむ",
       "meanings": [
         "读"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-8e1fb52c857fb1be",
@@ -5792,7 +8815,12 @@
       "reading": "よる",
       "meanings": [
         "晚上"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-6bbfc35032edfbd4",
@@ -5800,7 +8828,12 @@
       "reading": "よわい",
       "meanings": [
         "弱"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-46b3c8551d6b8a21",
@@ -5808,7 +8841,12 @@
       "reading": "よん",
       "meanings": [
         "四（数字4）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-47b50e1a3ccf54e1",
@@ -5816,7 +8854,12 @@
       "reading": "らいげつ",
       "meanings": [
         "下个月"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-339a34f2fba23141",
@@ -5824,7 +8867,12 @@
       "reading": "らいしゅう",
       "meanings": [
         "下周"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-49a9717818232beb",
@@ -5832,7 +8880,12 @@
       "reading": "らいねん",
       "meanings": [
         "明年"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-e857dfb75624e02a",
@@ -5840,7 +8893,12 @@
       "reading": "ラジオ",
       "meanings": [
         "收音机"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-bd18522d24dd61df",
@@ -5856,7 +8914,12 @@
       "reading": "ラジカセ",
       "meanings": [
         "收录机"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-92b2e39ca361923c",
@@ -5864,7 +8927,12 @@
       "reading": "りっぱ",
       "meanings": [
         "壮丽"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-03e378946f7b3c78",
@@ -5880,7 +8948,12 @@
       "reading": "りょうしん",
       "meanings": [
         "父母"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-f4a68016368dbfce",
@@ -5889,7 +8962,12 @@
       "meanings": [
         "料理",
         "做菜"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-012b48336bd7e91a",
@@ -5897,7 +8975,12 @@
       "reading": "りょこう",
       "meanings": [
         "旅行"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ac332ef41e125f17",
@@ -5905,7 +8988,12 @@
       "reading": "れい",
       "meanings": [
         "零（数字0）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-338228095ec6a799",
@@ -5913,7 +9001,12 @@
       "reading": "れいぞうこ",
       "meanings": [
         "冰箱"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
     },
     {
       "id": "w-9da284269768e61a",
@@ -5930,7 +9023,12 @@
       "reading": "レストラン",
       "meanings": [
         "餐厅"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
     },
     {
       "id": "w-a335846b7493aafb",
@@ -5938,7 +9036,12 @@
       "reading": "れんしゅう",
       "meanings": [
         "练习"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-fcc0d7d2ef0adca1",
@@ -5946,7 +9049,12 @@
       "reading": "ろうか",
       "meanings": [
         "走廊"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-52290e7a72ae85df",
@@ -5954,7 +9062,12 @@
       "reading": "ろく",
       "meanings": [
         "六（数字6）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-4bec13dafe161825",
@@ -5962,7 +9075,12 @@
       "reading": "ワイシャツ",
       "meanings": [
         "衬衫（正装）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-2d8b98ca82932915",
@@ -5970,7 +9088,12 @@
       "reading": "わかい",
       "meanings": [
         "年轻"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-06a599fb6d97db2c",
@@ -5978,7 +9101,12 @@
       "reading": "わかる",
       "meanings": [
         "理解"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     },
     {
       "id": "w-c6ffaabbb25c5259",
@@ -5986,7 +9114,12 @@
       "reading": "わすれる",
       "meanings": [
         "忘记"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-b0699ec95a18c700",
@@ -5994,7 +9127,12 @@
       "reading": "わたくし",
       "meanings": [
         "我（郑重）"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ee9858f34334e5c3",
@@ -6002,7 +9140,12 @@
       "reading": "わたし",
       "meanings": [
         "我"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-ecd2470b44b121bf",
@@ -6011,7 +9154,12 @@
       "meanings": [
         "交给",
         "递"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-dae9a13afd3a5924",
@@ -6020,7 +9168,12 @@
       "meanings": [
         "过",
         "渡过"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
     },
     {
       "id": "w-39ff887b28aa8346",
@@ -6029,7 +9182,12 @@
       "meanings": [
         "坏",
         "不好"
-      ]
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
     }
   ]
 }

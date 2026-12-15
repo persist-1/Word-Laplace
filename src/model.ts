@@ -15,6 +15,7 @@ export type Word = EntryFields & {
   text: string;
   meaning: string;
   phone: string;
+  accentCleared?: boolean;
   source?: string;
   lang?: string;
   initial?: boolean;

@@ -1,3 +1,4 @@
+import { PitchAccent } from "../PitchAccent";
 import { useState } from "react";
 import { Select } from "../Select";
 import { time, recordInterval } from "../record-filtering";
@@ -195,7 +196,10 @@ export function RecordDialog({
             <div className="learning-word-list">
               {record.words.map((card) => (
                 <div key={card.word.id}>
-                  <strong>{card.word.text}</strong>
+                  <strong>
+                    {card.word.text}
+                    <PitchAccent word={card.word} />
+                  </strong>
                   <span>
                     {card.word.reading &&
                     card.word.reading !== card.word.text &&
@@ -304,7 +308,10 @@ export function RecordDialog({
                   key={`${answer.word.id}-${answer.direction}-${i}`}
                 >
                   <div>
-                    <strong className="word-text">{answer.word.text}</strong>
+                    <strong className="word-text">
+                      {answer.word.text}
+                      <PitchAccent word={answer.word} />
+                    </strong>
                     <small>
                       {[
                         answer.word.reading !== answer.word.text &&

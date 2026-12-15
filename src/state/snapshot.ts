@@ -30,6 +30,7 @@ const testDefaults = {
 export type State = {
   groups: BookGroup[];
   mergeDuplicates: boolean;
+  showMiniAccent: boolean;
   testDefaults: typeof testDefaults;
   version: 1;
   books: Book[];
@@ -57,6 +58,7 @@ const retired =
 export const defaults: State = {
   groups: [],
   mergeDuplicates: false,
+  showMiniAccent: true,
   testDefaults,
   version: 1,
   books: initialBooks.map((book) => ({ ...book, learned: 0 })),
@@ -188,6 +190,7 @@ export function normalize(
         ? saved.selected
         : (books[0]?.id ?? ""),
     mergeDuplicates: saved.mergeDuplicates === true,
+    showMiniAccent: saved.showMiniAccent !== false,
     testDefaults: {
       scope: test?.scope === "全部词汇" ? test.scope : testDefaults.scope,
       order: test?.order === "顺序测试" ? test.order : testDefaults.order,

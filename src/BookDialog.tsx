@@ -1,3 +1,4 @@
+import { PitchAccent } from "./PitchAccent";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { update, useStore } from "./store";
 import {
@@ -46,6 +47,7 @@ export function BookDialog({
     [jump, setJump] = useState<string | null>(null),
     [pageError, setPageError] = useState(""),
     [editing, setEditing] = useState<Word | null>(null),
+    [accent, setAccent] = useState(""),
     [adding, setAdding] = useState(false),
     [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
@@ -116,6 +118,7 @@ export function BookDialog({
     current.language === "ko" ||
     current.hasReadings ||
     editing?.reading !== undefined;
+  const japanese = current.language === "ja" && !script;
   function saveWord(w: Word) {
     if (!w.text.trim() || (!script && !w.meaning.trim())) {
       setError("请填写词汇和释义");
@@ -126,6 +129,7 @@ export function BookDialog({
         w,
         current.language ?? "en",
         script ? "script" : "vocabulary",
+        japanese ? accent : undefined,
       );
     } catch (e) {
       setError(e instanceof Error ? e.message : "请检查词条内容");
@@ -181,6 +185,7 @@ export function BookDialog({
             className="button secondary"
             onClick={() => {
               setAdding(true);
+              setAccent("");
               setError("");
               setEditing({
                 id: `${current.id}:extra-${crypto.randomUUID()}`,
@@ -210,7 +215,8 @@ export function BookDialog({
         </div>
         {editing ? (
           <form
-            className="word-editor"
+            className={japanese ? "word-editor with-accent" : "word-editor"}
+            onInput={() => setError("")}
             onSubmit={(e) => {
               e.preventDefault();
               saveWord(editing);
@@ -221,23 +227,37 @@ export function BookDialog({
               <input
                 autoFocus
                 value={editing.text}
-                onChange={(e) =>
-                  setEditing({ ...editing, text: e.target.value })
-                }
+                onChange={(e) => {
+                  setAccent("");
+                  setEditing({ ...editing, text: e.target.value });
+                }}
               />
             </label>
             <label>
               {reading ? "读音" : "音标"}
               <input
                 value={reading ? (editing.reading ?? "") : editing.phone}
-                onChange={(e) =>
+                onChange={(e) => {
+                  setAccent("");
                   setEditing({
                     ...editing,
                     [reading ? "reading" : "phone"]: e.target.value,
-                  })
-                }
+                  });
+                }}
               />
             </label>
+            {japanese && (
+              <label>
+                声调
+                <input
+                  value={accent}
+                  placeholder={
+                    editing.ja?.pitchAccent ? "留空将清除" : "选填，如 0 或 2,3"
+                  }
+                  onChange={(e) => setAccent(e.target.value)}
+                />
+              </label>
+            )}
             {!script && (
               <label className="wide-field">
                 中文释义
@@ -250,12 +270,19 @@ export function BookDialog({
                 />
               </label>
             )}
-            {error ? <p className="inline-error">{error}</p> : null}
+            {error ? (
+              <p className="inline-error" role="alert">
+                {error}
+              </p>
+            ) : null}
             <div className="editor-actions">
               <button
                 type="button"
                 className="button secondary"
-                onClick={() => setEditing(null)}
+                onClick={() => {
+                  setEditing(null);
+                  setError("");
+                }}
               >
                 取消
               </button>
@@ -375,8 +402,11 @@ export function BookDialog({
                             {reading && !script && (
                               <td lang={w.language}>
                                 {w.reading === w.text
-                                  ? "—"
+                                  ? w.ja?.pitchAccent
+                                    ? null
+                                    : "—"
                                   : (w.reading ?? "—")}
+                                <PitchAccent word={w} />
                               </td>
                             )}
                             <td>{w.meaning}</td>
@@ -401,6 +431,9 @@ export function BookDialog({
                                   onClick={() => {
                                     setAdding(false);
                                     setError("");
+                                    setAccent(
+                                      w.ja?.pitchAccent?.join(", ") ?? "",
+                                    );
                                     setEditing(w);
                                   }}
                                 />
@@ -435,7 +468,7 @@ export function BookDialog({
                 读取词库
               </div>
             ) : null}
-            <div className="pagination">
+            <div className="pagination" hidden={!words}>
               <span>
                 <strong className="stat-number">
                   {number(visible.length)}
@@ -532,7 +565,7 @@ export function BookDialog({
                 />
               </div>
             </div>
-            {pageError ? (
+            {words && pageError ? (
               <p
                 id="word-page-error"
                 role="alert"
