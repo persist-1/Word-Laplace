@@ -1,0 +1,912 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-colors",
+  "name": "主题日语-颜色",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/colors"
+  },
+  "entries": [
+    {
+      "id": "w-f85fdafac4f2bd17",
+      "text": "色",
+      "reading": "いろ",
+      "meanings": [
+        "颜色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この色はとてもきれいですね。",
+          "reading": "このいろはとてもきれいですね。",
+          "translation": "这个颜色真漂亮啊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-e6d1fbe39685b3d7",
+      "text": "赤",
+      "reading": "あか",
+      "meanings": [
+        "红色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "私は赤がいちばん好きです。",
+          "reading": "わたしはあかがいちばんすきです。",
+          "translation": "我最喜欢红色。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-d4bbe1ead178a96c",
+      "text": "青",
+      "reading": "あお",
+      "meanings": [
+        "蓝色",
+        "（信号灯、嫩叶的）绿色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "信号が青になったら、渡りましょう。",
+          "reading": "しんごうがあおになったら、わたりましょう。",
+          "translation": "信号灯变绿了再过马路吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-8d31dace92944b75",
+      "text": "白",
+      "reading": "しろ",
+      "meanings": [
+        "白色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本の国旗は白と赤です。",
+          "reading": "にほんのこっきはしろとあかです。",
+          "translation": "日本国旗是白色和红色的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-98d29e92173d70a8",
+      "text": "黒",
+      "reading": "くろ",
+      "meanings": [
+        "黑色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "黒のスーツを着て、会社へ行きます。",
+          "reading": "くろのすーつをきて、かいしゃへいきます。",
+          "translation": "我穿黑色西装去上班。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-b2a6bd52f7ecdd46",
+      "text": "黄色",
+      "reading": "きいろ",
+      "meanings": [
+        "黄色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "子どもたちは黄色の帽子をかぶっています。",
+          "reading": "こどもたちはきいろのぼうしをかぶっています。",
+          "translation": "孩子们戴着黄色的帽子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-5e2ab6e122b82e7f",
+      "text": "緑",
+      "reading": "みどり",
+      "meanings": [
+        "绿色",
+        "草木，绿地"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この公園は緑が多いです。",
+          "reading": "このこうえんはみどりがおおいです。",
+          "translation": "这个公园里绿树成荫。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-f510fe8f6fd96073",
+      "text": "茶色",
+      "reading": "ちゃいろ",
+      "meanings": [
+        "棕色，褐色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "茶色のくつを買いました。",
+          "reading": "ちゃいろのくつをかいました。",
+          "translation": "我买了一双棕色的鞋。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a8486cc21d65a75f",
+      "text": "赤い",
+      "reading": "あかい",
+      "meanings": [
+        "红的"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "赤いりんごを三つ買いました。",
+          "reading": "あかいりんごをみっつかいました。",
+          "translation": "我买了三个红苹果。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-25c1d53cb50384ad",
+      "text": "青い",
+      "reading": "あおい",
+      "meanings": [
+        "蓝的"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "沖縄の海はとても青いです。",
+          "reading": "おきなわのうみはとてもあおいです。",
+          "translation": "冲绳的海非常蓝。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-12eadcea5691ed00",
+      "text": "白い",
+      "reading": "しろい",
+      "meanings": [
+        "白的"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "富士山の頂上は雪で白くなっています。",
+          "reading": "ふじさんのちょうじょうはゆきでしろくなっています。",
+          "translation": "富士山顶被雪覆盖，一片洁白。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-3ef0b09700eda314",
+      "text": "黒い",
+      "reading": "くろい",
+      "meanings": [
+        "黑的"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "黒い猫が窓の前に座っています。",
+          "reading": "くろいねこがまどのまえにすわっています。",
+          "translation": "一只黑猫坐在窗前。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-c50101607006e246",
+      "text": "黄色い",
+      "reading": "きいろい",
+      "meanings": [
+        "黄的"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "黄色い傘をさしている人が妹です。",
+          "reading": "きいろいかさをさしているひとがいもうとです。",
+          "translation": "撑着黄色雨伞的是我妹妹。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-cad439e8a02af70b",
+      "text": "明るい",
+      "reading": "あかるい",
+      "meanings": [
+        "（颜色）亮，鲜亮"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "明るい色の服が好きです。",
+          "reading": "あかるいいろのふくがすきです。",
+          "translation": "我喜欢颜色鲜亮的衣服。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-aa878fd050f5ce97",
+      "text": "暗い",
+      "reading": "くらい",
+      "meanings": [
+        "（颜色）暗，深"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "暗い色のコートは冬に人気があります。",
+          "reading": "くらいいろのこーとはふゆににんきがあります。",
+          "translation": "深色的大衣在冬天很受欢迎。"
+        }
+      ]
+    },
+    {
+      "id": "w-dba0341d1752de00",
+      "text": "薄い",
+      "reading": "うすい",
+      "meanings": [
+        "（颜色）淡，浅"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "薄い緑のカーテンにしました。",
+          "reading": "うすいみどりのかーてんにしました。",
+          "translation": "我选了浅绿色的窗帘。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-045b17e2a9ac2c51",
+      "text": "絵",
+      "reading": "え",
+      "meanings": [
+        "画"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "子どもがクレヨンで絵をかいています。",
+          "reading": "こどもがくれよんでえをかいています。",
+          "translation": "孩子在用蜡笔画画。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-c2545f1ac304cb6e",
+      "text": "塗る",
+      "reading": "ぬる",
+      "meanings": [
+        "涂，刷（颜色）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "部屋の壁を白く塗るつもりです。",
+          "reading": "へやのかべをしろくぬるつもりです。",
+          "translation": "我打算把房间的墙刷成白色。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-56cf46c6712c29cb",
+      "text": "濃い",
+      "reading": "こい",
+      "meanings": [
+        "（颜色）浓，深"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "濃い青のジーンズをはいています。",
+          "reading": "こいあおのじーんずをはいています。",
+          "translation": "我穿着深蓝色的牛仔裤。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-40bedc6ca35ad48e",
+      "text": "真っ赤",
+      "reading": "まっか",
+      "meanings": [
+        "通红，鲜红"
+      ],
+      "pos": [
+        "な形容词",
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "恥ずかしくて、顔が真っ赤になりました。",
+          "reading": "はずかしくて、かおがまっかになりました。",
+          "translation": "我害羞得满脸通红。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-a3875deb2e2fc117",
+      "text": "信号",
+      "reading": "しんごう",
+      "meanings": [
+        "红绿灯，信号灯"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "信号の色は、赤、黄色、青の三つです。",
+          "reading": "しんごうのいろは、あか、きいろ、あおのみっつです。",
+          "translation": "信号灯有红、黄、绿（青）三种颜色。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a8a832236546a9d9",
+      "text": "黒板",
+      "reading": "こくばん",
+      "meanings": [
+        "黑板"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "先生が黒板に答えを書きました。",
+          "reading": "せんせいがこくばんにこたえをかきました。",
+          "translation": "老师在黑板上写了答案。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9aa8567cb546f918",
+      "text": "似合う",
+      "reading": "にあう",
+      "meanings": [
+        "适合，相配"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "あなたには青が似合うと思います。",
+          "reading": "あなたにはあおがにあうとおもいます。",
+          "translation": "我觉得蓝色很适合你。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-81cd53b8355ba910",
+      "text": "紫",
+      "reading": "むらさき",
+      "meanings": [
+        "紫色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "紫のあじさいがきれいです。",
+          "reading": "むらさきのあじさいがきれいです。",
+          "translation": "紫色的绣球花很美。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-8098c9bda4411c6d",
+      "text": "ピンク",
+      "reading": "ピンク",
+      "meanings": [
+        "粉色，粉红色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "桜の花はうすいピンクです。",
+          "reading": "さくらのはなはうすいぴんくです。",
+          "translation": "樱花是淡粉色的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-435800104a6637a1",
+      "text": "紺",
+      "reading": "こん",
+      "meanings": [
+        "藏青色，深蓝色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本の学校の制服は紺が多いです。",
+          "reading": "にほんのがっこうのせいふくはこんがおおいです。",
+          "translation": "日本学校的校服多是藏青色的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-419a288736ea374e",
+      "text": "茶色い",
+      "reading": "ちゃいろい",
+      "meanings": [
+        "棕色的"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "茶色い犬を飼っています。",
+          "reading": "ちゃいろいいぬをかっています。",
+          "translation": "我们家养了一只棕色的狗。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-0759825d85474d5e",
+      "text": "派手",
+      "reading": "はで",
+      "meanings": [
+        "（颜色）艳丽，花哨"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "この赤いドレスはちょっと派手ですね。",
+          "reading": "このあかいどれすはちょっとはでですね。",
+          "translation": "这条红裙子有点太艳了吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-c95c568f7d813e0a",
+      "text": "地味",
+      "reading": "じみ",
+      "meanings": [
+        "（颜色）素，朴素"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "仕事の時は地味な色の服を着ます。",
+          "reading": "しごとのときはじみないろのふくをきます。",
+          "translation": "上班时我穿素色的衣服。"
+        }
+      ]
+    },
+    {
+      "id": "w-095d20b2e1c8158b",
+      "text": "真っ白",
+      "reading": "まっしろ",
+      "meanings": [
+        "雪白，纯白"
+      ],
+      "pos": [
+        "な形容词",
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "朝起きたら、外は雪で真っ白でした。",
+          "reading": "あさおきたら、そとはゆきでまっしろでした。",
+          "translation": "早上起来，外面被雪覆盖得一片雪白。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-133bd22756ad5499",
+      "text": "真っ黒",
+      "reading": "まっくろ",
+      "meanings": [
+        "漆黑",
+        "晒得黝黑"
+      ],
+      "pos": [
+        "な形容词",
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏休みに海で遊んで、真っ黒になりました。",
+          "reading": "なつやすみにうみであそんで、まっくろになりました。",
+          "translation": "暑假在海边玩，晒得黝黑。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-a45d1cd2b411e2da",
+      "text": "真っ青",
+      "reading": "まっさお",
+      "meanings": [
+        "深蓝",
+        "（脸色）煞白"
+      ],
+      "pos": [
+        "な形容词",
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "大丈夫ですか。顔が真っ青ですよ。",
+          "reading": "だいじょうぶですか。かおがまっさおですよ。",
+          "translation": "你没事吧？脸色煞白啊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-1a915086f73abb0f",
+      "text": "オレンジ",
+      "reading": "オレンジ",
+      "meanings": [
+        "橙色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "オレンジのシャツを着ている人が田中さんです。",
+          "reading": "おれんじのしゃつをきているひとがたなかさんです。",
+          "translation": "穿橙色衬衫的人是田中先生。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-e8d889a4140434ee",
+      "text": "グレー",
+      "reading": "グレー",
+      "meanings": [
+        "灰色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "父はいつもグレーのスーツを着ています。",
+          "reading": "ちちはいつもぐれーのすーつをきています。",
+          "translation": "我爸爸总是穿灰色西装。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-bcfb44c525888614",
+      "text": "水色",
+      "reading": "みずいろ",
+      "meanings": [
+        "浅蓝色，天蓝色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "水色のワンピースを買いました。",
+          "reading": "みずいろのわんぴーすをかいました。",
+          "translation": "我买了一条浅蓝色的连衣裙。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-070071325c46f533",
+      "text": "金色",
+      "reading": "きんいろ",
+      "meanings": [
+        "金色"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "金色の紙で鶴を折りました。",
+          "reading": "きんいろのかみでつるをおりました。",
+          "translation": "我用金色的纸折了一只鹤。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-0cd39cceca4ac467",
+      "text": "青空",
+      "reading": "あおぞら",
+      "meanings": [
+        "蓝天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "青空の下でお弁当を食べました。",
+          "reading": "あおぞらのしたでおべんとうをたべました。",
+          "translation": "我们在蓝天下吃了便当。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-cf0bdb5479347e32",
+      "text": "赤信号",
+      "reading": "あかしんごう",
+      "meanings": [
+        "红灯"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "赤信号では止まってください。",
+          "reading": "あかしんごうではとまってください。",
+          "translation": "遇到红灯请停下。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-f488db2cc97c6c57",
+      "text": "紅白",
+      "reading": "こうはく",
+      "meanings": [
+        "红白两色（喜庆的颜色）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お祝いには紅白の色を使います。",
+          "reading": "おいわいにはこうはくのいろをつかいます。",
+          "translation": "喜庆场合使用红白两色。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    }
+  ]
+}

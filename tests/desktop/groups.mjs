@@ -138,7 +138,15 @@ async function order(list) {
 try {
   await launch();
   await size(960, 540);
-  assert.deepEqual((await saved()).groups, []);
+  const presets = (await saved()).groups;
+  assert.deepEqual(presets.map((g) => g.name), [
+    "雅思合集", "JLPT词库", "主题日语合集",
+  ]);
+  await click("查看分组雅思合集");
+  await order(["雅思听力基础", "雅思核心词汇"]);
+  await p.locator(".rank-handle").first().press("ArrowDown");
+  await order(["雅思核心词汇", "雅思听力基础"]);
+  await close();
   await create(name, [a, b, c]);
   await order([a, b, c]);
   await shot("02-grid");
@@ -243,6 +251,10 @@ try {
   );
   await app.close();
   await launch();
+  assert.deepEqual(
+    (await saved()).groups.find((g) => g.name === "雅思合集").bookIds,
+    ["IELTS_Basic", "IELTS_Listen_Basic"],
+  );
   await start("继续学习", p);
   await m.locator(".rate-3").waitFor();
   assert.equal((await saved()).session.queue.length, 5);
@@ -300,7 +312,7 @@ try {
   await shot("12-dissolve");
   await dialog().locator("button.primary,button.danger").last().click();
   assert.ok((await saved()).progress["custom-g0:0"].learned);
-  assert.equal((await saved()).groups.length, 1);
+  assert.equal((await saved()).groups.length, presets.length + 1);
   await click("设置");
   await click("窗口配置");
   await role(p, "radio", "碳纤维").click();

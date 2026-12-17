@@ -1,0 +1,1024 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-food",
+  "name": "主题日语-食物",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/food"
+  },
+  "entries": [
+    {
+      "id": "w-f5999e7d5ca65f14",
+      "text": "食べる",
+      "reading": "たべる",
+      "meanings": [
+        "吃"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "食べる前に手を洗いましょう。",
+          "reading": "たべるまえにてをあらいましょう。",
+          "translation": "吃饭前洗手吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-3f327147fa045fd0",
+      "text": "飲む",
+      "reading": "のむ",
+      "meanings": [
+        "喝"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "朝、コーヒーを飲むのが好きです。",
+          "reading": "あさ、こーひーをのむのがすきです。",
+          "translation": "我喜欢早上喝咖啡。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-c6828ca67f9f8a2f",
+      "text": "御飯",
+      "reading": "ごはん",
+      "meanings": [
+        "米饭",
+        "饭"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "もう御飯を食べましたか。",
+          "reading": "もうごはんをたべましたか。",
+          "translation": "你已经吃饭了吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-7fc517f475f4acc4",
+      "text": "朝ごはん",
+      "reading": "あさごはん",
+      "meanings": [
+        "早饭"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "朝ごはんはパンと卵です。",
+          "reading": "あさごはんはぱんとたまごです。",
+          "translation": "早饭是面包和鸡蛋。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-ebd5acf3ddcdc832",
+      "text": "昼御飯",
+      "reading": "ひるごはん",
+      "meanings": [
+        "午饭"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "一緒に昼御飯を食べませんか。",
+          "reading": "いっしょにひるごはんをたべませんか。",
+          "translation": "一起吃午饭吧？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-e046f049a5076c91",
+      "text": "晩御飯",
+      "reading": "ばんごはん",
+      "meanings": [
+        "晚饭"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "晩御飯は七時に食べます。",
+          "reading": "ばんごはんはしちじにたべます。",
+          "translation": "我们七点吃晚饭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-e81616a4edff66b3",
+      "text": "食べ物",
+      "reading": "たべもの",
+      "meanings": [
+        "食物"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "好きな食べ物は何ですか。",
+          "reading": "すきなたべものはなんですか。",
+          "translation": "你喜欢吃什么？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-c3d67a511b74609c",
+      "text": "飲み物",
+      "reading": "のみもの",
+      "meanings": [
+        "饮料"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "飲み物は何にしますか。",
+          "reading": "のみものはなににしますか。",
+          "translation": "你喝点什么？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-99eabc8fa7d00e1a",
+      "text": "お茶",
+      "reading": "おちゃ",
+      "meanings": [
+        "茶（多指绿茶）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "食後に温かいお茶を飲みます。",
+          "reading": "しょくごにあたたかいおちゃをのみます。",
+          "translation": "饭后我喝热茶。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f4a68016368dbfce",
+      "text": "料理",
+      "reading": "りょうり",
+      "meanings": [
+        "菜",
+        "料理",
+        "做饭"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "母の料理はおいしいです。",
+          "reading": "ははのりょうりはおいしいです。",
+          "translation": "妈妈做的菜很好吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-2fa4432b388ac911",
+      "text": "お弁当",
+      "reading": "おべんとう",
+      "meanings": [
+        "便当，盒饭"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "毎日お弁当を作ります。",
+          "reading": "まいにちおべんとうをつくります。",
+          "translation": "我每天做便当。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-accce54b7fbf9b1b",
+      "text": "カレー",
+      "reading": "カレー",
+      "meanings": [
+        "咖喱（饭）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "子どもはカレーが好きです。",
+          "reading": "こどもはかれーがすきです。",
+          "translation": "孩子们喜欢咖喱饭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9397f2c54a412f5b",
+      "text": "肉",
+      "reading": "にく",
+      "meanings": [
+        "肉"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "肉と野菜を買いました。",
+          "reading": "にくとやさいをかいました。",
+          "translation": "我买了肉和蔬菜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-fe3a71de260c380c",
+      "text": "魚",
+      "reading": "さかな",
+      "meanings": [
+        "鱼"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本人はよく魚を食べます。",
+          "reading": "にほんじんはよくさかなをたべます。",
+          "translation": "日本人经常吃鱼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-5d9ad790fabed599",
+      "text": "卵",
+      "reading": "たまご",
+      "meanings": [
+        "鸡蛋"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "冷蔵庫に卵が六つあります。",
+          "reading": "れいぞうこにたまごがむっつあります。",
+          "translation": "冰箱里有六个鸡蛋。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-27c0a8a9373f6b30",
+      "text": "牛肉",
+      "reading": "ぎゅうにく",
+      "meanings": [
+        "牛肉"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日は牛肉が安いです。",
+          "reading": "きょうはぎゅうにくがやすいです。",
+          "translation": "今天牛肉很便宜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-df2819b766a1abc4",
+      "text": "豚肉",
+      "reading": "ぶたにく",
+      "meanings": [
+        "猪肉"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "カレーに豚肉を入れます。",
+          "reading": "かれーにぶたにくをいれます。",
+          "translation": "我在咖喱里放猪肉。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-952b5d838255422b",
+      "text": "パン",
+      "reading": "パン",
+      "meanings": [
+        "面包"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "朝ごはんにパンを食べます。",
+          "reading": "あさごはんにぱんをたべます。",
+          "translation": "我早饭吃面包。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-0709408d8ed6ee1a",
+      "text": "おいしい",
+      "reading": "おいしい",
+      "meanings": [
+        "好吃",
+        "好喝"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "このケーキはとてもおいしいです。",
+          "reading": "このけーきはとてもおいしいです。",
+          "translation": "这个蛋糕非常好吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-6843553dd04757d4",
+      "text": "甘い",
+      "reading": "あまい",
+      "meanings": [
+        "甜"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "疲れたときは、甘い物が食べたくなります。",
+          "reading": "つかれたときは、あまいものがたべたくなります。",
+          "translation": "累的时候就想吃甜的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-1ca7a712552ba014",
+      "text": "辛い",
+      "reading": "からい",
+      "meanings": [
+        "辣",
+        "咸"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "このカレーは少し辛くて、おいしいです。",
+          "reading": "このかれーはすこしからくて、おいしいです。",
+          "translation": "这个咖喱有点辣，很好吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-c5c1a478a6e2dc8e",
+      "text": "お腹",
+      "reading": "おなか",
+      "meanings": [
+        "肚子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お腹がいっぱいです。",
+          "reading": "おなかがいっぱいです。",
+          "translation": "我吃饱了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-6e8c2de0d90b7fca",
+      "text": "塩",
+      "reading": "しお",
+      "meanings": [
+        "盐"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "塩を少し入れてください。",
+          "reading": "しおをすこしいれてください。",
+          "translation": "请放一点盐。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-048ec6d0c745bcac",
+      "text": "砂糖",
+      "reading": "さとう",
+      "meanings": [
+        "糖，白糖"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "コーヒーに砂糖を入れますか。",
+          "reading": "こーひーにさとうをいれますか。",
+          "translation": "你咖啡里放糖吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-890ea281f9baf7c9",
+      "text": "醤油",
+      "reading": "しょうゆ",
+      "meanings": [
+        "酱油"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "刺身に醤油をつけて食べます。",
+          "reading": "さしみにしょうゆをつけてたべます。",
+          "translation": "生鱼片蘸酱油吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-1c0476f47397a52e",
+      "text": "作る",
+      "reading": "つくる",
+      "meanings": [
+        "做（饭）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "料理を作るのが好きです。",
+          "reading": "りょうりをつくるのがすきです。",
+          "translation": "我喜欢做饭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-8f612ce070a13321",
+      "text": "台所",
+      "reading": "だいどころ",
+      "meanings": [
+        "厨房"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "母は台所にいます。",
+          "reading": "はははだいどころにいます。",
+          "translation": "妈妈在厨房。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-dbfa4d3a4155f107",
+      "text": "箸",
+      "reading": "はし",
+      "meanings": [
+        "筷子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "箸の使い方が上手ですね。",
+          "reading": "はしのつかいかたがじょうずですね。",
+          "translation": "你筷子用得真好！"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-138f76b1b7de3133",
+      "text": "お皿",
+      "reading": "おさら",
+      "meanings": [
+        "盘子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お皿を洗いましょうか。",
+          "reading": "おさらをあらいましょうか。",
+          "translation": "我来洗盘子吧？"
+        }
+      ]
+    },
+    {
+      "id": "w-e467ded379678353",
+      "text": "レストラン",
+      "reading": "レストラン",
+      "meanings": [
+        "餐厅，西餐厅"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "駅の近くにいいレストランがあります。",
+          "reading": "えきのちかくにいいれすとらんがあります。",
+          "translation": "车站附近有一家不错的餐厅。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-d7cf2dce61be6175",
+      "text": "食堂",
+      "reading": "しょくどう",
+      "meanings": [
+        "食堂",
+        "小饭馆"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "大学の食堂は安くておいしいです。",
+          "reading": "だいがくのしょくどうはやすくておいしいです。",
+          "translation": "大学食堂又便宜又好吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-76fe0a02c3b80618",
+      "text": "米",
+      "reading": "こめ",
+      "meanings": [
+        "大米"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この米は新潟の米です。",
+          "reading": "このこめはにいがたのこめです。",
+          "translation": "这是新潟产的大米。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-c1dbd1ca7f76f524",
+      "text": "味",
+      "reading": "あじ",
+      "meanings": [
+        "味道"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このスープはいい味ですね。",
+          "reading": "このすーぷはいいあじですね。",
+          "translation": "这个汤味道真不错。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-455b430dc080a2dd",
+      "text": "空く",
+      "reading": "すく",
+      "meanings": [
+        "（肚子）饿"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "お腹が空くと、元気が出ません。",
+          "reading": "おなかがすくと、げんきがでません。",
+          "translation": "肚子一饿就没精神。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a95e3c7701a130c7",
+      "text": "焼く",
+      "reading": "やく",
+      "meanings": [
+        "烤",
+        "煎"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "魚を焼くのは難しいです。",
+          "reading": "さかなをやくのはむずかしいです。",
+          "translation": "烤鱼很难。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-1e4bb86c5acbbcb5",
+      "text": "注文",
+      "reading": "ちゅうもん",
+      "meanings": [
+        "点菜",
+        "订购"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ご注文はお決まりですか。",
+          "reading": "ごちゅうもんはおきまりですか。",
+          "translation": "您决定点什么了吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-862658451a8a573b",
+      "text": "いただきます",
+      "reading": "いただきます",
+      "meanings": [
+        "（开饭前）我开动了"
+      ],
+      "pos": [
+        "惯用表达"
+      ],
+      "examples": [
+        {
+          "text": "みんなで「いただきます」と言いました。",
+          "reading": "みんなで「いただきます」といいました。",
+          "translation": "大家一起说了“我开动了”。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          5
+        ]
+      }
+    },
+    {
+      "id": "w-ed58240a59697a5d",
+      "text": "メニュー",
+      "reading": "メニュー",
+      "meanings": [
+        "菜单"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "すみません、メニューをください。",
+          "reading": "すみません、めにゅーをください。",
+          "translation": "不好意思，请给我菜单。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-17a648a87fb02e8a",
+      "text": "寿司",
+      "reading": "すし",
+      "meanings": [
+        "寿司"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日曜日に家族と寿司を食べました。",
+          "reading": "にちようびにかぞくとすしをたべました。",
+          "translation": "星期天和家人一起吃了寿司。"
+        }
+      ]
+    },
+    {
+      "id": "w-f44610d9d5126aeb",
+      "text": "天ぷら",
+      "reading": "てんぷら",
+      "meanings": [
+        "天妇罗"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "えびの天ぷらが大好きです。",
+          "reading": "えびのてんぷらがだいすきです。",
+          "translation": "我非常喜欢炸虾天妇罗。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ed4e38364846d762",
+      "text": "味噌汁",
+      "reading": "みそしる",
+      "meanings": [
+        "味噌汤"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "朝はいつも味噌汁を飲みます。",
+          "reading": "あさはいつもみそしるをのみます。",
+          "translation": "我早上总是喝味噌汤。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-f017c483f8516ee6",
+      "text": "ラーメン",
+      "reading": "ラーメン",
+      "meanings": [
+        "拉面"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この店のラーメンはとても人気があります。",
+          "reading": "このみせのらーめんはとてもにんきがあります。",
+          "translation": "这家店的拉面很受欢迎。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-48ebc4d50bfa1991",
+      "text": "豆腐",
+      "reading": "とうふ",
+      "meanings": [
+        "豆腐"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "味噌汁に豆腐を入れました。",
+          "reading": "みそしるにとうふをいれました。",
+          "translation": "我在味噌汤里放了豆腐。"
+        }
+      ]
+    },
+    {
+      "id": "w-b0accd1c3b4e1990",
+      "text": "ごちそうさまでした",
+      "reading": "ごちそうさまでした",
+      "meanings": [
+        "（饭后）谢谢款待，我吃好了"
+      ],
+      "pos": [
+        "惯用表达"
+      ],
+      "examples": [
+        {
+          "text": "ごちそうさまでした。おいしかったです。",
+          "reading": "ごちそうさまでした。おいしかったです。",
+          "translation": "谢谢款待，非常好吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          7
+        ]
+      }
+    }
+  ]
+}

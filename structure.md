@@ -221,6 +221,35 @@
 | [ja-jlpt-n2.json](words-list/ja/ja-jlpt-n2.json) | JLPT N2 词汇、假名读音和中文释义。 |
 | [ja-jlpt-n1.json](words-list/ja/ja-jlpt-n1.json) | JLPT N1 词汇、假名读音和中文释义。 |
 
+### `words-list/ja/` · 主题日语词库
+
+每个主题可单独学习、测试或加入分组。跨主题重复的词条分别记录进度。
+
+| 文件 | 词库 | 词条数 |
+| --- | --- | ---: |
+| [ja-topic-numbers.json](words-list/ja/ja-topic-numbers.json) | 主题日语-数字 | 45 |
+| [ja-topic-colors.json](words-list/ja/ja-topic-colors.json) | 主题日语-颜色 | 39 |
+| [ja-topic-days-and-months.json](words-list/ja/ja-topic-days-and-months.json) | 主题日语-日期与月份 | 44 |
+| [ja-topic-family.json](words-list/ja/ja-topic-family.json) | 主题日语-家庭 | 43 |
+| [ja-topic-body.json](words-list/ja/ja-topic-body.json) | 主题日语-身体 | 43 |
+| [ja-topic-feelings.json](words-list/ja/ja-topic-feelings.json) | 主题日语-情绪 | 41 |
+| [ja-topic-jobs.json](words-list/ja/ja-topic-jobs.json) | 主题日语-职业 | 42 |
+| [ja-topic-food.json](words-list/ja/ja-topic-food.json) | 主题日语-食物 | 44 |
+| [ja-topic-fruits-and-vegetables.json](words-list/ja/ja-topic-fruits-and-vegetables.json) | 主题日语-水果和蔬菜 | 38 |
+| [ja-topic-japanese-dishes.json](words-list/ja/ja-topic-japanese-dishes.json) | 主题日语-和食与日本料理 | 40 |
+| [ja-topic-weather.json](words-list/ja/ja-topic-weather.json) | 主题日语-天气 | 44 |
+| [ja-topic-seasons.json](words-list/ja/ja-topic-seasons.json) | 主题日语-季节 | 41 |
+| [ja-topic-animals.json](words-list/ja/ja-topic-animals.json) | 主题日语-动物 | 41 |
+| [ja-topic-transportation.json](words-list/ja/ja-topic-transportation.json) | 主题日语-交通 | 38 |
+| [ja-topic-clothes.json](words-list/ja/ja-topic-clothes.json) | 主题日语-服装 | 39 |
+| [ja-topic-school.json](words-list/ja/ja-topic-school.json) | 主题日语-学校 | 44 |
+| [ja-topic-traditional-culture.json](words-list/ja/ja-topic-traditional-culture.json) | 主题日语-日本传统文化 | 37 |
+| [ja-topic-new-year.json](words-list/ja/ja-topic-new-year.json) | 主题日语-日本新年 | 45 |
+| [ja-topic-folk-tales.json](words-list/ja/ja-topic-folk-tales.json) | 主题日语-日本民间故事 | 40 |
+| [ja-topic-doraemon.json](words-list/ja/ja-topic-doraemon.json) | 主题日语-哆啦A梦 | 42 |
+| [ja-topic-anime-and-manga.json](words-list/ja/ja-topic-anime-and-manga.json) | 主题日语-动漫与漫画 | 40 |
+| [ja-topic-japanese-history.json](words-list/ja/ja-topic-japanese-history.json) | 主题日语-日本历史 | 40 |
+
 ### `public/` · 应用图标
 
 | 文件 | 职责 |

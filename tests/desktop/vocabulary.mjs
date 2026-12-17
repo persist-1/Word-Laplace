@@ -44,11 +44,19 @@ try {
   await role(p, "button", "设置").waitFor();
   const state = await saved();
   assert.deepEqual(
-    state.books.filter((b) => b.language === "ja").map((b) => b.total),
+    state.books.filter((b) => b.id.startsWith("ja-jlpt-")).map((b) => b.total),
     [725, 666, 1761, 1938, 3542],
   );
-  assert.equal(state.books.length, 8);
+  const topics = state.books.filter((b) => b.id.startsWith("ja-topic-"));
+  assert.equal(topics.length, 22);
+  assert.equal(state.books.length, 8 + topics.length);
   assert.equal(state.records.length, 0);
+  await shot("default-groups");
+  await click("查看分组主题日语合集");
+  assert.equal(await p.locator(".group-member").count(), topics.length);
+  await shot("topic-group");
+  await click("关闭弹窗");
+  await select("词库视图", "全部词库");
   await select("当前词库", "日语 N5 词汇");
   await click("查看日语 N5 词汇");
   const search = role(p, "textbox", "搜索单词");
@@ -217,8 +225,8 @@ try {
   await shot("10-report");
   await click("关闭弹窗");
   await click("词库管理");
-  for (const n of [4, 3, 2, 1]) {
-    const name = "日语 N" + n + " 词汇";
+  for (const n of ["numbers", 4, 3, 2, 1]) {
+    const name = n === "numbers" ? "主题日语-数字" : "日语 N" + n + " 词汇";
     await select("当前词库", name);
     await click("学习");
     await p.getByLabel("新词数量", { exact: true }).fill("1");
@@ -232,7 +240,11 @@ try {
       await mini.locator(".mini-word-line h1").innerText(),
       word.text,
     );
-    await shot("learn-n" + n, mini);
+    if (n === "numbers") {
+      assert.equal(word.text, "一");
+      await role(mini, "button", "查看声调 いち 2").waitFor();
+    }
+    await shot(n === "numbers" ? "learn-numbers" : "learn-n" + n, mini);
     await click("结束学习", mini);
     await role(mini, "button", "查看学习记录").waitFor();
   }
@@ -304,9 +316,24 @@ try {
   await mini.keyboard.press("Escape");
   await grip.press("Home");
   await click("结束学习", mini);
+  await role(mini, "button", "查看学习记录").waitFor();
+  await select("当前词库", "主题日语-数字");
+  await click("测试");
+  await select("词汇范围", "全部词汇");
+  await select("出题顺序", "顺序测试");
+  await select("出题方向", "原词 → 读音");
+  await click("开始测试");
+  await mini.locator(".answer-option").first().waitFor();
+  assert.equal((await saved()).session.bookId, "ja-topic-numbers");
+  assert.equal(await mini.locator(".pitch-trigger").count(), 0);
+  await choose("いち", "test-numbers");
+  await mini.locator(".mini-word-line h1").filter({ hasText: "二" }).waitFor();
+  await click("结束测试", mini);
+  await role(mini, "button", "查看测试报告").waitFor();
+  assert.equal((await saved()).records[0].answers[0].result, "correct");
   assert.deepEqual(errors, []);
   console.log(
-    "JLPT search, editing, both reading directions, spelling, learning and independent report passed",
+    "JLPT and topic books: search, editing, readings, spelling, learning and independent tests passed",
   );
 } catch (error) {
   console.error((await p.locator("body").innerText()).slice(-350));

@@ -64,6 +64,12 @@ if (!ready) {
 const app = await electron.launch({ args: [root], env });
 const errors = [];
 let page;
+async function showAllBooks() {
+  const view = page.getByRole("combobox", { name: "词库视图", exact: true });
+  if ((await view.innerText()) === "全部词库") return;
+  await view.click();
+  await page.getByRole("option", { name: "全部词库", exact: true }).click();
+}
 try {
   page = await app.firstWindow();
   page.on("pageerror", (e) => errors.push(e.message));
@@ -73,6 +79,9 @@ try {
     animations: "disabled",
     path: path.join(out, "01-library-1120.png"),
   });
+  assert.equal(await page.locator(".group-card").count(), 3);
+  assert.equal(await page.locator(".book-card").count(), 4);
+  await showAllBooks();
   assert.equal(await page.locator(".book-card").count(), 6);
   await page
     .getByRole("textbox", { name: "搜索词库", exact: true })
@@ -216,6 +225,7 @@ try {
   });
   await page.getByRole("button", { name: "关闭弹窗" }).click();
   await page.getByRole("button", { name: "词库管理", exact: true }).click();
+  await showAllBooks();
   await page.locator(".book-open").first().click();
   await page.locator(".word-table tbody tr").first().waitFor();
   await page.screenshot({
@@ -354,6 +364,7 @@ try {
     true,
   );
   await page.getByRole("button", { name: "词库管理", exact: true }).click();
+  await showAllBooks();
   await page.locator(".book-open").first().click();
   await page.locator(".word-table tbody tr").first().waitFor();
   const firstWord = await page

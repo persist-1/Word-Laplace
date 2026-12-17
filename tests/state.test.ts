@@ -184,6 +184,39 @@ test("旧配置迁移幂等，剔除悬空成员并保留双窗及任务", () =>
   assert.deepEqual(normalize(first), first);
 });
 
+test("默认分组按目录引用原词库，日常英语单独保留", () => {
+  const [ielts, jlpt, topics] = defaults.groups;
+  assert.deepEqual(ielts.bookIds, ["IELTS_Listen_Basic", "IELTS_Basic"]);
+  assert.deepEqual(jlpt.bookIds, [5, 4, 3, 2, 1].map((n) => "ja-jlpt-n" + n));
+  assert.deepEqual(
+    topics.bookIds,
+    defaults.books.filter((b) => b.id.startsWith("ja-topic-")).map((b) => b.id),
+  );
+  const groupedIds = defaults.groups.flatMap((g) => g.bookIds);
+  assert.deepEqual(
+    defaults.books.filter((b) => !groupedIds.includes(b.id)).map((b) => b.id),
+    ["Daliy_Words"],
+  );
+});
+
+test("只为旧存档补一次分组，不覆盖同名组，不恢复已删除的成员或分组", () => {
+  const own = { ...group, name: "雅思合集", bookIds: ["Daliy_Words"] };
+  const first = normalize({
+    ...defaults,
+    builtinGroupsAdded: undefined,
+    books: defaults.books.filter((b) => b.id !== "ja-jlpt-n3"),
+    groups: [own],
+    selected: own.id,
+  });
+  assert.deepEqual(first.groups.map((g) => g.name), ["雅思合集", "JLPT词库", "主题日语合集"]);
+  assert.deepEqual(first.groups[0], own);
+  assert.equal(first.selected, own.id);
+  assert.ok(!first.groups[1].bookIds.includes("ja-jlpt-n3"));
+  const edited = { ...first.groups[1], name: "自选", bookIds: ["ja-jlpt-n2"] };
+  const groups = [own, edited];
+  assert.deepEqual(normalize({ ...first, groups }).groups, groups);
+});
+
 test("日历按本地年月分桶，今天跨月跨年不误标，进行中不重复计入", () => {
   const s = grouped();
   const record = finishRecord(s.session!);

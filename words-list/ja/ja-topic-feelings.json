@@ -1,0 +1,956 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-feelings",
+  "name": "主题日语-情绪",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/feelings"
+  },
+  "entries": [
+    {
+      "id": "w-1f517952fd5c0709",
+      "text": "楽しい",
+      "reading": "たのしい",
+      "meanings": [
+        "快乐，愉快"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "友達と話すのは楽しいです。",
+          "reading": "ともだちとはなすのはたのしいです。",
+          "translation": "和朋友聊天很开心。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-ae8f6c2e55db459d",
+      "text": "困る",
+      "reading": "こまる",
+      "meanings": [
+        "为难，难办"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "財布をなくして、困っています。",
+          "reading": "さいふをなくして、こまっています。",
+          "translation": "我把钱包弄丢了，正发愁呢。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-e1af3ccb508faa2d",
+      "text": "好き",
+      "reading": "すき",
+      "meanings": [
+        "喜欢"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "私は猫が好きです。",
+          "reading": "わたしはねこがすきです。",
+          "translation": "我喜欢猫。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-b73d3d2f354634df",
+      "text": "大好き",
+      "reading": "だいすき",
+      "meanings": [
+        "非常喜欢"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "子供のころから甘い物が大好きです。",
+          "reading": "こどものころからあまいものがだいすきです。",
+          "translation": "我从小就特别喜欢吃甜食。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-4011f8b701d5be33",
+      "text": "嫌い",
+      "reading": "きらい",
+      "meanings": [
+        "讨厌，不喜欢"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "私は虫が嫌いです。",
+          "reading": "わたしはむしがきらいです。",
+          "translation": "我讨厌虫子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-7c17ef3d754ab5f2",
+      "text": "嫌",
+      "reading": "いや",
+      "meanings": [
+        "讨厌，不愿意"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "雨の日は嫌ですね。",
+          "reading": "あめのひはいやですね。",
+          "translation": "下雨天真讨厌啊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-ea1caac74e9bb0ad",
+      "text": "面白い",
+      "reading": "おもしろい",
+      "meanings": [
+        "有趣，好玩"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "この漫画はとても面白いです。",
+          "reading": "このまんがはとてもおもしろいです。",
+          "translation": "这部漫画非常有意思。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-d4d8b8a1ff62490a",
+      "text": "つまらない",
+      "reading": "つまらない",
+      "meanings": [
+        "无聊，没意思"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "この番組はつまらないです。",
+          "reading": "このばんぐみはつまらないです。",
+          "translation": "这个节目很无聊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-2b90751d90667149",
+      "text": "元気",
+      "reading": "げんき",
+      "meanings": [
+        "精神，有活力"
+      ],
+      "pos": [
+        "な形容词",
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "祖父は八十歳ですが、とても元気です。",
+          "reading": "そふははちじゅっさいですが、とてもげんきです。",
+          "translation": "我爷爷八十岁了，身体还很硬朗。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-132e4e08e3d41137",
+      "text": "疲れる",
+      "reading": "つかれる",
+      "meanings": [
+        "累，疲劳"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "今日は仕事で疲れました。",
+          "reading": "きょうはしごとでつかれました。",
+          "translation": "今天工作很累。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-56aca470b4b7b568",
+      "text": "大丈夫",
+      "reading": "だいじょうぶ",
+      "meanings": [
+        "没关系，不要紧"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "顔色が悪いですね。大丈夫ですか。",
+          "reading": "かおいろがわるいですね。だいじょうぶですか。",
+          "translation": "你脸色不太好，没事吧？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-759d561b822a2bf1",
+      "text": "嬉しい",
+      "reading": "うれしい",
+      "meanings": [
+        "高兴，开心"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "プレゼントをもらって、とても嬉しいです。",
+          "reading": "ぷれぜんとをもらって、とてもうれしいです。",
+          "translation": "收到礼物，我非常高兴。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-076fff49a93be5ff",
+      "text": "喜ぶ",
+      "reading": "よろこぶ",
+      "meanings": [
+        "高兴，喜悦"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "母はプレゼントをとても喜びました。",
+          "reading": "はははぷれぜんとをとてもよろこびました。",
+          "translation": "妈妈收到礼物非常高兴。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-57dcca623c55a1a5",
+      "text": "笑う",
+      "reading": "わらう",
+      "meanings": [
+        "笑"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "子供たちが楽しそうに笑っています。",
+          "reading": "こどもたちがたのしそうにわらっています。",
+          "translation": "孩子们开心地笑着。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b333f86c52015aa7",
+      "text": "楽しみ",
+      "reading": "たのしみ",
+      "meanings": [
+        "期待，盼望"
+      ],
+      "pos": [
+        "名词",
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "来週の旅行が楽しみです。",
+          "reading": "らいしゅうのりょこうがたのしみです。",
+          "translation": "我很期待下周的旅行。"
+        }
+      ]
+    },
+    {
+      "id": "w-524415d7424bbfb9",
+      "text": "安心",
+      "reading": "あんしん",
+      "meanings": [
+        "放心，安心"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "息子から電話があって、安心しました。",
+          "reading": "むすこからでんわがあって、あんしんしました。",
+          "translation": "儿子来了电话，我就放心了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ab4b9200b33f5da8",
+      "text": "悲しい",
+      "reading": "かなしい",
+      "meanings": [
+        "悲伤，难过"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "友達が国に帰って、悲しいです。",
+          "reading": "ともだちがくににかえって、かなしいです。",
+          "translation": "朋友回国了，我很难过。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-620ee3695afcfbf0",
+      "text": "寂しい",
+      "reading": "さびしい",
+      "meanings": [
+        "寂寞，孤单"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "一人で住んでいるので、少し寂しいです。",
+          "reading": "ひとりですんでいるので、すこしさびしいです。",
+          "translation": "我一个人住，有点寂寞。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-6bbee891237cd2e5",
+      "text": "泣く",
+      "reading": "なく",
+      "meanings": [
+        "哭"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "赤ちゃんが泣いています。",
+          "reading": "あかちゃんがないています。",
+          "translation": "宝宝在哭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-5a0fb999a035ba13",
+      "text": "残念",
+      "reading": "ざんねん",
+      "meanings": [
+        "遗憾，可惜"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "パーティーに行けなくて、残念です。",
+          "reading": "ぱーてぃーにいけなくて、ざんねんです。",
+          "translation": "去不了派对，真遗憾。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-76398f79d214bcbb",
+      "text": "心配",
+      "reading": "しんぱい",
+      "meanings": [
+        "担心"
+      ],
+      "pos": [
+        "名词",
+        "な形容词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "母はいつも私のことを心配しています。",
+          "reading": "はははいつもわたしのことをしんぱいしています。",
+          "translation": "妈妈总是担心我。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-1134c7e645fda3e0",
+      "text": "怖い",
+      "reading": "こわい",
+      "meanings": [
+        "可怕",
+        "害怕"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "地震はとても怖いです。",
+          "reading": "じしんはとてもこわいです。",
+          "translation": "地震非常可怕。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-dffc871cba5c8115",
+      "text": "恥ずかしい",
+      "reading": "はずかしい",
+      "meanings": [
+        "害羞，难为情"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "みんなの前で歌うのは恥ずかしいです。",
+          "reading": "みんなのまえでうたうのははずかしいです。",
+          "translation": "在大家面前唱歌很难为情。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-a211dfae897e6b8c",
+      "text": "怒る",
+      "reading": "おこる",
+      "meanings": [
+        "生气",
+        "训斥"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "父は怒ると怖いです。",
+          "reading": "ちちはおこるとこわいです。",
+          "translation": "我爸爸生起气来很可怕。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-3c96f27bd91d7a59",
+      "text": "驚く",
+      "reading": "おどろく",
+      "meanings": [
+        "吃惊，惊讶"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "そのニュースを聞いて、驚きました。",
+          "reading": "そのにゅーすをきいて、おどろきました。",
+          "translation": "听到那个消息，我很吃惊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-b5ec430adf57aad2",
+      "text": "びっくり",
+      "reading": "びっくり",
+      "meanings": [
+        "吓一跳"
+      ],
+      "pos": [
+        "副词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "急に犬がほえて、びっくりしました。",
+          "reading": "きゅうにいぬがほえて、びっくりしました。",
+          "translation": "狗突然叫起来，吓了我一跳。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-f7fe1bc303c9b4b8",
+      "text": "興味",
+      "reading": "きょうみ",
+      "meanings": [
+        "兴趣"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本の歴史に興味があります。",
+          "reading": "にほんのれきしにきょうみがあります。",
+          "translation": "我对日本历史感兴趣。"
+        }
+      ]
+    },
+    {
+      "id": "w-5e44a3ab4272b047",
+      "text": "気持ち",
+      "reading": "きもち",
+      "meanings": [
+        "心情，感受",
+        "（気持ちがいい）舒服"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "温泉は気持ちがいいですね。",
+          "reading": "おんせんはきもちがいいですね。",
+          "translation": "泡温泉真舒服啊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-581da1eee27d86ea",
+      "text": "心",
+      "reading": "こころ",
+      "meanings": [
+        "心，内心"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "彼は心の優しい人です。",
+          "reading": "かれはこころのやさしいひとです。",
+          "translation": "他是个心地善良的人。"
+        }
+      ]
+    },
+    {
+      "id": "w-2678defdd6cd8bd4",
+      "text": "気分",
+      "reading": "きぶん",
+      "meanings": [
+        "心情",
+        "身体感觉"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日は気分がいいです。",
+          "reading": "きょうはきぶんがいいです。",
+          "translation": "我今天心情很好。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-fa64f0dc2bf66b15",
+      "text": "眠い",
+      "reading": "ねむい",
+      "meanings": [
+        "困，想睡觉"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "昨日遅く寝たので、眠いです。",
+          "reading": "きのうおそくねたので、ねむいです。",
+          "translation": "昨天睡得晚，现在很困。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-39fd577111c3d03d",
+      "text": "頑張る",
+      "reading": "がんばる",
+      "meanings": [
+        "努力，加油"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "明日の試合、頑張ってください。",
+          "reading": "あしたのしあい、がんばってください。",
+          "translation": "明天的比赛加油！"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-47db648de257bb12",
+      "text": "幸せ",
+      "reading": "しあわせ",
+      "meanings": [
+        "幸福"
+      ],
+      "pos": [
+        "な形容词",
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "家族と一緒にいると幸せです。",
+          "reading": "かぞくといっしょにいるとしあわせです。",
+          "translation": "和家人在一起我很幸福。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-0d6c3bd8577b2839",
+      "text": "笑顔",
+      "reading": "えがお",
+      "meanings": [
+        "笑脸，笑容"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "彼女の笑顔が好きです。",
+          "reading": "かのじょのえがおがすきです。",
+          "translation": "我喜欢她的笑容。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-48fc9c79ec855ad4",
+      "text": "涙",
+      "reading": "なみだ",
+      "meanings": [
+        "眼泪"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "嬉しくて、涙が出ました。",
+          "reading": "うれしくて、なみだがでました。",
+          "translation": "我高兴得流下了眼泪。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-342c5caea24ca6d3",
+      "text": "がっかり",
+      "reading": "がっかり",
+      "meanings": [
+        "失望，灰心"
+      ],
+      "pos": [
+        "副词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "試験に落ちて、がっかりしました。",
+          "reading": "しけんにおちて、がっかりしました。",
+          "translation": "考试没通过，我很失望。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-16bba1c6c9cfd436",
+      "text": "不安",
+      "reading": "ふあん",
+      "meanings": [
+        "不安，担心"
+      ],
+      "pos": [
+        "な形容词",
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "初めての仕事なので、少し不安です。",
+          "reading": "はじめてのしごとなので、すこしふあんです。",
+          "translation": "这是我第一份工作，有点不安。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-fa59f076f0d0ccda",
+      "text": "緊張",
+      "reading": "きんちょう",
+      "meanings": [
+        "紧张"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "スピーチの前は、とても緊張します。",
+          "reading": "すぴーちのまえは、とてもきんちょうします。",
+          "translation": "演讲前我非常紧张。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-932949abe86ebb3a",
+      "text": "いらいら",
+      "reading": "いらいら",
+      "meanings": [
+        "烦躁，焦躁"
+      ],
+      "pos": [
+        "副词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "電車が来なくて、いらいらしました。",
+          "reading": "でんしゃがこなくて、いらいらしました。",
+          "translation": "电车迟迟不来，我很烦躁。"
+        }
+      ]
+    },
+    {
+      "id": "w-6b7a9e429aae9dd1",
+      "text": "感動",
+      "reading": "かんどう",
+      "meanings": [
+        "感动"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "その映画にとても感動しました。",
+          "reading": "そのえいがにとてもかんどうしました。",
+          "translation": "那部电影让我非常感动。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-22a5bc6a778160a2",
+      "text": "感じる",
+      "reading": "かんじる",
+      "meanings": [
+        "感觉，感到"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "春の風を感じます。",
+          "reading": "はるのかぜをかんじます。",
+          "translation": "我感受到了春风。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    }
+  ]
+}

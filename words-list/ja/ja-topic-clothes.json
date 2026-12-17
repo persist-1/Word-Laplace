@@ -1,0 +1,899 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-clothes",
+  "name": "主题日语-服装",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/clothes"
+  },
+  "entries": [
+    {
+      "id": "w-31e24abcdbefa0c0",
+      "text": "服",
+      "reading": "ふく",
+      "meanings": [
+        "衣服"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "新しい服を買いました。",
+          "reading": "あたらしいふくをかいました。",
+          "translation": "我买了新衣服。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-323bee8f498c862c",
+      "text": "洋服",
+      "reading": "ようふく",
+      "meanings": [
+        "西式服装",
+        "衣服"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "姉は洋服がたくさんあります。",
+          "reading": "あねはようふくがたくさんあります。",
+          "translation": "我姐姐有很多衣服。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-2fa130f5fe04c3e9",
+      "text": "シャツ",
+      "reading": "シャツ",
+      "meanings": [
+        "衬衫",
+        "T恤"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "白いシャツを洗いました。",
+          "reading": "しろいしゃつをあらいました。",
+          "translation": "我洗了白衬衫。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-19c16248a6ef6be8",
+      "text": "セーター",
+      "reading": "セーター",
+      "meanings": [
+        "毛衣"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "母がセーターを編んでくれました。",
+          "reading": "ははがせーたーをあんでくれました。",
+          "translation": "妈妈给我织了一件毛衣。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-8f52cf396d7934d7",
+      "text": "コート",
+      "reading": "コート",
+      "meanings": [
+        "大衣"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "寒いのでコートを着ます。",
+          "reading": "さむいのでこーとをきます。",
+          "translation": "天冷，我穿大衣。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-a2ab96368356c7eb",
+      "text": "上着",
+      "reading": "うわぎ",
+      "meanings": [
+        "外套，外衣"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "暑いので上着を脱ぎました。",
+          "reading": "あついのでうわぎをぬぎました。",
+          "translation": "太热了，我脱了外套。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-7a9ea6f08b336f07",
+      "text": "ズボン",
+      "reading": "ズボン",
+      "meanings": [
+        "裤子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このズボンは少し長いです。",
+          "reading": "このずぼんはすこしながいです。",
+          "translation": "这条裤子有点长。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-2331522e629af0c1",
+      "text": "スカート",
+      "reading": "スカート",
+      "meanings": [
+        "裙子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "短いスカートは寒いです。",
+          "reading": "みじかいすかーとはさむいです。",
+          "translation": "穿短裙很冷。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-79dd3137ca885aaa",
+      "text": "靴",
+      "reading": "くつ",
+      "meanings": [
+        "鞋"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この靴は少し小さいです。",
+          "reading": "このくつはすこしちいさいです。",
+          "translation": "这双鞋有点小。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-67b3a7bf9d049f67",
+      "text": "靴下",
+      "reading": "くつした",
+      "meanings": [
+        "袜子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この靴下はとても暖かいです。",
+          "reading": "このくつしたはとてもあたたかいです。",
+          "translation": "这双袜子很暖和。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-6776bb5af6222d7e",
+      "text": "帽子",
+      "reading": "ぼうし",
+      "meanings": [
+        "帽子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "かわいい帽子を買いました。",
+          "reading": "かわいいぼうしをかいました。",
+          "translation": "我买了一顶可爱的帽子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a72809ef45c97b77",
+      "text": "めがね",
+      "reading": "めがね",
+      "meanings": [
+        "眼镜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "父はめがねをかけています。",
+          "reading": "ちちはめがねをかけています。",
+          "translation": "我爸爸戴着眼镜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-550f25f7b1cb2c2e",
+      "text": "ネクタイ",
+      "reading": "ネクタイ",
+      "meanings": [
+        "领带"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "父の日にネクタイをあげました。",
+          "reading": "ちちのひにねくたいをあげました。",
+          "translation": "父亲节我送了一条领带。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-3af3f59b8d63d96b",
+      "text": "かばん",
+      "reading": "かばん",
+      "meanings": [
+        "包"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "かばんに財布を入れました。",
+          "reading": "かばんにさいふをいれました。",
+          "translation": "我把钱包放进了包里。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-6224f78b2eff9c9b",
+      "text": "ポケット",
+      "reading": "ポケット",
+      "meanings": [
+        "口袋，兜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "鍵はポケットの中です。",
+          "reading": "かぎはぽけっとのなかです。",
+          "translation": "钥匙在口袋里。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-f5e2dcfedc5d5b67",
+      "text": "着る",
+      "reading": "きる",
+      "meanings": [
+        "穿（上衣、连衣裙等）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "結婚式に着る服がありません。",
+          "reading": "けっこんしきにきるふくがありません。",
+          "translation": "我没有参加婚礼穿的衣服。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d604e59edc2346f8",
+      "text": "脱ぐ",
+      "reading": "ぬぐ",
+      "meanings": [
+        "脱"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "家に入る時は、靴を脱ぐのを忘れないでください。",
+          "reading": "いえにはいるときは、くつをぬぐのをわすれないでください。",
+          "translation": "进屋时别忘了脱鞋。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-7ed8c5a89c3af189",
+      "text": "履く",
+      "reading": "はく",
+      "meanings": [
+        "穿（鞋、裤子、裙子、袜子）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "妹はもう一人で靴を履くことができます。",
+          "reading": "いもうとはもうひとりでくつをはくことができます。",
+          "translation": "妹妹已经能自己穿鞋了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c23ef44099f08745",
+      "text": "かける",
+      "reading": "かける",
+      "meanings": [
+        "戴（眼镜）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "めがねをかけると、よく見えます。",
+          "reading": "めがねをかけると、よくみえます。",
+          "translation": "戴上眼镜就看得很清楚。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-cbf2ab055fba76da",
+      "text": "締める",
+      "reading": "しめる",
+      "meanings": [
+        "系（领带、腰带）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "ネクタイを締めるのは苦手です。",
+          "reading": "ねくたいをしめるのはにがてです。",
+          "translation": "我不擅长系领带。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-66e340e200626892",
+      "text": "デパート",
+      "reading": "デパート",
+      "meanings": [
+        "百货商店"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "デパートで新しいコートを買いました。",
+          "reading": "でぱーとであたらしいこーとをかいました。",
+          "translation": "我在百货商店买了一件新大衣。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-431b469a87641415",
+      "text": "枚",
+      "reading": "まい",
+      "meanings": [
+        "件",
+        "张（薄平物的量词）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "Tシャツを二枚買いました。",
+          "reading": "てぃーしゃつをにまいかいました。",
+          "translation": "我买了两件T恤。"
+        }
+      ]
+    },
+    {
+      "id": "w-b99bbe23b743634f",
+      "text": "洗濯",
+      "reading": "せんたく",
+      "meanings": [
+        "洗衣服"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日曜日に洗濯をします。",
+          "reading": "にちようびにせんたくをします。",
+          "translation": "我星期天洗衣服。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-69d9bfce9ba18c23",
+      "text": "着物",
+      "reading": "きもの",
+      "meanings": [
+        "和服"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "成人式で着物を着ました。",
+          "reading": "せいじんしきできものをきました。",
+          "translation": "我在成人礼上穿了和服。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-58d372ff64c01276",
+      "text": "スーツ",
+      "reading": "スーツ",
+      "meanings": [
+        "西装，套装"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "会社にはスーツで行きます。",
+          "reading": "かいしゃにはすーつでいきます。",
+          "translation": "我穿西装去公司。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-e40cdc84bef737d8",
+      "text": "下着",
+      "reading": "したぎ",
+      "meanings": [
+        "内衣"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "旅行に下着を三枚持って行きます。",
+          "reading": "りょこうにしたぎをさんまいもっていきます。",
+          "translation": "去旅行我带三套内衣。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-721da948d0634f3a",
+      "text": "手袋",
+      "reading": "てぶくろ",
+      "meanings": [
+        "手套"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "冬は手袋が要ります。",
+          "reading": "ふゆはてぶくろがいります。",
+          "translation": "冬天需要手套。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-4e4c14e2d9625d21",
+      "text": "店員",
+      "reading": "てんいん",
+      "meanings": [
+        "店员"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "店員さんにサイズを聞きました。",
+          "reading": "てんいんさんにさいずをききました。",
+          "translation": "我向店员问了尺码。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b707f323218cd172",
+      "text": "値段",
+      "reading": "ねだん",
+      "meanings": [
+        "价格"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このコートの値段はいくらですか。",
+          "reading": "このこーとのねだんはいくらですか。",
+          "translation": "这件大衣多少钱？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-8965d869a0d532d7",
+      "text": "かぶる",
+      "reading": "かぶる",
+      "meanings": [
+        "戴（帽子）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "夏は帽子をかぶるといいですよ。",
+          "reading": "なつはぼうしをかぶるといいですよ。",
+          "translation": "夏天最好戴帽子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-9aa8567cb546f918",
+      "text": "似合う",
+      "reading": "にあう",
+      "meanings": [
+        "适合，相配"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "このセーター、私に似合いますか。",
+          "reading": "このせーたー、わたしににあいますか。",
+          "translation": "这件毛衣适合我吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-512b54198ae835a5",
+      "text": "浴衣",
+      "reading": "ゆかた",
+      "meanings": [
+        "浴衣（夏季棉质和服）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏祭りに浴衣で行きます。",
+          "reading": "なつまつりにゆかたでいきます。",
+          "translation": "我穿浴衣去夏日祭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d28e8268f921c3df",
+      "text": "マフラー",
+      "reading": "マフラー",
+      "meanings": [
+        "围巾"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "赤いマフラーをしています。",
+          "reading": "あかいまふらーをしています。",
+          "translation": "我围着一条红围巾。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-9653ca2a7e97526c",
+      "text": "着替える",
+      "reading": "きがえる",
+      "meanings": [
+        "换衣服"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "朝は着替える時間がありません。",
+          "reading": "あさはきがえるじかんがありません。",
+          "translation": "早上没时间换衣服。"
+        }
+      ]
+    },
+    {
+      "id": "w-1755c9b089e52320",
+      "text": "おしゃれ",
+      "reading": "おしゃれ",
+      "meanings": [
+        "时髦，讲究穿着"
+      ],
+      "pos": [
+        "な形容词",
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "姉はとてもおしゃれです。",
+          "reading": "あねはとてもおしゃれです。",
+          "translation": "我姐姐很会打扮。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-0759825d85474d5e",
+      "text": "派手",
+      "reading": "はで",
+      "meanings": [
+        "花哨，艳丽"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "このシャツは少し派手ですね。",
+          "reading": "このしゃつはすこしはでですね。",
+          "translation": "这件衬衫有点花哨。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-c95c568f7d813e0a",
+      "text": "地味",
+      "reading": "じみ",
+      "meanings": [
+        "朴素，素净"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "もう少し地味な服がいいです。",
+          "reading": "もうすこしじみなふくがいいです。",
+          "translation": "我想要稍微朴素一点的衣服。"
+        }
+      ]
+    },
+    {
+      "id": "w-d28057db16ca3823",
+      "text": "サイズ",
+      "reading": "サイズ",
+      "meanings": [
+        "尺码"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "もう少し大きいサイズはありますか。",
+          "reading": "もうすこしおおきいさいずはありますか。",
+          "translation": "有稍大一点的尺码吗？"
+        }
+      ]
+    },
+    {
+      "id": "w-a4fc95b60156f9b8",
+      "text": "かっこいい",
+      "reading": "かっこいい",
+      "meanings": [
+        "帅，酷"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "そのジャケット、かっこいいですね。",
+          "reading": "そのじゃけっと、かっこいいですね。",
+          "translation": "那件夹克真帅。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    }
+  ]
+}

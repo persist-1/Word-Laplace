@@ -1,0 +1,990 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-days-and-months",
+  "name": "主题日语-日期与月份",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/days-and-months"
+  },
+  "entries": [
+    {
+      "id": "w-6f3c60026221cb8c",
+      "text": "月曜日",
+      "reading": "げつようび",
+      "meanings": [
+        "星期一"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "月曜日の朝は、電車がとても混んでいます。",
+          "reading": "げつようびのあさは、でんしゃがとてもこんでいます。",
+          "translation": "星期一早上电车特别挤。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-6dcede877f44f582",
+      "text": "火曜日",
+      "reading": "かようび",
+      "meanings": [
+        "星期二"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "火曜日は燃えるゴミの日です。",
+          "reading": "かようびはもえるごみのひです。",
+          "translation": "星期二是扔可燃垃圾的日子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-468d6d3c8102f009",
+      "text": "水曜日",
+      "reading": "すいようび",
+      "meanings": [
+        "星期三"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "水曜日は午後の授業がありません。",
+          "reading": "すいようびはごごのじゅぎょうがありません。",
+          "translation": "星期三下午没有课。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-d61e28061090b64c",
+      "text": "木曜日",
+      "reading": "もくようび",
+      "meanings": [
+        "星期四"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "木曜日の夜は日本語のクラスがあります。",
+          "reading": "もくようびのよるはにほんごのくらすがあります。",
+          "translation": "星期四晚上有日语课。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-97de6e106ca190e1",
+      "text": "金曜日",
+      "reading": "きんようび",
+      "meanings": [
+        "星期五"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "金曜日の夜は友だちと飲みに行きます。",
+          "reading": "きんようびのよるはともだちとのみにいきます。",
+          "translation": "星期五晚上我和朋友去喝酒。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-3ac04f880903c2d6",
+      "text": "土曜日",
+      "reading": "どようび",
+      "meanings": [
+        "星期六"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "土曜日は朝ゆっくり寝ます。",
+          "reading": "どようびはあさゆっくりねます。",
+          "translation": "星期六早上我睡个懒觉。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-a0d2acb657692201",
+      "text": "日曜日",
+      "reading": "にちようび",
+      "meanings": [
+        "星期日，星期天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日曜日はどこも人が多いです。",
+          "reading": "にちようびはどこもひとがおおいです。",
+          "translation": "星期天到处人都很多。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-7f3df059cd9dfb05",
+      "text": "月",
+      "reading": "がつ",
+      "meanings": [
+        "……月（月份）"
+      ],
+      "pos": [
+        "接尾词"
+      ],
+      "examples": [
+        {
+          "text": "誕生日は何月ですか。",
+          "reading": "たんじょうびはなんがつですか。",
+          "translation": "你的生日是几月？"
+        }
+      ]
+    },
+    {
+      "id": "w-e67fb0ffe197790b",
+      "text": "今月",
+      "reading": "こんげつ",
+      "meanings": [
+        "这个月，本月"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今月はとても忙しいです。",
+          "reading": "こんげつはとてもいそがしいです。",
+          "translation": "这个月非常忙。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-47a6749b1845db2d",
+      "text": "先月",
+      "reading": "せんげつ",
+      "meanings": [
+        "上个月"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "先月、京都へ行きました。",
+          "reading": "せんげつ、きょうとへいきました。",
+          "translation": "上个月我去了京都。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-47b50e1a3ccf54e1",
+      "text": "来月",
+      "reading": "らいげつ",
+      "meanings": [
+        "下个月"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "来月、国へ帰ります。",
+          "reading": "らいげつ、くにへかえります。",
+          "translation": "下个月我要回国。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-b9383b55d2e8aa1d",
+      "text": "毎月",
+      "reading": "まいつき",
+      "meanings": [
+        "每月"
+      ],
+      "pos": [
+        "名词",
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "毎月、母に電話します。",
+          "reading": "まいつき、ははにでんわします。",
+          "translation": "我每个月给妈妈打电话。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-da83bc662b225f0e",
+      "text": "一日",
+      "reading": "ついたち",
+      "meanings": [
+        "（每月的）一号"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "四月一日から新しい仕事が始まります。",
+          "reading": "しがつついたちからあたらしいしごとがはじまります。",
+          "translation": "我的新工作从四月一号开始。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-5a706edd0bf0b27b",
+      "text": "二日",
+      "reading": "ふつか",
+      "meanings": [
+        "二号"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "二日の夜は空いていますか。",
+          "reading": "ふつかのよるはあいていますか。",
+          "translation": "二号晚上你有空吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c3a9d9efaf48a2d3",
+      "text": "三日",
+      "reading": "みっか",
+      "meanings": [
+        "三号"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "来月の三日に引っ越します。",
+          "reading": "らいげつのみっかにひっこします。",
+          "translation": "我下个月三号搬家。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f09c3893da8e9299",
+      "text": "八日",
+      "reading": "ようか",
+      "meanings": [
+        "八号"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "八日の金曜日に会いましょう。",
+          "reading": "ようかのきんようびにあいましょう。",
+          "translation": "我们八号星期五见吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f925bf9d84f3da21",
+      "text": "十日",
+      "reading": "とおか",
+      "meanings": [
+        "十号"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "十日までにレポートを出してください。",
+          "reading": "とおかまでにれぽーとをだしてください。",
+          "translation": "请在十号之前交报告。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-5f06d918b2ed17dd",
+      "text": "二十日",
+      "reading": "はつか",
+      "meanings": [
+        "二十号"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "毎月二十日に給料をもらいます。",
+          "reading": "まいつきはつかにきゅうりょうをもらいます。",
+          "translation": "我每月二十号领工资。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d792efd1ffd59b9d",
+      "text": "今日",
+      "reading": "きょう",
+      "meanings": [
+        "今天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日は仕事が休みです。",
+          "reading": "きょうはしごとがやすみです。",
+          "translation": "今天我不上班。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-a52a318ad7d4a65f",
+      "text": "明日",
+      "reading": "あした",
+      "meanings": [
+        "明天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "明日は土曜日です。",
+          "reading": "あしたはどようびです。",
+          "translation": "明天是星期六。"
+        }
+      ]
+    },
+    {
+      "id": "w-baafe47c4df9ddb5",
+      "text": "昨日",
+      "reading": "きのう",
+      "meanings": [
+        "昨天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "昨日は日曜日でした。",
+          "reading": "きのうはにちようびでした。",
+          "translation": "昨天是星期天。"
+        }
+      ]
+    },
+    {
+      "id": "w-4cdad4894dcdc7bb",
+      "text": "一昨日",
+      "reading": "おととい",
+      "meanings": [
+        "前天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "一昨日、友だちに会いました。",
+          "reading": "おととい、ともだちにあいました。",
+          "translation": "前天我见了朋友。"
+        }
+      ]
+    },
+    {
+      "id": "w-b8cd68e5a5761223",
+      "text": "明後日",
+      "reading": "あさって",
+      "meanings": [
+        "后天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "あさってはテストがあります。",
+          "reading": "あさってはてすとがあります。",
+          "translation": "后天有考试。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-1d65ee088e664ed7",
+      "text": "毎日",
+      "reading": "まいにち",
+      "meanings": [
+        "每天"
+      ],
+      "pos": [
+        "名词",
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "毎日、日本語を勉強します。",
+          "reading": "まいにち、にほんごをべんきょうします。",
+          "translation": "我每天学习日语。"
+        }
+      ]
+    },
+    {
+      "id": "w-093caddaee422dff",
+      "text": "今週",
+      "reading": "こんしゅう",
+      "meanings": [
+        "这周，本周"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今週の土曜日は何日ですか。",
+          "reading": "こんしゅうのどようびはなんにちですか。",
+          "translation": "这周六是几号？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-45c70e98482d5e35",
+      "text": "先週",
+      "reading": "せんしゅう",
+      "meanings": [
+        "上周"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "先週の水曜日は休みでした。",
+          "reading": "せんしゅうのすいようびはやすみでした。",
+          "translation": "上周三放假了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-339a34f2fba23141",
+      "text": "来週",
+      "reading": "らいしゅう",
+      "meanings": [
+        "下周"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "来週の月曜日にテストがあります。",
+          "reading": "らいしゅうのげつようびにてすとがあります。",
+          "translation": "下周一有考试。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-327d6b8debeda534",
+      "text": "今年",
+      "reading": "ことし",
+      "meanings": [
+        "今年"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今年の夏は沖縄へ行きたいです。",
+          "reading": "ことしのなつはおきなわへいきたいです。",
+          "translation": "今年夏天我想去冲绳。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-8586ee695c6ef7d6",
+      "text": "去年",
+      "reading": "きょねん",
+      "meanings": [
+        "去年"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "去年の冬、北海道へ行きました。",
+          "reading": "きょねんのふゆ、ほっかいどうへいきました。",
+          "translation": "去年冬天我去了北海道。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-49a9717818232beb",
+      "text": "来年",
+      "reading": "らいねん",
+      "meanings": [
+        "明年"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "来年の三月に卒業します。",
+          "reading": "らいねんのさんがつにそつぎょうします。",
+          "translation": "我明年三月毕业。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-8eb3e2e352d6276f",
+      "text": "誕生日",
+      "reading": "たんじょうび",
+      "meanings": [
+        "生日"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "誕生日に友だちからケーキをもらいました。",
+          "reading": "たんじょうびにともだちからけーきをもらいました。",
+          "translation": "生日那天朋友送了我一个蛋糕。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-1360c78789e2a339",
+      "text": "カレンダー",
+      "reading": "カレンダー",
+      "meanings": [
+        "日历"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "カレンダーに予定を書きます。",
+          "reading": "かれんだーによていをかきます。",
+          "translation": "我把安排写在日历上。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-20fada4edd65d696",
+      "text": "休み",
+      "reading": "やすみ",
+      "meanings": [
+        "休息日，假期"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "明日は学校が休みです。",
+          "reading": "あしたはがっこうがやすみです。",
+          "translation": "明天学校放假。"
+        }
+      ]
+    },
+    {
+      "id": "w-95a86bf5b6f3c839",
+      "text": "予定",
+      "reading": "よてい",
+      "meanings": [
+        "安排，计划"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "週末の予定はありますか。",
+          "reading": "しゅうまつのよていはありますか。",
+          "translation": "周末有什么安排吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f29a751d8d1954cd",
+      "text": "曜日",
+      "reading": "ようび",
+      "meanings": [
+        "星期（几）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ゴミを出す曜日が決まっています。",
+          "reading": "ごみをだすようびがきまっています。",
+          "translation": "扔垃圾的日子（星期几）是固定的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-5f6b5ef75cf4cd7b",
+      "text": "週",
+      "reading": "しゅう",
+      "meanings": [
+        "周，星期"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "週に二回、プールで泳ぎます。",
+          "reading": "しゅうににかい、ぷーるでおよぎます。",
+          "translation": "我每周去泳池游两次泳。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-98ca9df841745031",
+      "text": "日付",
+      "reading": "ひづけ",
+      "meanings": [
+        "日期"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "書類に今日の日付を書いてください。",
+          "reading": "しょるいにきょうのひづけをかいてください。",
+          "translation": "请在文件上写上今天的日期。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d1978dda7e1e08a8",
+      "text": "平日",
+      "reading": "へいじつ",
+      "meanings": [
+        "工作日，平日"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "平日は仕事で忙しいです。",
+          "reading": "へいじつはしごとでいそがしいです。",
+          "translation": "工作日我忙于工作。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-293e96a975dc9f41",
+      "text": "祝日",
+      "reading": "しゅくじつ",
+      "meanings": [
+        "法定节假日"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日は祝日なので、銀行は休みです。",
+          "reading": "きょうはしゅくじつなので、ぎんこうはやすみです。",
+          "translation": "今天是法定假日，所以银行不营业。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c3042acddad5fbc9",
+      "text": "週末",
+      "reading": "しゅうまつ",
+      "meanings": [
+        "周末"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "週末は何をしますか。",
+          "reading": "しゅうまつはなにをしますか。",
+          "translation": "周末你做什么？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-03144b6d33034286",
+      "text": "４月",
+      "reading": "しがつ",
+      "meanings": [
+        "四月"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本の学校は４月に始まります。",
+          "reading": "にほんのがっこうはしがつにはじまります。",
+          "translation": "日本的学校四月开学。"
+        }
+      ]
+    },
+    {
+      "id": "w-ebcce30fd9622eb2",
+      "text": "７月",
+      "reading": "しちがつ",
+      "meanings": [
+        "七月"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "７月７日は七夕です。",
+          "reading": "しちがつなのかはたなばたです。",
+          "translation": "7月7日是七夕。"
+        }
+      ]
+    },
+    {
+      "id": "w-a400c028627f4b3e",
+      "text": "９月",
+      "reading": "くがつ",
+      "meanings": [
+        "九月"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "９月になっても、まだ暑いです。",
+          "reading": "くがつになっても、まだあついです。",
+          "translation": "到了九月还是很热。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-378b98ee55576627",
+      "text": "何日",
+      "reading": "なんにち",
+      "meanings": [
+        "几号",
+        "几天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏休みは何日からですか。",
+          "reading": "なつやすみはなんにちからですか。",
+          "translation": "暑假从几号开始？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    }
+  ]
+}

@@ -29,6 +29,7 @@ const testDefaults = {
 };
 export type State = {
   groups: BookGroup[];
+  builtinGroupsAdded?: boolean;
   mergeDuplicates: boolean;
   showMiniAccent: boolean;
   testDefaults: typeof testDefaults;
@@ -56,7 +57,24 @@ const addedBuiltinBookIds = initialBooks.map((b) => b.id);
 const retired =
   /^(?:JapVocabList\.N[1-5]_zh|Japanese(?:Hiragana|Katakana)(?:_Basic)?|IELTS_vocabularybible)$/;
 export const defaults: State = {
-  groups: [],
+  groups: [
+    {
+      id: "group-builtin-ielts",
+      name: "雅思合集",
+      bookIds: ["IELTS_Listen_Basic", "IELTS_Basic"],
+    },
+    {
+      id: "group-builtin-jlpt",
+      name: "JLPT词库",
+      bookIds: addedBuiltinBookIds.filter((id) => /^ja-jlpt-n[1-5]$/.test(id)),
+    },
+    {
+      id: "group-builtin-ja-topics",
+      name: "主题日语合集",
+      bookIds: addedBuiltinBookIds.filter((id) => id.startsWith("ja-topic-")),
+    },
+  ],
+  builtinGroupsAdded: true,
   mergeDuplicates: false,
   showMiniAccent: true,
   testDefaults,
@@ -178,12 +196,23 @@ export function normalize(
       ...g,
       bookIds: [...new Set(g.bookIds.filter((id) => ids.has(id)))],
     }));
+  // Seed ordinary groups once. Subsequent edits and dissolutions belong to the user.
+  if (!saved.builtinGroupsAdded) {
+    for (const group of defaults.groups) {
+      const bookIds = group.bookIds.filter((id) => ids.has(id));
+      if (!bookIds.length || groups.some((g) => g.id === group.id)) continue;
+      if (groups.some((g) => g.name.toLowerCase() === group.name.toLowerCase()))
+        continue;
+      groups.push({ ...group, bookIds });
+    }
+  }
   const test = saved.testDefaults;
   return {
     ...defaults,
     ...rest,
     session: removedSession ? null : (rest.session ?? null),
     groups,
+    builtinGroupsAdded: true,
     selected:
       ids.has(saved.selected) ||
       groups.some((g) => g.id === saved.selected && g.bookIds.length)

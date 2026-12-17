@@ -48,21 +48,24 @@ const options = {
   direction: "reading" as const,
   order: "顺序测试",
 };
-test("五个等级的运行副本均可学习、出读音与拼写题，核心释义为中文", () => {
+test("日语分级与主题词库均可学习、出读音与拼写题，核心释义为中文", () => {
   for (const [index, count] of [3542, 1938, 1761, 666, 725].entries()) {
-    const book = defaults.books.find(
-      (b) => b.id === "ja-jlpt-n" + (index + 1),
-    )!;
+    const id = "ja-jlpt-n" + (index + 1);
+    assert.equal(defaults.books.find((b) => b.id === id)?.total, count);
+  }
+  const japanese = defaults.books.filter(
+    (b) => b.language === "ja" && b.type === "vocabulary",
+  );
+  for (const book of japanese) {
     const list = source(book.id);
-    assert.equal(list.length, count);
-    assert.equal(book.total, count);
+    assert.equal(list.length, book.total);
     assert.ok(
       list.every(
         (w) =>
           w.language === "ja" && w.reading && /\p{Script=Han}/u.test(w.meaning),
       ),
     );
-    assert.equal(new Set(list.map((w) => w.id)).size, count);
+    assert.equal(new Set(list.map((w) => w.id)).size, book.total);
     const task = createSession(book, list, {}, options);
     assert.equal(
       task.questions.length,
@@ -84,6 +87,27 @@ test("五个等级的运行副本均可学习、出读音与拼写题，核心�
     );
     assert.equal(learn.queue[0].word.id, list[0].id);
   }
+});
+test("主题词库独立注册，保留例句和词性，并按词义区分声调", () => {
+  const topics = defaults.books.filter((b) => b.id.startsWith("ja-topic-"));
+  assert.equal(topics.length, 22);
+  assert.equal(topics.reduce((sum, b) => sum + b.total, 0), 910);
+  for (const book of topics) {
+    assert.match(book.name, /^主题日语-.+$/);
+    assert.equal(book.language, "ja");
+    for (const word of source(book.id)) {
+      const example = word.examples?.[0];
+      assert.ok(example?.text && example.reading && example.translation, word.id);
+      assert.ok(word.pos?.length, word.id);
+    }
+  }
+  const numbers = source("ja-topic-numbers");
+  const accent = (text: string) =>
+    numbers.find((w) => w.text === text)!.ja?.pitchAccent;
+  assert.deepEqual(accent("おつり"), [0]);
+  assert.deepEqual(accent("電話番号"), [4]);
+  assert.deepEqual(get("本").ja?.pitchAccent, [1]);
+  assert.equal(accent("本"), undefined);
 });
 test("读音搜索、纯假名不重复出题，汉字拼写题只对假名挖空", () => {
   assert.equal(au.reading, "あう");
@@ -243,7 +267,7 @@ test("文字练习使用读音作对照，通用语言继续按原词拼写，�
   );
   assert.equal(source("IELTS_Basic")[0].pronunciations?.length, 2);
 });
-test("退役内置库不显示，保留个人导入和历史，新分级库只添加一次", () => {
+test("退役内置库不显示，保留个人导入，分级库与主题库只添加一次", () => {
   const retired: Book = { ...n5, id: "JapVocabList.N5_zh" },
     custom = { ...n5, id: "custom-own" };
   const next = normalize({
@@ -252,9 +276,15 @@ test("退役内置库不显示，保留个人导入和历史，新分级库只�
     books: [custom, retired],
     addedBuiltinBooks: [],
   });
-  assert.equal(next.books.length, 6);
+  assert.deepEqual(next.books.map((b) => b.id), [
+    custom.id,
+    ...defaults.books.filter((b) => b.language === "ja").map((b) => b.id),
+  ]);
   assert.equal(next.selected, custom.id);
-  const removed = { ...next, books: next.books.filter((b) => b.id !== n5.id) };
+  const removed = {
+    ...next,
+    books: next.books.filter((b) => ![n5.id, "ja-topic-numbers"].includes(b.id)),
+  };
   assert.deepEqual(normalize(removed).books, removed.books);
 });
 

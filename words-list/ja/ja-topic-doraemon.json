@@ -1,0 +1,974 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-doraemon",
+  "name": "主题日语-哆啦A梦",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/doraemon"
+  },
+  "entries": [
+    {
+      "id": "w-6224f78b2eff9c9b",
+      "text": "ポケット",
+      "reading": "ポケット",
+      "meanings": [
+        "口袋"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ポケットに手を入れて、かぎをさがしました。",
+          "reading": "ぽけっとにてをいれて、かぎをさがしました。",
+          "translation": "我把手伸进口袋里找钥匙。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-7414686d77d0e7f4",
+      "text": "便利",
+      "reading": "べんり",
+      "meanings": [
+        "方便"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "この道具は、とても便利ですね。",
+          "reading": "このどうぐは、とてもべんりですね。",
+          "translation": "这个道具真方便啊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-ee1c1b734ccfd10d",
+      "text": "ドア",
+      "reading": "ドア",
+      "meanings": [
+        "门"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ドアを開けると、そこは海でした。",
+          "reading": "どあをあけると、そこはうみでした。",
+          "translation": "一打开门，外面竟然是大海。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-ff84a1a497e40ee4",
+      "text": "飛ぶ",
+      "reading": "とぶ",
+      "meanings": [
+        "飞"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "鳥のように空を飛んでみたいです。",
+          "reading": "とりのようにそらをとんでみたいです。",
+          "translation": "真想像鸟一样在天上飞。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-2df5b992f2a44399",
+      "text": "部屋",
+      "reading": "へや",
+      "meanings": [
+        "房间"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ぼくの部屋は二階にあります。",
+          "reading": "ぼくのへやはにかいにあります。",
+          "translation": "我的房间在二楼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-31bc36e8ee8085f9",
+      "text": "お母さん",
+      "reading": "おかあさん",
+      "meanings": [
+        "妈妈"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お母さんに、テストを見せました。",
+          "reading": "おかあさんに、てすとをみせました。",
+          "translation": "我把试卷拿给妈妈看了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-13a04e8d81a5f27d",
+      "text": "宿題",
+      "reading": "しゅくだい",
+      "meanings": [
+        "作业"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "宿題を先にしてから、遊びに行こう。",
+          "reading": "しゅくだいをさきにしてから、あそびにいこう。",
+          "translation": "先把作业写完再出去玩吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-da91708838c2aebc",
+      "text": "テスト",
+      "reading": "テスト",
+      "meanings": [
+        "考试",
+        "测验"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "あしたは算数のテストがあります。",
+          "reading": "あしたはさんすうのてすとがあります。",
+          "translation": "明天有算术考试。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-25d96cdf55e8206c",
+      "text": "先生",
+      "reading": "せんせい",
+      "meanings": [
+        "老师"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "先生に、宿題をわすれたと言いました。",
+          "reading": "せんせいに、しゅくだいをわすれたといいました。",
+          "translation": "我跟老师说我忘了带作业。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-c274277ef51807dc",
+      "text": "友達",
+      "reading": "ともだち",
+      "meanings": [
+        "朋友"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "友達といっしょに、うら山へ行きました。",
+          "reading": "ともだちといっしょに、うらやまへいきました。",
+          "translation": "我和朋友一起去了后山。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-fdf9d40719eb1835",
+      "text": "猫",
+      "reading": "ねこ",
+      "meanings": [
+        "猫",
+        "猫科动物"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "となりの家の猫が、まどの外にいます。",
+          "reading": "となりのいえのねこが、まどのそとにいます。",
+          "translation": "邻居家的猫在窗户外面。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-b73d3d2f354634df",
+      "text": "大好き",
+      "reading": "だいすき",
+      "meanings": [
+        "最喜欢"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "姉は、あまいおかしが大好きです。",
+          "reading": "あねは、あまいおかしがだいすきです。",
+          "translation": "姐姐最喜欢吃甜点心。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-5e32f2f3673dc2b9",
+      "text": "映画",
+      "reading": "えいが",
+      "meanings": [
+        "电影"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "春休みに、家族でアニメの映画を見ました。",
+          "reading": "はるやすみに、かぞくであにめのえいがをみました。",
+          "translation": "春假时，我们全家去看了动画电影。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-e0e9e76b60cf5eea",
+      "text": "科学",
+      "reading": "かがく",
+      "meanings": [
+        "科学"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "弟は、科学の本を読むのが好きです。",
+          "reading": "おとうとは、かがくのほんをよむのがすきです。",
+          "translation": "弟弟喜欢看科学书。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-af7e461d4d02129a",
+      "text": "道具",
+      "reading": "どうぐ",
+      "meanings": [
+        "工具",
+        "道具"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ポケットから、ふしぎな道具が出てきます。",
+          "reading": "ぽけっとから、ふしぎなどうぐがでてきます。",
+          "translation": "口袋里会掏出各种神奇的道具。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-3b21589fb4ecb1a8",
+      "text": "押し入れ",
+      "reading": "おしいれ",
+      "meanings": [
+        "（日式）壁橱"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ふとんは、押し入れにしまってあります。",
+          "reading": "ふとんは、おしいれにしまってあります。",
+          "translation": "被褥收在壁橱里。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-24ab4f90c8650837",
+      "text": "引き出し",
+      "reading": "ひきだし",
+      "meanings": [
+        "抽屉"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "つくえの引き出しに、古い写真が入っていました。",
+          "reading": "つくえのひきだしに、ふるいしゃしんがはいっていました。",
+          "translation": "书桌抽屉里放着旧照片。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-e94ca733de4225ad",
+      "text": "点",
+      "reading": "てん",
+      "meanings": [
+        "分（分数）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "テストで百点をとりました。",
+          "reading": "てすとでひゃくてんをとりました。",
+          "translation": "考试考了一百分。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-964dc79542a33e6d",
+      "text": "喧嘩",
+      "reading": "けんか",
+      "meanings": [
+        "吵架",
+        "打架"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "きのう、弟と喧嘩をしてしまいました。",
+          "reading": "きのう、おとうととけんかをしてしまいました。",
+          "translation": "昨天我跟弟弟吵了一架。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f788361b202dd499",
+      "text": "約束",
+      "reading": "やくそく",
+      "meanings": [
+        "约定",
+        "诺言"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "あしたも遊ぶと、約束しました。",
+          "reading": "あしたもあそぶと、やくそくしました。",
+          "translation": "我们约好明天还一起玩。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-6bbee891237cd2e5",
+      "text": "泣く",
+      "reading": "なく",
+      "meanings": [
+        "哭"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "転んでも、泣かないでがんばりました。",
+          "reading": "ころんでも、なかないでがんばりました。",
+          "translation": "摔倒了也没哭，咬牙坚持了下来。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c4f4ffa3e95974c6",
+      "text": "いじめる",
+      "reading": "いじめる",
+      "meanings": [
+        "欺负"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "小さい子をいじめてはいけません。",
+          "reading": "ちいさいこをいじめてはいけません。",
+          "translation": "不可以欺负小孩子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-5b2a1b6ce2ec0815",
+      "text": "漫画",
+      "reading": "まんが",
+      "meanings": [
+        "漫画"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この漫画は、五十年以上前に始まりました。",
+          "reading": "このまんがは、ごじゅうねんいじょうまえにはじまりました。",
+          "translation": "这部漫画五十多年前就开始连载了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-25149b8c4d6d8070",
+      "text": "放送",
+      "reading": "ほうそう",
+      "meanings": [
+        "播放",
+        "播出"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "このアニメは、毎週放送されています。",
+          "reading": "このあにめは、まいしゅうほうそうされています。",
+          "translation": "这部动画每周播出。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-495010f137a64b22",
+      "text": "未来",
+      "reading": "みらい",
+      "meanings": [
+        "未来"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ドラえもんは、二十二世紀の未来から来ました。",
+          "reading": "どらえもんは、にじゅうにせいきのみらいからきました。",
+          "translation": "哆啦A梦是从二十二世纪的未来来的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-28578f29b6e6eebc",
+      "text": "世紀",
+      "reading": "せいき",
+      "meanings": [
+        "世纪"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "二十二世紀には、どんな道具があるでしょう。",
+          "reading": "にじゅうにせいきには、どんなどうぐがあるでしょう。",
+          "translation": "到了二十二世纪，会有什么样的道具呢？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-661cad340434116f",
+      "text": "発明",
+      "reading": "はつめい",
+      "meanings": [
+        "发明"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "みんなが使える発明をしたいです。",
+          "reading": "みんながつかえるはつめいをしたいです。",
+          "translation": "我想发明一样大家都能用的东西。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-e988780a7d5c54d3",
+      "text": "機械",
+      "reading": "きかい",
+      "meanings": [
+        "机器"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この機械は、ボタン一つで動きます。",
+          "reading": "このきかいは、ぼたんひとつでうごきます。",
+          "translation": "这台机器只要按一个按钮就能动。"
+        }
+      ]
+    },
+    {
+      "id": "w-825a29d1e9c806dd",
+      "text": "秘密",
+      "reading": "ひみつ",
+      "meanings": [
+        "秘密"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "これは二人だけの秘密だよ。",
+          "reading": "これはふたりだけのひみつだよ。",
+          "translation": "这是我们俩之间的秘密哦。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c43fdf601a332d89",
+      "text": "遅刻",
+      "reading": "ちこく",
+      "meanings": [
+        "迟到"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "ねぼうして、学校に遅刻しました。",
+          "reading": "ねぼうして、がっこうにちこくしました。",
+          "translation": "我睡过头，上学迟到了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d21f23436df5ebf5",
+      "text": "助ける",
+      "reading": "たすける",
+      "meanings": [
+        "帮助",
+        "救"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "こまっている友達を助けたいです。",
+          "reading": "こまっているともだちをたすけたいです。",
+          "translation": "朋友遇到困难，我想帮他一把。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-5022aac5d9988f45",
+      "text": "勇気",
+      "reading": "ゆうき",
+      "meanings": [
+        "勇气"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "勇気を出して、「ごめんね」と言いました。",
+          "reading": "ゆうきをだして、「ごめんね」といいました。",
+          "translation": "我鼓起勇气说了声“对不起”。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-02d18552d6f7e377",
+      "text": "ねずみ",
+      "reading": "ねずみ",
+      "meanings": [
+        "老鼠"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "台所で、小さなねずみを見ました。",
+          "reading": "だいどころで、ちいさなねずみをみました。",
+          "translation": "我在厨房看见了一只小老鼠。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-38e30401bb58ca28",
+      "text": "苦手",
+      "reading": "にがて",
+      "meanings": [
+        "不擅长",
+        "怕"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "ぼくは、算数が苦手です。",
+          "reading": "ぼくは、さんすうがにがてです。",
+          "translation": "我不擅长算术。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-049271a3bfa76003",
+      "text": "昼寝",
+      "reading": "ひるね",
+      "meanings": [
+        "午睡"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "日曜日の午後は、昼寝をするのが好きです。",
+          "reading": "にちようびのごごは、ひるねをするのがすきです。",
+          "translation": "星期天下午我喜欢睡个午觉。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c53563ef7327354e",
+      "text": "ロボット",
+      "reading": "ロボット",
+      "meanings": [
+        "机器人"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このロボットは、ねこの形をしています。",
+          "reading": "このろぼっとは、ねこのかたちをしています。",
+          "translation": "这个机器人是猫的样子。"
+        }
+      ]
+    },
+    {
+      "id": "w-266749353a9d0b75",
+      "text": "タイムマシン",
+      "reading": "タイムマシン",
+      "meanings": [
+        "时光机"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "タイムマシンがあったら、どの時代に行きたいですか。",
+          "reading": "たいむましんがあったら、どのじだいにいきたいですか。",
+          "translation": "如果有时光机，你想去哪个时代？"
+        }
+      ]
+    },
+    {
+      "id": "w-1214e19c8144cec5",
+      "text": "魔法",
+      "reading": "まほう",
+      "meanings": [
+        "魔法"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "まるで魔法みたいに、部屋がきれいになりました。",
+          "reading": "まるでまほうみたいに、へやがきれいになりました。",
+          "translation": "房间一下子就干净了，简直像变魔法一样。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d8c69e4d2f3bbe47",
+      "text": "空き地",
+      "reading": "あきち",
+      "meanings": [
+        "空地"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "子どもたちが、空き地で野球をしています。",
+          "reading": "こどもたちが、あきちでやきゅうをしています。",
+          "translation": "孩子们在空地上打棒球。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9d7c6d5ef361e3b4",
+      "text": "お小遣い",
+      "reading": "おこづかい",
+      "meanings": [
+        "零花钱"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お小遣いで、まんがを一冊買いました。",
+          "reading": "おこづかいで、まんがをいっさつかいました。",
+          "translation": "我用零花钱买了一本漫画。"
+        }
+      ]
+    },
+    {
+      "id": "w-49b45dc9f6c6150f",
+      "text": "漫画家",
+      "reading": "まんがか",
+      "meanings": [
+        "漫画家"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "しょうらいは、漫画家になりたいです。",
+          "reading": "しょうらいは、まんがかになりたいです。",
+          "translation": "我将来想当漫画家。"
+        }
+      ]
+    },
+    {
+      "id": "w-9b9e31ecdb445f9e",
+      "text": "連載",
+      "reading": "れんさい",
+      "meanings": [
+        "连载"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "その話は、雑誌で連載されていました。",
+          "reading": "そのはなしは、ざっしでれんさいされていました。",
+          "translation": "那个故事曾在杂志上连载。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    }
+  ]
+}

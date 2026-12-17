@@ -1,0 +1,1014 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-family",
+  "name": "主题日语-家庭",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/family"
+  },
+  "entries": [
+    {
+      "id": "w-1d9fbac5b4b6a5d7",
+      "text": "家族",
+      "reading": "かぞく",
+      "meanings": [
+        "家人",
+        "家庭"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "私の家族は東京に住んでいます。",
+          "reading": "わたしのかぞくはとうきょうにすんでいます。",
+          "translation": "我的家人住在东京。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-e3157aefaccbd6ab",
+      "text": "家庭",
+      "reading": "かてい",
+      "meanings": [
+        "家庭"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "温かい家庭で育ちました。",
+          "reading": "あたたかいかていでそだちました。",
+          "translation": "我在一个温暖的家庭里长大。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-bd071653ecf16a83",
+      "text": "両親",
+      "reading": "りょうしん",
+      "meanings": [
+        "父母，双亲"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "両親は北海道に住んでいます。",
+          "reading": "りょうしんはほっかいどうにすんでいます。",
+          "translation": "我父母住在北海道。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-013d6ae30b5dcd05",
+      "text": "父",
+      "reading": "ちち",
+      "meanings": [
+        "（我的）父亲"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "父は会社員です。",
+          "reading": "ちちはかいしゃいんです。",
+          "translation": "我父亲是公司职员。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-bc8b6643e888d5e6",
+      "text": "母",
+      "reading": "はは",
+      "meanings": [
+        "（我的）母亲"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "母は料理が上手です。",
+          "reading": "はははりょうりがじょうずです。",
+          "translation": "我母亲很会做饭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-1e3834b8f179f4b5",
+      "text": "お父さん",
+      "reading": "おとうさん",
+      "meanings": [
+        "父亲，爸爸（指对方的父亲，或称呼自己的父亲）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お父さんはお元気ですか。",
+          "reading": "おとうさんはおげんきですか。",
+          "translation": "您父亲身体好吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-31bc36e8ee8085f9",
+      "text": "お母さん",
+      "reading": "おかあさん",
+      "meanings": [
+        "母亲，妈妈（指对方的母亲，或称呼自己的母亲）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お母さん、ただいま。",
+          "reading": "おかあさん、ただいま。",
+          "translation": "妈妈，我回来了！"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-5ef2d8a82780f7d5",
+      "text": "兄弟",
+      "reading": "きょうだい",
+      "meanings": [
+        "兄弟姐妹"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "兄弟はいますか。",
+          "reading": "きょうだいはいますか。",
+          "translation": "你有兄弟姐妹吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-d9205a45ff115ecb",
+      "text": "兄",
+      "reading": "あに",
+      "meanings": [
+        "（我的）哥哥"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "兄は大学生です。",
+          "reading": "あにはだいがくせいです。",
+          "translation": "我哥哥是大学生。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-2a9aa226fda8658f",
+      "text": "姉",
+      "reading": "あね",
+      "meanings": [
+        "（我的）姐姐"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "姉は銀行で働いています。",
+          "reading": "あねはぎんこうではたらいています。",
+          "translation": "我姐姐在银行工作。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a82bfe0751fb8efb",
+      "text": "弟",
+      "reading": "おとうと",
+      "meanings": [
+        "（我的）弟弟"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "弟はサッカーが好きです。",
+          "reading": "おとうとはさっかーがすきです。",
+          "translation": "我弟弟喜欢足球。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-624fe5daf94803b2",
+      "text": "妹",
+      "reading": "いもうと",
+      "meanings": [
+        "（我的）妹妹"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "妹と一緒に買い物に行きました。",
+          "reading": "いもうとといっしょにかいものにいきました。",
+          "translation": "我和妹妹一起去买东西了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-4dfa0c9287e8bb65",
+      "text": "お兄さん",
+      "reading": "おにいさん",
+      "meanings": [
+        "哥哥（指对方的哥哥，或称呼自己的哥哥）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "田中さんのお兄さんは背が高いですね。",
+          "reading": "たなかさんのおにいさんはせがたかいですね。",
+          "translation": "田中的哥哥个子真高啊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-af86fdd2a010f4fa",
+      "text": "お姉さん",
+      "reading": "おねえさん",
+      "meanings": [
+        "姐姐（指对方的姐姐，或称呼自己的姐姐）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お姉さんは何をしていますか。",
+          "reading": "おねえさんはなにをしていますか。",
+          "translation": "你姐姐是做什么的？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-2a367df532e03295",
+      "text": "子供",
+      "reading": "こども",
+      "meanings": [
+        "孩子，子女"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "子供が二人います。",
+          "reading": "こどもがふたりいます。",
+          "translation": "我有两个孩子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-90f8aaedc7fc7f13",
+      "text": "おじいさん",
+      "reading": "おじいさん",
+      "meanings": [
+        "（对方的）爷爷、外公",
+        "老爷爷"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "おじいさんはおいくつですか。",
+          "reading": "おじいさんはおいくつですか。",
+          "translation": "您爷爷多大年纪了？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-cc97f144ff8948ba",
+      "text": "おばあさん",
+      "reading": "おばあさん",
+      "meanings": [
+        "（对方的）奶奶、外婆",
+        "老奶奶"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "友達のおばあさんは料理が上手です。",
+          "reading": "ともだちのおばあさんはりょうりがじょうずです。",
+          "translation": "我朋友的奶奶很会做饭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-443badcab032a6f8",
+      "text": "おじさん",
+      "reading": "おじさん",
+      "meanings": [
+        "叔叔，伯伯，舅舅",
+        "大叔"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "おじさんは大阪に住んでいます。",
+          "reading": "おじさんはおおさかにすんでいます。",
+          "translation": "我叔叔住在大阪。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-dc300f1878943e74",
+      "text": "おばさん",
+      "reading": "おばさん",
+      "meanings": [
+        "姑姑，阿姨，舅妈",
+        "大婶"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お正月におばさんの家に行きます。",
+          "reading": "おしょうがつにおばさんのいえにいきます。",
+          "translation": "新年我们去阿姨家。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ae54a229e6694525",
+      "text": "結婚",
+      "reading": "けっこん",
+      "meanings": [
+        "结婚"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "姉は来月結婚します。",
+          "reading": "あねはらいげつけっこんします。",
+          "translation": "我姐姐下个月结婚。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-13d649dd52e8b20e",
+      "text": "奥さん",
+      "reading": "おくさん",
+      "meanings": [
+        "（别人的）太太，夫人"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "奥さんもお元気ですか。",
+          "reading": "おくさんもおげんきですか。",
+          "translation": "您太太也好吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-8d4417a2ee82fb97",
+      "text": "生まれる",
+      "reading": "うまれる",
+      "meanings": [
+        "出生"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "私は大阪で生まれました。",
+          "reading": "わたしはおおさかでうまれました。",
+          "translation": "我出生在大阪。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-fc78ab02ecc53eb3",
+      "text": "親",
+      "reading": "おや",
+      "meanings": [
+        "父母",
+        "家长"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "週末、親に電話をかけました。",
+          "reading": "しゅうまつ、おやにでんわをかけました。",
+          "translation": "周末我给父母打了电话。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-dcb4b15b078bb1be",
+      "text": "息子",
+      "reading": "むすこ",
+      "meanings": [
+        "（我的）儿子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "息子は今年から高校生です。",
+          "reading": "むすこはことしからこうこうせいです。",
+          "translation": "我儿子今年上高中了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-515e7082c215225d",
+      "text": "娘",
+      "reading": "むすめ",
+      "meanings": [
+        "（我的）女儿"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "娘はピアノを習っています。",
+          "reading": "むすめはぴあのをならっています。",
+          "translation": "我女儿在学钢琴。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-5cf3857465fe5061",
+      "text": "赤ちゃん",
+      "reading": "あかちゃん",
+      "meanings": [
+        "婴儿，宝宝"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "姉に赤ちゃんが生まれました。",
+          "reading": "あねにあかちゃんがうまれました。",
+          "translation": "我姐姐生了个宝宝。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-933fbf335430043d",
+      "text": "祖父",
+      "reading": "そふ",
+      "meanings": [
+        "（我的）祖父、外祖父"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "祖父は毎朝散歩します。",
+          "reading": "そふはまいあささんぽします。",
+          "translation": "我爷爷每天早上散步。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-c8175e1fa8801ee2",
+      "text": "祖母",
+      "reading": "そぼ",
+      "meanings": [
+        "（我的）祖母、外祖母"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "祖母の家は京都にあります。",
+          "reading": "そぼのいえはきょうとにあります。",
+          "translation": "我奶奶家在京都。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-88c03cfacda11ade",
+      "text": "夫",
+      "reading": "おっと",
+      "meanings": [
+        "（我的）丈夫"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夫は料理が得意です。",
+          "reading": "おっとはりょうりがとくいです。",
+          "translation": "我丈夫很擅长做饭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-e1b55ef762ba1d8c",
+      "text": "妻",
+      "reading": "つま",
+      "meanings": [
+        "（我的）妻子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "妻と京都へ旅行しました。",
+          "reading": "つまときょうとへりょこうしました。",
+          "translation": "我和妻子去京都旅行了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-406f681ea4d2ccc4",
+      "text": "育てる",
+      "reading": "そだてる",
+      "meanings": [
+        "养育，抚养"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "母は三人の子供を育てました。",
+          "reading": "はははさんにんのこどもをそだてました。",
+          "translation": "我母亲养大了三个孩子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-ad57ebe9fff2b59c",
+      "text": "似る",
+      "reading": "にる",
+      "meanings": [
+        "像，相似"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "私は父に似ています。",
+          "reading": "わたしはちちににています。",
+          "translation": "我长得像我父亲。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a97a70bd39e709e2",
+      "text": "父親",
+      "reading": "ちちおや",
+      "meanings": [
+        "父亲（中性说法）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "彼は二人の子供の父親です。",
+          "reading": "かれはふたりのこどものちちおやです。",
+          "translation": "他是两个孩子的父亲。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-04f2f1a1ec3fb3a4",
+      "text": "母親",
+      "reading": "ははおや",
+      "meanings": [
+        "母亲（中性说法）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "母親が子供を迎えに来ました。",
+          "reading": "ははおやがこどもをむかえにきました。",
+          "translation": "一位母亲来接孩子了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-7cb627524f9fbf44",
+      "text": "姉妹",
+      "reading": "しまい",
+      "meanings": [
+        "姐妹"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "あの二人は姉妹です。",
+          "reading": "あのふたりはしまいです。",
+          "translation": "那两个人是姐妹。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-1c0d353df31fd25b",
+      "text": "孫",
+      "reading": "まご",
+      "meanings": [
+        "孙子，孙女",
+        "外孙，外孙女"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "祖母には孫が五人います。",
+          "reading": "そぼにはまごがごにんいます。",
+          "translation": "我奶奶有五个孙辈。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-6d2d8a9ef465b1f0",
+      "text": "いとこ",
+      "reading": "いとこ",
+      "meanings": [
+        "堂兄弟姐妹，表兄弟姐妹"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "いとこは私と同じ年です。",
+          "reading": "いとこはわたしとおなじとしです。",
+          "translation": "我的表亲和我同岁。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-f8a59d1e95e64c7a",
+      "text": "親戚",
+      "reading": "しんせき",
+      "meanings": [
+        "亲戚"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お盆には親戚が集まります。",
+          "reading": "おぼんにはしんせきがあつまります。",
+          "translation": "盂兰盆节的时候亲戚们会聚在一起。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c06d07097c4c3ff4",
+      "text": "夫婦",
+      "reading": "ふうふ",
+      "meanings": [
+        "夫妻，夫妇"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "隣の夫婦はとても仲がいいです。",
+          "reading": "となりのふうふはとてもなかがいいです。",
+          "translation": "隔壁那对夫妻感情很好。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-a0e7a89bcbe1eee8",
+      "text": "主人",
+      "reading": "しゅじん",
+      "meanings": [
+        "（我）丈夫（传统说法）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "主人は今出かけています。",
+          "reading": "しゅじんはいまでかけています。",
+          "translation": "我丈夫现在出去了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-77d75b78dc401b1c",
+      "text": "一人っ子",
+      "reading": "ひとりっこ",
+      "meanings": [
+        "独生子女"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "私は一人っ子です。",
+          "reading": "わたしはひとりっこです。",
+          "translation": "我是独生子女。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-3d7c8cf35b41cef0",
+      "text": "年上",
+      "reading": "としうえ",
+      "meanings": [
+        "年长，比……大"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "兄は私より三つ年上です。",
+          "reading": "あにはわたしよりみっつとしうえです。",
+          "translation": "我哥哥比我大三岁。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-2a21856fab444da1",
+      "text": "年下",
+      "reading": "としした",
+      "meanings": [
+        "年幼，比……小"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "妻は私より年下です。",
+          "reading": "つまはわたしよりとししたです。",
+          "translation": "我妻子比我小。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    }
+  ]
+}

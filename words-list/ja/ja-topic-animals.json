@@ -1,0 +1,942 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-animals",
+  "name": "主题日语-动物",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/animals"
+  },
+  "entries": [
+    {
+      "id": "w-27aba01de62fd132",
+      "text": "動物",
+      "reading": "どうぶつ",
+      "meanings": [
+        "动物"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "どんな動物が好きですか。",
+          "reading": "どんなどうぶつがすきですか。",
+          "translation": "你喜欢什么动物？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f921074502b25897",
+      "text": "ペット",
+      "reading": "ペット",
+      "meanings": [
+        "宠物"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ペットを飼っていますか。",
+          "reading": "ぺっとをかっていますか。",
+          "translation": "你养宠物吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-11c4f42c5c0acdd3",
+      "text": "鳥",
+      "reading": "とり",
+      "meanings": [
+        "鸟"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "鳥が空を飛んでいます。",
+          "reading": "とりがそらをとんでいます。",
+          "translation": "鸟在天上飞。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-fe3a71de260c380c",
+      "text": "魚",
+      "reading": "さかな",
+      "meanings": [
+        "鱼"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "川に小さい魚がいます。",
+          "reading": "かわにちいさいさかながいます。",
+          "translation": "河里有小鱼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-3818226abcf42364",
+      "text": "犬",
+      "reading": "いぬ",
+      "meanings": [
+        "狗"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "毎朝、犬と散歩します。",
+          "reading": "まいあさ、いぬとさんぽします。",
+          "translation": "我每天早上遛狗。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-fdf9d40719eb1835",
+      "text": "猫",
+      "reading": "ねこ",
+      "meanings": [
+        "猫",
+        "猫科动物"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "猫が窓のそばで寝ています。",
+          "reading": "ねこがまどのそばでねています。",
+          "translation": "猫在窗边睡觉。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-4433bfa242ee42f3",
+      "text": "鳴く",
+      "reading": "なく",
+      "meanings": [
+        "（动物）叫，鸣"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "朝、鳥が鳴くのが聞こえます。",
+          "reading": "あさ、とりがなくのがきこえます。",
+          "translation": "早上能听到鸟叫。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9cae8f2bd73cbf33",
+      "text": "散歩",
+      "reading": "さんぽ",
+      "meanings": [
+        "散步",
+        "遛（狗）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夕方、犬の散歩に行きます。",
+          "reading": "ゆうがた、いぬのさんぽにいきます。",
+          "translation": "傍晚我去遛狗。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-84cc1914c0104245",
+      "text": "匹",
+      "reading": "ひき",
+      "meanings": [
+        "只，条（小动物的量词）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "家に猫が二匹います。",
+          "reading": "いえにねこがにひきいます。",
+          "translation": "我家有两只猫。"
+        }
+      ]
+    },
+    {
+      "id": "w-800aa9de90b5da49",
+      "text": "かわいい",
+      "reading": "かわいい",
+      "meanings": [
+        "可爱"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "この子犬はかわいいですね。",
+          "reading": "このこいぬはかわいいですね。",
+          "translation": "这只小狗真可爱！"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-70ee20ddc5bf8b2c",
+      "text": "動物園",
+      "reading": "どうぶつえん",
+      "meanings": [
+        "动物园"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日曜日に動物園へ行きました。",
+          "reading": "にちようびにどうぶつえんへいきました。",
+          "translation": "星期天我去了动物园。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-fc52baa13bc2249e",
+      "text": "虫",
+      "reading": "むし",
+      "meanings": [
+        "虫子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "弟は虫が大好きです。",
+          "reading": "おとうとはむしがだいすきです。",
+          "translation": "我弟弟特别喜欢虫子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c414623d1f6f0a1e",
+      "text": "小鳥",
+      "reading": "ことり",
+      "meanings": [
+        "小鸟"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "庭に小鳥が来ました。",
+          "reading": "にわにことりがきました。",
+          "translation": "院子里飞来了一只小鸟。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-1ee672f066d3e64f",
+      "text": "噛む",
+      "reading": "かむ",
+      "meanings": [
+        "咬"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "この犬は噛むので気をつけてください。",
+          "reading": "このいぬはかむのできをつけてください。",
+          "translation": "这只狗咬人，请小心。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-4994d4104b547fbd",
+      "text": "世話",
+      "reading": "せわ",
+      "meanings": [
+        "照顾"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "毎日うさぎの世話をします。",
+          "reading": "まいにちうさぎのせわをします。",
+          "translation": "我每天照顾兔子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-6cc96260a7be2e18",
+      "text": "生き物",
+      "reading": "いきもの",
+      "meanings": [
+        "生物"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "海にはいろいろな生き物がいます。",
+          "reading": "うみにはいろいろないきものがいます。",
+          "translation": "海里有各种各样的生物。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-c62e077143113164",
+      "text": "うさぎ",
+      "reading": "うさぎ",
+      "meanings": [
+        "兔子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "学校でうさぎを飼っています。",
+          "reading": "がっこうでうさぎをかっています。",
+          "translation": "学校里养着兔子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-3a3c3b452f22934b",
+      "text": "馬",
+      "reading": "うま",
+      "meanings": [
+        "马"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "北海道で馬に乗りました。",
+          "reading": "ほっかいどうでうまにのりました。",
+          "translation": "我在北海道骑了马。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-29a631dd62f2ac88",
+      "text": "牛",
+      "reading": "うし",
+      "meanings": [
+        "牛"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "牧場に牛がたくさんいます。",
+          "reading": "ぼくじょうにうしがたくさんいます。",
+          "translation": "牧场里有很多牛。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f88507a9ead5e078",
+      "text": "さる",
+      "reading": "さる",
+      "meanings": [
+        "猴子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "さるが温泉に入っています。",
+          "reading": "さるがおんせんにはいっています。",
+          "translation": "猴子在泡温泉。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-26d6abbfa2765e40",
+      "text": "象",
+      "reading": "ぞう",
+      "meanings": [
+        "大象"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "象の鼻はとても長いです。",
+          "reading": "ぞうのはなはとてもながいです。",
+          "translation": "大象的鼻子很长。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-4bdeb60982cae9f6",
+      "text": "飼う",
+      "reading": "かう",
+      "meanings": [
+        "养（动物）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "マンションで猫を飼うのは難しいです。",
+          "reading": "まんしょんでねこをかうのはむずかしいです。",
+          "translation": "在公寓里养猫很难。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-8e7b92351ea8045f",
+      "text": "吠える",
+      "reading": "ほえる",
+      "meanings": [
+        "吠，吼"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "隣の犬は夜よく吠えます。",
+          "reading": "となりのいぬはよるよくほえます。",
+          "translation": "邻居家的狗晚上常常叫。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-f9b719792285e2d4",
+      "text": "餌",
+      "reading": "えさ",
+      "meanings": [
+        "饲料，食物"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "猫に餌をあげました。",
+          "reading": "ねこにえさをあげました。",
+          "translation": "我给猫喂了食。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-3fb5d2819bd97271",
+      "text": "金魚",
+      "reading": "きんぎょ",
+      "meanings": [
+        "金鱼"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏祭りで金魚をもらいました。",
+          "reading": "なつまつりできんぎょをもらいました。",
+          "translation": "我在夏日祭上得到了一条金鱼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-f7facf1189ccd1f7",
+      "text": "蚊",
+      "reading": "か",
+      "meanings": [
+        "蚊子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏は蚊が多いです。",
+          "reading": "なつはかがおおいです。",
+          "translation": "夏天蚊子很多。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-e3159ba3b2560e35",
+      "text": "尻尾",
+      "reading": "しっぽ",
+      "meanings": [
+        "尾巴"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "犬が尻尾を振っています。",
+          "reading": "いぬがしっぽをふっています。",
+          "translation": "狗在摇尾巴。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-af7ee19cea969583",
+      "text": "豚",
+      "reading": "ぶた",
+      "meanings": [
+        "猪"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "豚はとても頭がいいです。",
+          "reading": "ぶたはとてもあたまがいいです。",
+          "translation": "猪非常聪明。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-e96905148066f8c5",
+      "text": "鶏",
+      "reading": "にわとり",
+      "meanings": [
+        "鸡"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "鶏が毎日卵を産みます。",
+          "reading": "にわとりがまいにちたまごをうみます。",
+          "translation": "母鸡每天下蛋。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d8c4eb85fb0ee791",
+      "text": "熊",
+      "reading": "くま",
+      "meanings": [
+        "熊"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この山には熊がいます。",
+          "reading": "このやまにはくまがいます。",
+          "translation": "这座山上有熊。"
+        }
+      ]
+    },
+    {
+      "id": "w-9bf73456ac7457d4",
+      "text": "鹿",
+      "reading": "しか",
+      "meanings": [
+        "鹿"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "奈良公園には鹿がたくさんいます。",
+          "reading": "ならこうえんにはしかがたくさんいます。",
+          "translation": "奈良公园里有很多鹿。"
+        }
+      ]
+    },
+    {
+      "id": "w-f11a5f6ba601de77",
+      "text": "きつね",
+      "reading": "きつね",
+      "meanings": [
+        "狐狸"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "北海道できつねを見ました。",
+          "reading": "ほっかいどうできつねをみました。",
+          "translation": "我在北海道看到了狐狸。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9d4157c61ba6291a",
+      "text": "たぬき",
+      "reading": "たぬき",
+      "meanings": [
+        "貉（日本貉，たぬき）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "店の前にたぬきの置物があります。",
+          "reading": "みせのまえにたぬきのおきものがあります。",
+          "translation": "店门口摆着一个狸猫摆件。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-d73eac05a884100a",
+      "text": "ライオン",
+      "reading": "ライオン",
+      "meanings": [
+        "狮子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ライオンは肉を食べます。",
+          "reading": "らいおんはにくをたべます。",
+          "translation": "狮子吃肉。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-287c3504de15a9ef",
+      "text": "パンダ",
+      "reading": "パンダ",
+      "meanings": [
+        "熊猫"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "テレビでパンダの赤ちゃんを見ました。",
+          "reading": "てれびでぱんだのあかちゃんをみました。",
+          "translation": "我在电视上看到了熊猫宝宝。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-1566e2faf48ba195",
+      "text": "きりん",
+      "reading": "きりん",
+      "meanings": [
+        "长颈鹿"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "きりんは首が長いです。",
+          "reading": "きりんはくびがながいです。",
+          "translation": "长颈鹿的脖子很长。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9813ac7934acad00",
+      "text": "かえる",
+      "reading": "かえる",
+      "meanings": [
+        "青蛙"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "雨の日にかえるが鳴きます。",
+          "reading": "あめのひにかえるがなきます。",
+          "translation": "下雨天青蛙会叫。"
+        }
+      ]
+    },
+    {
+      "id": "w-51999c6770a3ee8a",
+      "text": "亀",
+      "reading": "かめ",
+      "meanings": [
+        "乌龟"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "池に亀が三匹います。",
+          "reading": "いけにかめがさんびきいます。",
+          "translation": "池塘里有三只乌龟。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-760649cf493227dd",
+      "text": "くじら",
+      "reading": "くじら",
+      "meanings": [
+        "鲸鱼"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "船からくじらが見えました。",
+          "reading": "ふねからくじらがみえました。",
+          "translation": "从船上看到了鲸鱼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-1682c6020a177391",
+      "text": "とんぼ",
+      "reading": "とんぼ",
+      "meanings": [
+        "蜻蜓"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "秋の空にとんぼが飛んでいます。",
+          "reading": "あきのそらにとんぼがとんでいます。",
+          "translation": "秋天的天空里飞着蜻蜓。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f6296fbb1d2b98ba",
+      "text": "ほたる",
+      "reading": "ほたる",
+      "meanings": [
+        "萤火虫"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "六月に川でほたるを見ました。",
+          "reading": "ろくがつにかわでほたるをみました。",
+          "translation": "六月在河边看到了萤火虫。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    }
+  ]
+}

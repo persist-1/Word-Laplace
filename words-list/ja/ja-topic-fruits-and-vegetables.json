@@ -1,0 +1,873 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-fruits-and-vegetables",
+  "name": "主题日语-水果和蔬菜",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/fruits-and-vegetables"
+  },
+  "entries": [
+    {
+      "id": "w-bf782277d5c5e836",
+      "text": "果物",
+      "reading": "くだもの",
+      "meanings": [
+        "水果"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "どんな果物が好きですか。",
+          "reading": "どんなくだものがすきですか。",
+          "translation": "你喜欢什么水果？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-578f7eaa0bd7b8ab",
+      "text": "野菜",
+      "reading": "やさい",
+      "meanings": [
+        "蔬菜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "毎日野菜を食べましょう。",
+          "reading": "まいにちやさいをたべましょう。",
+          "translation": "每天都要吃蔬菜哦。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-6843553dd04757d4",
+      "text": "甘い",
+      "reading": "あまい",
+      "meanings": [
+        "甜"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "このみかんは甘いですね。",
+          "reading": "このみかんはあまいですね。",
+          "translation": "这个橘子真甜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-528ff18b3806f334",
+      "text": "八百屋",
+      "reading": "やおや",
+      "meanings": [
+        "蔬果店"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "八百屋でキャベツを買いました。",
+          "reading": "やおやできゃべつをかいました。",
+          "translation": "我在蔬果店买了卷心菜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-dfbcad36d340b283",
+      "text": "個",
+      "reading": "こ",
+      "meanings": [
+        "个（小物件的量词）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "りんごを三個ください。",
+          "reading": "りんごをさんこください。",
+          "translation": "请给我三个苹果。"
+        }
+      ]
+    },
+    {
+      "id": "w-893b8ce53c644828",
+      "text": "半分",
+      "reading": "はんぶん",
+      "meanings": [
+        "一半"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "すいかを半分に切りました。",
+          "reading": "すいかをはんぶんにきりました。",
+          "translation": "我把西瓜切成了两半。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-6f7938abf7376d5b",
+      "text": "洗う",
+      "reading": "あらう",
+      "meanings": [
+        "洗"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "野菜を洗うのは私の仕事です。",
+          "reading": "やさいをあらうのはわたしのしごとです。",
+          "translation": "洗菜是我的活儿。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-aa6ece99d3fa8744",
+      "text": "ぶどう",
+      "reading": "ぶどう",
+      "meanings": [
+        "葡萄"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "山梨はぶどうで有名です。",
+          "reading": "やまなしはぶどうでゆうめいです。",
+          "translation": "山梨以葡萄闻名。"
+        }
+      ]
+    },
+    {
+      "id": "w-3f491cd7c21d6172",
+      "text": "硬い",
+      "reading": "かたい",
+      "meanings": [
+        "硬"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "このかぼちゃは硬いです。",
+          "reading": "このかぼちゃはかたいです。",
+          "translation": "这个南瓜很硬。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-e34edd038c52ebea",
+      "text": "柔らかい",
+      "reading": "やわらかい",
+      "meanings": [
+        "软"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "この桃は柔らかいです。",
+          "reading": "このももはやわらかいです。",
+          "translation": "这个桃子很软。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-98235d51fb794e96",
+      "text": "サラダ",
+      "reading": "サラダ",
+      "meanings": [
+        "沙拉"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "昼ごはんはサラダだけです。",
+          "reading": "ひるごはんはさらだだけです。",
+          "translation": "午饭只吃沙拉。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-934e0ec6123ff921",
+      "text": "豆",
+      "reading": "まめ",
+      "meanings": [
+        "豆子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "節分に豆をまきます。",
+          "reading": "せつぶんにまめをまきます。",
+          "translation": "节分时撒豆子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-5abeb38ceb9213fb",
+      "text": "新鮮",
+      "reading": "しんせん",
+      "meanings": [
+        "新鲜"
+      ],
+      "pos": [
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "この店の野菜は新鮮です。",
+          "reading": "このみせのやさいはしんせんです。",
+          "translation": "这家店的蔬菜很新鲜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-abf4483d1175ccb1",
+      "text": "皮",
+      "reading": "かわ",
+      "meanings": [
+        "皮",
+        "外皮",
+        "兽皮"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このりんごは皮も食べられます。",
+          "reading": "このりんごはかわもたべられます。",
+          "translation": "这个苹果连皮也能吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-82027e68ae186da7",
+      "text": "種",
+      "reading": "たね",
+      "meanings": [
+        "籽，种子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "種のないぶどうが人気です。",
+          "reading": "たねのないぶどうがにんきです。",
+          "translation": "无籽葡萄很受欢迎。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-8c6ae289ea7c12ae",
+      "text": "生",
+      "reading": "なま",
+      "meanings": [
+        "生的"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "トマトは生で食べます。",
+          "reading": "とまとはなまでたべます。",
+          "translation": "西红柿我生着吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-7019141287002795",
+      "text": "袋",
+      "reading": "ふくろ",
+      "meanings": [
+        "袋子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "袋は要りません。",
+          "reading": "ふくろはいりません。",
+          "translation": "不用袋子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-f964319afc29334e",
+      "text": "むく",
+      "reading": "むく",
+      "meanings": [
+        "剥",
+        "削（皮）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "母はりんごの皮をむくのが上手です。",
+          "reading": "はははりんごのかわをむくのがじょうずです。",
+          "translation": "妈妈削苹果皮很拿手。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-eca1b44c9a61b08d",
+      "text": "りんご",
+      "reading": "りんご",
+      "meanings": [
+        "苹果"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "青森のりんごは有名です。",
+          "reading": "あおもりのりんごはゆうめいです。",
+          "translation": "青森的苹果很有名。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-513849cbfc3e83b4",
+      "text": "みかん",
+      "reading": "みかん",
+      "meanings": [
+        "橘子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "冬はこたつでみかんを食べます。",
+          "reading": "ふゆはこたつでみかんをたべます。",
+          "translation": "冬天围着被炉吃橘子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-d2f9d71c5590de16",
+      "text": "バナナ",
+      "reading": "バナナ",
+      "meanings": [
+        "香蕉"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "朝ごはんにバナナを一本食べます。",
+          "reading": "あさごはんにばななをいっぽんたべます。",
+          "translation": "早饭我吃一根香蕉。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-5bf8f3f2b5525fb2",
+      "text": "いちご",
+      "reading": "いちご",
+      "meanings": [
+        "草莓"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このいちごはとても甘いです。",
+          "reading": "このいちごはとてもあまいです。",
+          "translation": "这些草莓非常甜。"
+        }
+      ]
+    },
+    {
+      "id": "w-5214a405fcee2679",
+      "text": "桃",
+      "reading": "もも",
+      "meanings": [
+        "桃子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏になると、桃がおいしくなります。",
+          "reading": "なつになると、ももがおいしくなります。",
+          "translation": "一到夏天，桃子就好吃起来了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-785fcd73a6af5f3e",
+      "text": "すいか",
+      "reading": "すいか",
+      "meanings": [
+        "西瓜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏休みにすいかを食べました。",
+          "reading": "なつやすみにすいかをたべました。",
+          "translation": "暑假里我们吃了西瓜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-21a0260b9ba97c12",
+      "text": "柿",
+      "reading": "かき",
+      "meanings": [
+        "柿子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "秋になると、柿が赤くなります。",
+          "reading": "あきになると、かきがあかくなります。",
+          "translation": "一到秋天，柿子就红了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c7128090cf3f8467",
+      "text": "レモン",
+      "reading": "レモン",
+      "meanings": [
+        "柠檬"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "紅茶にレモンを入れます。",
+          "reading": "こうちゃにれもんをいれます。",
+          "translation": "我在红茶里放柠檬。"
+        }
+      ]
+    },
+    {
+      "id": "w-266f4386f891c647",
+      "text": "トマト",
+      "reading": "トマト",
+      "meanings": [
+        "西红柿，番茄"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このトマトは一個百円です。",
+          "reading": "このとまとはいっこひゃくえんです。",
+          "translation": "这种西红柿一个一百日元。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-00b8004d148eb172",
+      "text": "じゃがいも",
+      "reading": "じゃがいも",
+      "meanings": [
+        "土豆，马铃薯"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "カレーにじゃがいもを入れますか。",
+          "reading": "かれーにじゃがいもをいれますか。",
+          "translation": "你咖喱里放土豆吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-4f7afdcd43930b09",
+      "text": "にんじん",
+      "reading": "にんじん",
+      "meanings": [
+        "胡萝卜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "弟はにんじんが嫌いです。",
+          "reading": "おとうとはにんじんがきらいです。",
+          "translation": "我弟弟讨厌胡萝卜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-86fd040e7440d9f1",
+      "text": "玉ねぎ",
+      "reading": "たまねぎ",
+      "meanings": [
+        "洋葱"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "玉ねぎを切ると、目が痛くなります。",
+          "reading": "たまねぎをきると、めがいたくなります。",
+          "translation": "一切洋葱眼睛就疼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-4979919a5c6370c7",
+      "text": "キャベツ",
+      "reading": "キャベツ",
+      "meanings": [
+        "卷心菜，圆白菜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "とんかつにはキャベツが合います。",
+          "reading": "とんかつにはきゃべつがあいます。",
+          "translation": "炸猪排配卷心菜很搭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-d3822c2d7aa34942",
+      "text": "きゅうり",
+      "reading": "きゅうり",
+      "meanings": [
+        "黄瓜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "冷たいきゅうりはおいしいです。",
+          "reading": "つめたいきゅうりはおいしいです。",
+          "translation": "凉黄瓜很好吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-1b0ca70badf62908",
+      "text": "大根",
+      "reading": "だいこん",
+      "meanings": [
+        "白萝卜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "おでんの大根が好きです。",
+          "reading": "おでんのだいこんがすきです。",
+          "translation": "我喜欢关东煮里的白萝卜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b9c5d9e13b0f5dbe",
+      "text": "ねぎ",
+      "reading": "ねぎ",
+      "meanings": [
+        "葱"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ラーメンにねぎをたくさん入れます。",
+          "reading": "らーめんにねぎをたくさんいれます。",
+          "translation": "我在拉面里放很多葱。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-5e108b5fc2b43e39",
+      "text": "ほうれん草",
+      "reading": "ほうれんそう",
+      "meanings": [
+        "菠菜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ほうれん草は体にいいです。",
+          "reading": "ほうれんそうはからだにいいです。",
+          "translation": "菠菜对身体好。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-8358decc0f614b60",
+      "text": "きのこ",
+      "reading": "きのこ",
+      "meanings": [
+        "蘑菇"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "秋はきのこがおいしい季節です。",
+          "reading": "あきはきのこがおいしいきせつです。",
+          "translation": "秋天是吃蘑菇的季节。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-04c6961597c30132",
+      "text": "かぼちゃ",
+      "reading": "かぼちゃ",
+      "meanings": [
+        "南瓜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "冬至にかぼちゃを食べます。",
+          "reading": "とうじにかぼちゃをたべます。",
+          "translation": "冬至那天吃南瓜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-1d318fc413925ef6",
+      "text": "スーパー",
+      "reading": "スーパー",
+      "meanings": [
+        "超市"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "スーパーで果物を買います。",
+          "reading": "すーぱーでくだものをかいます。",
+          "translation": "我在超市买水果。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-transportation",
+  "name": "主题日语-交通",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/transportation"
+  },
+  "entries": [
+    {
+      "id": "w-93aceb77276b9709",
+      "text": "車",
+      "reading": "くるま",
+      "meanings": [
+        "汽车，车"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "父は車で会社へ行きます。",
+          "reading": "ちちはくるまでかいしゃへいきます。",
+          "translation": "爸爸开车去公司。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-859a6d4446c4cd43",
+      "text": "電車",
+      "reading": "でんしゃ",
+      "meanings": [
+        "电车，火车"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "電車で学校に行きます。",
+          "reading": "でんしゃでがっこうにいきます。",
+          "translation": "我坐电车去学校。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-886a9f4f15ba19ac",
+      "text": "地下鉄",
+      "reading": "ちかてつ",
+      "meanings": [
+        "地铁"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "地下鉄の駅はどこですか。",
+          "reading": "ちかてつのえきはどこですか。",
+          "translation": "地铁站在哪里？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-e3aa483e441c4430",
+      "text": "バス",
+      "reading": "バス",
+      "meanings": [
+        "公共汽车，巴士"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このバスは駅へ行きますか。",
+          "reading": "このばすはえきへいきますか。",
+          "translation": "这辆公交车去车站吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-785348e473588488",
+      "text": "タクシー",
+      "reading": "タクシー",
+      "meanings": [
+        "出租车"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "雨なので、タクシーで帰ります。",
+          "reading": "あめなので、たくしーでかえります。",
+          "translation": "下雨了，我打车回家。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-7d4ecf553485c28f",
+      "text": "自転車",
+      "reading": "じてんしゃ",
+      "meanings": [
+        "自行车"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "駅まで自転車で行きます。",
+          "reading": "えきまでじてんしゃでいきます。",
+          "translation": "我骑自行车去车站。"
+        }
+      ]
+    },
+    {
+      "id": "w-6ec3d3471d2ac68b",
+      "text": "飛行機",
+      "reading": "ひこうき",
+      "meanings": [
+        "飞机"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "飛行機で沖縄へ行きます。",
+          "reading": "ひこうきでおきなわへいきます。",
+          "translation": "我坐飞机去冲绳。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-c96a9015902608b2",
+      "text": "乗る",
+      "reading": "のる",
+      "meanings": [
+        "乘坐",
+        "上（车）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "電車に乗る前に切符を買います。",
+          "reading": "でんしゃにのるまえにきっぷをかいます。",
+          "translation": "上电车前先买票。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d8918a8bdb945f00",
+      "text": "降りる",
+      "reading": "おりる",
+      "meanings": [
+        "下（车）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "降りる駅はどこですか。",
+          "reading": "おりるえきはどこですか。",
+          "translation": "你在哪站下车？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-49ba2bf95125b8d2",
+      "text": "着く",
+      "reading": "つく",
+      "meanings": [
+        "到达"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "駅に着く前に電話します。",
+          "reading": "えきにつくまえにでんわします。",
+          "translation": "到车站之前我给你打电话。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-f9acf2642d239b06",
+      "text": "駅",
+      "reading": "えき",
+      "meanings": [
+        "车站"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "駅はここから近いです。",
+          "reading": "えきはここからちかいです。",
+          "translation": "车站离这里很近。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-5b69c6d844d37824",
+      "text": "切符",
+      "reading": "きっぷ",
+      "meanings": [
+        "车票"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "切符はどこで買いますか。",
+          "reading": "きっぷはどこでかいますか。",
+          "translation": "在哪里买车票？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a03101d8e22c2d8a",
+      "text": "道",
+      "reading": "みち",
+      "meanings": [
+        "路",
+        "道路"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この道をまっすぐ行ってください。",
+          "reading": "このみちをまっすぐいってください。",
+          "translation": "请沿着这条路一直走。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-41c1ad89a3f8e987",
+      "text": "交差点",
+      "reading": "こうさてん",
+      "meanings": [
+        "十字路口"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "次の交差点を右に曲がります。",
+          "reading": "つぎのこうさてんをみぎにまがります。",
+          "translation": "在下一个路口右转。"
+        }
+      ]
+    },
+    {
+      "id": "w-77d56faa3b968979",
+      "text": "曲がる",
+      "reading": "まがる",
+      "meanings": [
+        "拐弯"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "次の信号を左に曲がると、駅があります。",
+          "reading": "つぎのしんごうをひだりにまがると、えきがあります。",
+          "translation": "在下一个红绿灯左转就是车站。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f418b416a54199e7",
+      "text": "まっすぐ",
+      "reading": "まっすぐ",
+      "meanings": [
+        "一直，笔直"
+      ],
+      "pos": [
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "まっすぐ行くと、駅があります。",
+          "reading": "まっすぐいくと、えきがあります。",
+          "translation": "一直往前走就是车站。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-dae9a13afd3a5924",
+      "text": "渡る",
+      "reading": "わたる",
+      "meanings": [
+        "过（马路、桥）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "道を渡る時は気をつけてください。",
+          "reading": "みちをわたるときはきをつけてください。",
+          "translation": "过马路时请小心。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-e4aadd417565f8b4",
+      "text": "止まる",
+      "reading": "とまる",
+      "meanings": [
+        "停"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "赤信号で車が止まります。",
+          "reading": "あかしんごうでくるまがとまります。",
+          "translation": "红灯时车会停下。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c6d2f5a6560c171e",
+      "text": "乗り物",
+      "reading": "のりもの",
+      "meanings": [
+        "交通工具"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "子どもは乗り物が大好きです。",
+          "reading": "こどもはのりものがだいすきです。",
+          "translation": "孩子们特别喜欢交通工具。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-61e73fea641175fd",
+      "text": "乗り換える",
+      "reading": "のりかえる",
+      "meanings": [
+        "换乘"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "どこで乗り換えるか教えてください。",
+          "reading": "どこでのりかえるかおしえてください。",
+          "translation": "请告诉我在哪里换乘。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-d99c12bcdc60875b",
+      "text": "運転",
+      "reading": "うんてん",
+      "meanings": [
+        "驾驶，开车"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "母は運転が上手です。",
+          "reading": "はははうんてんがじょうずです。",
+          "translation": "妈妈开车开得很好。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a828a7f11efd6cc8",
+      "text": "遅れる",
+      "reading": "おくれる",
+      "meanings": [
+        "晚点，迟到"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "雪で電車が遅れることがあります。",
+          "reading": "ゆきででんしゃがおくれることがあります。",
+          "translation": "下雪时电车有时会晚点。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-50076836cf4f6718",
+      "text": "間に合う",
+      "reading": "まにあう",
+      "meanings": [
+        "赶上，来得及"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "急げば、終電に間に合います。",
+          "reading": "いそげば、しゅうでんにまにあいます。",
+          "translation": "快点的话能赶上末班车。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-03e6a6a48661331c",
+      "text": "込む",
+      "reading": "こむ",
+      "meanings": [
+        "拥挤"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "朝の電車はとても込みます。",
+          "reading": "あさのでんしゃはとてもこみます。",
+          "translation": "早上的电车非常挤。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-37a6d26c2bcd5011",
+      "text": "席",
+      "reading": "せき",
+      "meanings": [
+        "座位"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この席は空いていますか。",
+          "reading": "このせきはあいていますか。",
+          "translation": "这个座位有人吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-a8fc525276141aae",
+      "text": "空港",
+      "reading": "くうこう",
+      "meanings": [
+        "机场"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "空港までバスで行きます。",
+          "reading": "くうこうまでばすでいきます。",
+          "translation": "我坐大巴去机场。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9481009db2447bc4",
+      "text": "駐車場",
+      "reading": "ちゅうしゃじょう",
+      "meanings": [
+        "停车场"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "駐車場はお店の裏にあります。",
+          "reading": "ちゅうしゃじょうはおみせのうらにあります。",
+          "translation": "停车场在店的后面。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c06aa3132b9cbd96",
+      "text": "事故",
+      "reading": "じこ",
+      "meanings": [
+        "事故"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "事故で電車が止まっています。",
+          "reading": "じこででんしゃがとまっています。",
+          "translation": "因为事故，电车停运了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-b530735f27aef969",
+      "text": "船",
+      "reading": "ふね",
+      "meanings": [
+        "船"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "島まで船で一時間かかります。",
+          "reading": "しままでふねでいちじかんかかります。",
+          "translation": "坐船到岛上要一个小时。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-1b25d2e728264bf0",
+      "text": "ホーム",
+      "reading": "ホーム",
+      "meanings": [
+        "站台"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "三番ホームから電車が出ます。",
+          "reading": "さんばんほーむからでんしゃがでます。",
+          "translation": "电车从三号站台发车。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-a3875deb2e2fc117",
+      "text": "信号",
+      "reading": "しんごう",
+      "meanings": [
+        "红绿灯"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "信号が青になりました。",
+          "reading": "しんごうがあおになりました。",
+          "translation": "绿灯了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-795a001845bdf0be",
+      "text": "渋滞",
+      "reading": "じゅうたい",
+      "meanings": [
+        "堵车"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お盆は高速道路が渋滞します。",
+          "reading": "おぼんはこうそくどうろがじゅうたいします。",
+          "translation": "盂兰盆节高速公路会堵车。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-716bd8e95a86d01d",
+      "text": "新幹線",
+      "reading": "しんかんせん",
+      "meanings": [
+        "新干线"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "新幹線で大阪へ行きました。",
+          "reading": "しんかんせんでおおさかへいきました。",
+          "translation": "我坐新干线去了大阪。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-c34add62228c4b95",
+      "text": "時刻表",
+      "reading": "じこくひょう",
+      "meanings": [
+        "时刻表"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "バスの時刻表を見ました。",
+          "reading": "ばすのじこくひょうをみました。",
+          "translation": "我看了公交车时刻表。"
+        }
+      ]
+    },
+    {
+      "id": "w-f379dc717b4e8134",
+      "text": "バイク",
+      "reading": "バイク",
+      "meanings": [
+        "摩托车"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "兄はバイクに乗っています。",
+          "reading": "あにはばいくにのっています。",
+          "translation": "我哥哥骑摩托车。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-5c79457f50f49798",
+      "text": "改札口",
+      "reading": "かいさつぐち",
+      "meanings": [
+        "检票口"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "改札口の前で会いましょう。",
+          "reading": "かいさつぐちのまえであいましょう。",
+          "translation": "我们在检票口前见吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-4e7afe3435bd1bd5",
+      "text": "終電",
+      "reading": "しゅうでん",
+      "meanings": [
+        "末班电车"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "終電は十二時ごろです。",
+          "reading": "しゅうでんはじゅうにじごろです。",
+          "translation": "末班车大约十二点。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-2f4c33c6813260f4",
+      "text": "バス停",
+      "reading": "バスてい",
+      "meanings": [
+        "公交车站"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "バス停でバスを待っています。",
+          "reading": "ばすていでばすをまっています。",
+          "translation": "我在公交车站等车。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    }
+  ]
+}

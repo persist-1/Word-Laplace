@@ -1,0 +1,1003 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-body",
+  "name": "主题日语-身体",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/body"
+  },
+  "entries": [
+    {
+      "id": "w-b506cd379fe7e653",
+      "text": "体",
+      "reading": "からだ",
+      "meanings": [
+        "身体"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "寒いので、体に気をつけてください。",
+          "reading": "さむいので、からだにきをつけてください。",
+          "translation": "天冷了，请注意身体。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ef92d147cf07eaa5",
+      "text": "声",
+      "reading": "こえ",
+      "meanings": [
+        "声音，嗓音"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "もう少し大きい声で話してください。",
+          "reading": "もうすこしおおきいこえではなしてください。",
+          "translation": "请再大点声说。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-0316c85f6f8eff22",
+      "text": "頭",
+      "reading": "あたま",
+      "meanings": [
+        "头"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "朝から頭が痛いです。",
+          "reading": "あさからあたまがいたいです。",
+          "translation": "我从早上开始头疼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-54e4450df35559c6",
+      "text": "顔",
+      "reading": "かお",
+      "meanings": [
+        "脸"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "朝起きて、顔を洗います。",
+          "reading": "あさおきて、かおをあらいます。",
+          "translation": "早上起床洗脸。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-15470cc2848cc291",
+      "text": "目",
+      "reading": "め",
+      "meanings": [
+        "眼睛"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "妹は目が大きいです。",
+          "reading": "いもうとはめがおおきいです。",
+          "translation": "我妹妹眼睛很大。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-702245360282c130",
+      "text": "耳",
+      "reading": "みみ",
+      "meanings": [
+        "耳朵"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "祖父は耳が少し遠いです。",
+          "reading": "そふはみみがすこしとおいです。",
+          "translation": "我爷爷耳朵有点背。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-68d684a455b0db7b",
+      "text": "鼻",
+      "reading": "はな",
+      "meanings": [
+        "鼻子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "象は鼻が長いです。",
+          "reading": "ぞうははながながいです。",
+          "translation": "大象的鼻子很长。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ec8c99a29a1d3ffc",
+      "text": "口",
+      "reading": "くち",
+      "meanings": [
+        "嘴"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "口を大きく開けてください。",
+          "reading": "くちをおおきくあけてください。",
+          "translation": "请把嘴张大。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-78609d1990b666d1",
+      "text": "歯",
+      "reading": "は",
+      "meanings": [
+        "牙齿"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "歯が痛くて、歯医者に行きました。",
+          "reading": "はがいたくて、はいしゃにいきました。",
+          "translation": "我牙疼，去看了牙医。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-7cd504a4100b78b3",
+      "text": "手",
+      "reading": "て",
+      "meanings": [
+        "手"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "食べる前に手を洗いましょう。",
+          "reading": "たべるまえにてをあらいましょう。",
+          "translation": "吃饭前洗手吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-351434dae6bc76ac",
+      "text": "足",
+      "reading": "あし",
+      "meanings": [
+        "脚",
+        "腿"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "たくさん歩いて、足が疲れました。",
+          "reading": "たくさんあるいて、あしがつかれました。",
+          "translation": "走了很多路，腿都累了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-c5c1a478a6e2dc8e",
+      "text": "お腹",
+      "reading": "おなか",
+      "meanings": [
+        "肚子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お腹がすきました。",
+          "reading": "おなかがすきました。",
+          "translation": "我肚子饿了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b50462952f3af6b9",
+      "text": "背",
+      "reading": "せ",
+      "meanings": [
+        "个子，身高",
+        "背"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "兄は背が高いです。",
+          "reading": "あにはせがたかいです。",
+          "translation": "我哥哥个子很高。"
+        }
+      ]
+    },
+    {
+      "id": "w-48b6899ef5ca22c2",
+      "text": "痛い",
+      "reading": "いたい",
+      "meanings": [
+        "疼，痛"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "どこが痛いですか。",
+          "reading": "どこがいたいですか。",
+          "translation": "哪里疼？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-795617ec4d49b611",
+      "text": "病気",
+      "reading": "びょうき",
+      "meanings": [
+        "病，疾病"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "病気で学校を休みました。",
+          "reading": "びょうきでがっこうをやすみました。",
+          "translation": "我因为生病没去上学。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-72d1d858a7f7824e",
+      "text": "風邪",
+      "reading": "かぜ",
+      "meanings": [
+        "感冒"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "風邪をひいて、熱があります。",
+          "reading": "かぜをひいて、ねつがあります。",
+          "translation": "我感冒了，还发烧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ec2114f11ee2ae51",
+      "text": "薬",
+      "reading": "くすり",
+      "meanings": [
+        "药"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "一日三回、薬を飲んでください。",
+          "reading": "いちにちさんかい、くすりをのんでください。",
+          "translation": "请一天吃三次药。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-6f7938abf7376d5b",
+      "text": "洗う",
+      "reading": "あらう",
+      "meanings": [
+        "洗"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "お風呂で体を洗います。",
+          "reading": "おふろでからだをあらいます。",
+          "translation": "在浴室里洗身体。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-61b493e62023214f",
+      "text": "磨く",
+      "reading": "みがく",
+      "meanings": [
+        "刷（牙）",
+        "擦亮"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "寝る前に歯を磨きます。",
+          "reading": "ねるまえにはをみがきます。",
+          "translation": "我睡觉前刷牙。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-418e97a56c8787c8",
+      "text": "力",
+      "reading": "ちから",
+      "meanings": [
+        "力气"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "父は力が強いです。",
+          "reading": "ちちはちからがつよいです。",
+          "translation": "我父亲力气很大。"
+        }
+      ]
+    },
+    {
+      "id": "w-d57d82da7f8440b1",
+      "text": "血",
+      "reading": "ち",
+      "meanings": [
+        "血"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "指から血が出ました。",
+          "reading": "ゆびからちがでました。",
+          "translation": "手指流血了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-7179f9ee1fcc3bbb",
+      "text": "髪",
+      "reading": "かみ",
+      "meanings": [
+        "头发"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "姉は髪が長いです。",
+          "reading": "あねはかみがながいです。",
+          "translation": "我姐姐头发很长。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-163ed85989c3e2e1",
+      "text": "首",
+      "reading": "くび",
+      "meanings": [
+        "脖子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "長い時間スマホを見ていると、首が痛くなります。",
+          "reading": "ながいじかんすまほをみていると、くびがいたくなります。",
+          "translation": "长时间看手机，脖子会疼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d56276d47666728f",
+      "text": "喉",
+      "reading": "のど",
+      "meanings": [
+        "喉咙，嗓子"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "喉が痛いので、薬を飲みました。",
+          "reading": "のどがいたいので、くすりをのみました。",
+          "translation": "我嗓子疼，所以吃了药。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-192389dd3812b5b4",
+      "text": "指",
+      "reading": "ゆび",
+      "meanings": [
+        "手指",
+        "脚趾"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "料理のとき、指を切ってしまいました。",
+          "reading": "りょうりのとき、ゆびをきってしまいました。",
+          "translation": "做饭的时候我把手指切破了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-ce1c685b589652c1",
+      "text": "腕",
+      "reading": "うで",
+      "meanings": [
+        "胳膊，手臂"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "重い荷物を持って、腕が疲れました。",
+          "reading": "おもいにもつをもって、うでがつかれました。",
+          "translation": "提着重行李，胳膊都累了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-2efdbc5c43992b24",
+      "text": "背中",
+      "reading": "せなか",
+      "meanings": [
+        "后背"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "背中をまっすぐにしてください。",
+          "reading": "せなかをまっすぐにしてください。",
+          "translation": "请把背挺直。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-043f6d1c4bb8fe56",
+      "text": "太る",
+      "reading": "ふとる",
+      "meanings": [
+        "发胖，长胖"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "最近、少し太りました。",
+          "reading": "さいきん、すこしふとりました。",
+          "translation": "我最近胖了一点。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-1c9ee56566d924c6",
+      "text": "痩せる",
+      "reading": "やせる",
+      "meanings": [
+        "变瘦，瘦下来"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "夏までに三キロ痩せたいです。",
+          "reading": "なつまでにさんきろやせたいです。",
+          "translation": "我想在夏天之前瘦三公斤。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-0b8670d25b07619b",
+      "text": "熱",
+      "reading": "ねつ",
+      "meanings": [
+        "发烧",
+        "体温"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "熱が三十八度あります。",
+          "reading": "ねつがさんじゅうはちどあります。",
+          "translation": "我烧到三十八度。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-4441992d72af01a4",
+      "text": "怪我",
+      "reading": "けが",
+      "meanings": [
+        "受伤，伤"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "サッカーで足に怪我をしました。",
+          "reading": "さっかーであしにけがをしました。",
+          "translation": "我踢足球时腿受伤了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-4a997cfdc8a3a3e0",
+      "text": "具合",
+      "reading": "ぐあい",
+      "meanings": [
+        "（身体）状况"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "具合はどうですか。",
+          "reading": "ぐあいはどうですか。",
+          "translation": "你身体怎么样了？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b0de75e80319ee1e",
+      "text": "治る",
+      "reading": "なおる",
+      "meanings": [
+        "（病）好，痊愈"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "風邪はもう治りました。",
+          "reading": "かぜはもうなおりました。",
+          "translation": "我的感冒已经好了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-9cc2183ca52e735a",
+      "text": "運動",
+      "reading": "うんどう",
+      "meanings": [
+        "运动，锻炼"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "健康のために、毎日運動しています。",
+          "reading": "けんこうのために、まいにちうんどうしています。",
+          "translation": "为了健康，我每天都运动。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-616a0e3ca9993f7a",
+      "text": "骨",
+      "reading": "ほね",
+      "meanings": [
+        "骨头"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "スキーで足の骨を折りました。",
+          "reading": "すきーであしのほねをおりました。",
+          "translation": "我滑雪时腿骨折了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-33048b51dbc7656a",
+      "text": "心臓",
+      "reading": "しんぞう",
+      "meanings": [
+        "心脏"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "走ると、心臓がどきどきします。",
+          "reading": "はしると、しんぞうがどきどきします。",
+          "translation": "一跑步，心脏就怦怦直跳。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b1a741ae101b16fd",
+      "text": "肩",
+      "reading": "かた",
+      "meanings": [
+        "肩膀"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "パソコンの仕事で肩がこりました。",
+          "reading": "ぱそこんのしごとでかたがこりました。",
+          "translation": "用电脑工作，肩膀都僵了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-f620518199c491e2",
+      "text": "膝",
+      "reading": "ひざ",
+      "meanings": [
+        "膝盖",
+        "（坐着时的）大腿上"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "階段を上ると、膝が痛くなります。",
+          "reading": "かいだんをのぼると、ひざがいたくなります。",
+          "translation": "一爬楼梯膝盖就疼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ec964502e1089cbb",
+      "text": "胸",
+      "reading": "むね",
+      "meanings": [
+        "胸，胸口"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "胸が痛いときは、すぐ病院に行ってください。",
+          "reading": "むねがいたいときは、すぐびょういんにいってください。",
+          "translation": "胸口疼的时候，请马上去医院。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-ce29fd77d84a668e",
+      "text": "腰",
+      "reading": "こし",
+      "meanings": [
+        "腰"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "重い物を持つときは、腰に気をつけてください。",
+          "reading": "おもいものをもつときは、こしにきをつけてください。",
+          "translation": "搬重东西的时候要小心腰。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-08381a2afc602617",
+      "text": "身長",
+      "reading": "しんちょう",
+      "meanings": [
+        "身高"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "身長は何センチですか。",
+          "reading": "しんちょうはなんせんちですか。",
+          "translation": "你身高多少厘米？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9652c6c7b29e6693",
+      "text": "体重",
+      "reading": "たいじゅう",
+      "meanings": [
+        "体重"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "毎朝、体重を量ります。",
+          "reading": "まいあさ、たいじゅうをはかります。",
+          "translation": "我每天早上称体重。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9ebd416c89508a44",
+      "text": "健康",
+      "reading": "けんこう",
+      "meanings": [
+        "健康"
+      ],
+      "pos": [
+        "名词",
+        "な形容词"
+      ],
+      "examples": [
+        {
+          "text": "健康がいちばん大切です。",
+          "reading": "けんこうがいちばんたいせつです。",
+          "translation": "健康最重要。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    }
+  ]
+}

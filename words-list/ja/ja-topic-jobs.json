@@ -1,0 +1,977 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-jobs",
+  "name": "主题日语-职业",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/jobs"
+  },
+  "entries": [
+    {
+      "id": "w-90b610338d56e455",
+      "text": "仕事",
+      "reading": "しごと",
+      "meanings": [
+        "工作"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "仕事は九時から五時までです。",
+          "reading": "しごとはくじからごじまでです。",
+          "translation": "我的工作时间是九点到五点。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c9726f45e22472f6",
+      "text": "働く",
+      "reading": "はたらく",
+      "meanings": [
+        "工作，劳动"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "大学を出たら、東京で働くつもりです。",
+          "reading": "だいがくをでたら、とうきょうではたらくつもりです。",
+          "translation": "大学毕业后，我打算在东京工作。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-682dc777a2a5d637",
+      "text": "勤める",
+      "reading": "つとめる",
+      "meanings": [
+        "在……工作，任职"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "父は三十年同じ会社に勤めています。",
+          "reading": "ちちはさんじゅうねんおなじかいしゃにつとめています。",
+          "translation": "我父亲在同一家公司工作了三十年。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-efa57a5f7c5019af",
+      "text": "会社",
+      "reading": "かいしゃ",
+      "meanings": [
+        "公司"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "会社は駅の近くにあります。",
+          "reading": "かいしゃはえきのちかくにあります。",
+          "translation": "我们公司在车站附近。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-25d96cdf55e8206c",
+      "text": "先生",
+      "reading": "せんせい",
+      "meanings": [
+        "老师",
+        "医生（尊称）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "母は小学校の先生です。",
+          "reading": "はははしょうがっこうのせんせいです。",
+          "translation": "我母亲是小学老师。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-330cb1b3425ed1e0",
+      "text": "医者",
+      "reading": "いしゃ",
+      "meanings": [
+        "医生"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "姉は大学病院の医者です。",
+          "reading": "あねはだいがくびょういんのいしゃです。",
+          "translation": "我姐姐是大学附属医院的医生。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-cf7f4a279071e11f",
+      "text": "警官",
+      "reading": "けいかん",
+      "meanings": [
+        "警察（警官）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "警官に道を聞きました。",
+          "reading": "けいかんにみちをききました。",
+          "translation": "我向警察问了路。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-528ff18b3806f334",
+      "text": "八百屋",
+      "reading": "やおや",
+      "meanings": [
+        "蔬菜水果店（老板）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "八百屋で野菜を買いました。",
+          "reading": "やおやでやさいをかいました。",
+          "translation": "我在蔬果店买了蔬菜。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-0461a6415bc314d1",
+      "text": "歯医者",
+      "reading": "はいしゃ",
+      "meanings": [
+        "牙医",
+        "牙科诊所"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "明日、歯医者に行きます。",
+          "reading": "あした、はいしゃにいきます。",
+          "translation": "我明天去看牙医。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-61afeb19d6b7dda8",
+      "text": "警察",
+      "reading": "けいさつ",
+      "meanings": [
+        "警方，警察局"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "財布を落としたら、警察に行ってください。",
+          "reading": "さいふをおとしたら、けいさつにいってください。",
+          "translation": "钱包丢了的话，请去警察局。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-dbd0f72e380253cd",
+      "text": "公務員",
+      "reading": "こうむいん",
+      "meanings": [
+        "公务员"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "弟は市役所の公務員です。",
+          "reading": "おとうとはしやくしょのこうむいんです。",
+          "translation": "我弟弟是市政府的公务员。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-068bbeb78f5f3dd9",
+      "text": "運転手",
+      "reading": "うんてんしゅ",
+      "meanings": [
+        "司机"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "タクシーの運転手は道をよく知っています。",
+          "reading": "たくしーのうんてんしゅはみちをよくしっています。",
+          "translation": "出租车司机很熟悉路。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-4e4c14e2d9625d21",
+      "text": "店員",
+      "reading": "てんいん",
+      "meanings": [
+        "店员"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "あの店の店員さんはとても親切です。",
+          "reading": "あのみせのてんいんさんはとてもしんせつです。",
+          "translation": "那家店的店员非常亲切。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f5f36080ccdd7daa",
+      "text": "社長",
+      "reading": "しゃちょう",
+      "meanings": [
+        "总经理，社长"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "社長は今、会議中です。",
+          "reading": "しゃちょうはいま、かいぎちゅうです。",
+          "translation": "社长现在正在开会。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a89d555afd3c0b6d",
+      "text": "部長",
+      "reading": "ぶちょう",
+      "meanings": [
+        "部长，部门经理"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "部長、ちょっとよろしいですか。",
+          "reading": "ぶちょう、ちょっとよろしいですか。",
+          "translation": "部长，您现在方便吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-628621e80db73b58",
+      "text": "課長",
+      "reading": "かちょう",
+      "meanings": [
+        "科长，课长"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "課長は大阪に出張しています。",
+          "reading": "かちょうはおおさかにしゅっちょうしています。",
+          "translation": "课长去大阪出差了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-34cde18001c4b27b",
+      "text": "会議",
+      "reading": "かいぎ",
+      "meanings": [
+        "会议"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "午後二時から会議があります。",
+          "reading": "ごごにじからかいぎがあります。",
+          "translation": "下午两点开始开会。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-cd3584a4396b1959",
+      "text": "事務所",
+      "reading": "じむしょ",
+      "meanings": [
+        "办公室，事务所"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "事務所はこのビルの三階です。",
+          "reading": "じむしょはこのびるのさんがいです。",
+          "translation": "办公室在这栋楼的三楼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-fd2ba83e15689d05",
+      "text": "アルバイト",
+      "reading": "アルバイト",
+      "meanings": [
+        "打工，兼职"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "週末、コンビニでアルバイトをしています。",
+          "reading": "しゅうまつ、こんびにであるばいとをしています。",
+          "translation": "我周末在便利店打工。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-5a3576ac601b4ec8",
+      "text": "将来",
+      "reading": "しょうらい",
+      "meanings": [
+        "将来"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "将来、何になりたいですか。",
+          "reading": "しょうらい、なにになりたいですか。",
+          "translation": "你将来想做什么？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-8769718b5435c30f",
+      "text": "経験",
+      "reading": "けいけん",
+      "meanings": [
+        "经验"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "店で働いた経験があります。",
+          "reading": "みせではたらいたけいけんがあります。",
+          "translation": "我有在店里工作的经验。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-0dcce92febcf01d5",
+      "text": "職業",
+      "reading": "しょくぎょう",
+      "meanings": [
+        "职业"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ここに職業を書いてください。",
+          "reading": "ここにしょくぎょうをかいてください。",
+          "translation": "请在这里填写职业。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-8ab96e636352f153",
+      "text": "給料",
+      "reading": "きゅうりょう",
+      "meanings": [
+        "工资"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "給料は毎月二十五日に出ます。",
+          "reading": "きゅうりょうはまいつきにじゅうごにちにでます。",
+          "translation": "每个月二十五号发工资。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-6066cc696df52ce6",
+      "text": "教師",
+      "reading": "きょうし",
+      "meanings": [
+        "教师"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "将来、日本語の教師になりたいです。",
+          "reading": "しょうらい、にほんごのきょうしになりたいです。",
+          "translation": "将来我想当日语教师。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-e636e912c82bb179",
+      "text": "同僚",
+      "reading": "どうりょう",
+      "meanings": [
+        "同事"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "同僚と一緒に昼ご飯を食べます。",
+          "reading": "どうりょうといっしょにひるごはんをたべます。",
+          "translation": "我和同事一起吃午饭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d0e848eba037b776",
+      "text": "歌手",
+      "reading": "かしゅ",
+      "meanings": [
+        "歌手"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "好きな歌手はだれですか。",
+          "reading": "すきなかしゅはだれですか。",
+          "translation": "你喜欢的歌手是谁？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-bd59fdced871f385",
+      "text": "作家",
+      "reading": "さっか",
+      "meanings": [
+        "作家"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "祖父は小説を書く作家でした。",
+          "reading": "そふはしょうせつをかくさっかでした。",
+          "translation": "我祖父是一位写小说的作家。"
+        }
+      ]
+    },
+    {
+      "id": "w-88c106f291b2ec19",
+      "text": "俳優",
+      "reading": "はいゆう",
+      "meanings": [
+        "演员"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "あの俳優はドラマによく出ています。",
+          "reading": "あのはいゆうはどらまによくでています。",
+          "translation": "那个演员经常出演电视剧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f8ba7faf8072f3c9",
+      "text": "画家",
+      "reading": "がか",
+      "meanings": [
+        "画家"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この絵は有名な画家の作品です。",
+          "reading": "このえはゆうめいながかのさくひんです。",
+          "translation": "这幅画是一位著名画家的作品。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-6259c5cdd9fc20a9",
+      "text": "記者",
+      "reading": "きしゃ",
+      "meanings": [
+        "记者"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "記者が社長に質問しました。",
+          "reading": "きしゃがしゃちょうにしつもんしました。",
+          "translation": "记者向社长提了问题。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-b68b4797670df504",
+      "text": "農家",
+      "reading": "のうか",
+      "meanings": [
+        "农户，农民"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "祖父の家は農家で、お米を作っています。",
+          "reading": "そふのいえはのうかで、おこめをつくっています。",
+          "translation": "我祖父家是农户，种水稻。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-a3dbe8e6640bdb50",
+      "text": "就職",
+      "reading": "しゅうしょく",
+      "meanings": [
+        "就业，找到工作"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "兄は銀行に就職しました。",
+          "reading": "あにはぎんこうにしゅうしょくしました。",
+          "translation": "我哥哥进了银行工作。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-973a6e63d1554fef",
+      "text": "辞める",
+      "reading": "やめる",
+      "meanings": [
+        "辞职"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "姉は先月、会社を辞めました。",
+          "reading": "あねはせんげつ、かいしゃをやめました。",
+          "translation": "我姐姐上个月辞职了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-6bbcf3ef1e05db30",
+      "text": "コック",
+      "reading": "コック",
+      "meanings": [
+        "厨师"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "兄はホテルのコックです。",
+          "reading": "あにはほてるのこっくです。",
+          "translation": "我哥哥是酒店的厨师。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-23dd893102bbdd60",
+      "text": "出張",
+      "reading": "しゅっちょう",
+      "meanings": [
+        "出差"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "来週、福岡に出張します。",
+          "reading": "らいしゅう、ふくおかにしゅっちょうします。",
+          "translation": "下周我要去福冈出差。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9612142c21c2d31a",
+      "text": "面接",
+      "reading": "めんせつ",
+      "meanings": [
+        "面试"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "明日、アルバイトの面接があります。",
+          "reading": "あした、あるばいとのめんせつがあります。",
+          "translation": "明天我有一个打工的面试。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-3880cfe06da1762d",
+      "text": "会社員",
+      "reading": "かいしゃいん",
+      "meanings": [
+        "公司职员"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "会社員の朝はとても忙しいです。",
+          "reading": "かいしゃいんのあさはとてもいそがしいです。",
+          "translation": "上班族的早晨非常忙碌。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-2550bf7479e11b5f",
+      "text": "残業",
+      "reading": "ざんぎょう",
+      "meanings": [
+        "加班"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "今日は残業があって、帰りが遅くなります。",
+          "reading": "きょうはざんぎょうがあって、かえりがおそくなります。",
+          "translation": "今天要加班，会晚点回家。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-44ac8fd2bff3a547",
+      "text": "看護師",
+      "reading": "かんごし",
+      "meanings": [
+        "护士"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "看護師さんが優しく説明してくれました。",
+          "reading": "かんごしさんがやさしくせつめいしてくれました。",
+          "translation": "护士耐心地给我做了说明。"
+        }
+      ]
+    },
+    {
+      "id": "w-a6c630e946046d28",
+      "text": "駅員",
+      "reading": "えきいん",
+      "meanings": [
+        "车站工作人员"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "駅員さんに聞いてみましょう。",
+          "reading": "えきいんさんにきいてみましょう。",
+          "translation": "我们问问车站工作人员吧。"
+        }
+      ]
+    },
+    {
+      "id": "w-1466b08173e4355c",
+      "text": "美容師",
+      "reading": "びようし",
+      "meanings": [
+        "美发师"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "美容師さんに髪を切ってもらいました。",
+          "reading": "びようしさんにかみをきってもらいました。",
+          "translation": "我请美发师给我剪了头发。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-c71c5a1f23eb5485",
+      "text": "本屋",
+      "reading": "ほんや",
+      "meanings": [
+        "书店",
+        "书店老板"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "駅の前に本屋があります。",
+          "reading": "えきのまえにほんやがあります。",
+          "translation": "车站前面有一家书店。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    }
+  ]
+}

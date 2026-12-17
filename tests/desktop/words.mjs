@@ -444,6 +444,7 @@ try {
   };
   await push(state);
   // Load waits and recoverable failure use the actual built-in book loader.
+  await choose("词库视图", "全部词库");
   await page.evaluate(() => {
     const original = window.fetch;
     window.fetch = async (...args) => {

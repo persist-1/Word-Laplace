@@ -505,6 +505,8 @@ try {
           })
         : original(input, ...rest);
   }, builtin.id);
+  await page.getByRole("combobox", { name: "词库视图" }).click();
+  await page.getByRole("option", { name: "全部词库" }).click();
   await button(page, "选择" + builtin.name).click();
   await until((s) => s.selected === builtin.id);
   await start("test", 0, 0, true);
@@ -642,6 +644,8 @@ try {
   );
   assert.deepEqual(migrated.session, legacy.session);
   assert.deepEqual(migrated.records, legacy.records);
+  await page.getByRole("combobox", { name: "词库视图" }).click();
+  await page.getByRole("option", { name: "全部词库" }).click();
   for (const level of ["N5","N4"]) {
     const basicId="ja-jlpt-"+level.toLowerCase();
     const name="日语 "+level+" 词汇";

@@ -1,0 +1,1035 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-school",
+  "name": "主题日语-学校",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/school"
+  },
+  "entries": [
+    {
+      "id": "w-ce5ee51475a05a3d",
+      "text": "学校",
+      "reading": "がっこう",
+      "meanings": [
+        "学校"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "毎朝、歩いて学校に行きます。",
+          "reading": "まいあさ、あるいてがっこうにいきます。",
+          "translation": "我每天早上走路去学校。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-6c219345f9fdda2d",
+      "text": "学生",
+      "reading": "がくせい",
+      "meanings": [
+        "学生（多指大学生）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "学生の時、よく図書館で勉強しました。",
+          "reading": "がくせいのとき、よくとしょかんでべんきょうしました。",
+          "translation": "上学的时候，我常在图书馆学习。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9ccdc67c933de0c4",
+      "text": "生徒",
+      "reading": "せいと",
+      "meanings": [
+        "（中学、高中）学生"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このクラスには生徒が三十人います。",
+          "reading": "このくらすにはせいとがさんじゅうにんいます。",
+          "translation": "这个班有三十名学生。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-25d96cdf55e8206c",
+      "text": "先生",
+      "reading": "せんせい",
+      "meanings": [
+        "老师"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "先生、質問があります。",
+          "reading": "せんせい、しつもんがあります。",
+          "translation": "老师，我有个问题。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-02b35869b8877bf6",
+      "text": "教室",
+      "reading": "きょうしつ",
+      "meanings": [
+        "教室"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "教室は二階にあります。",
+          "reading": "きょうしつはにかいにあります。",
+          "translation": "教室在二楼。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-19b00a72a07eb2a7",
+      "text": "図書館",
+      "reading": "としょかん",
+      "meanings": [
+        "图书馆"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "図書館で本を借りました。",
+          "reading": "としょかんでほんをかりました。",
+          "translation": "我在图书馆借了书。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-66c9fa451e40c080",
+      "text": "大学",
+      "reading": "だいがく",
+      "meanings": [
+        "大学"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "来年、大学に入ります。",
+          "reading": "らいねん、だいがくにはいります。",
+          "translation": "我明年上大学。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a3e3fed517255ad8",
+      "text": "ノート",
+      "reading": "ノート",
+      "meanings": [
+        "笔记本"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "大事なことはノートに書きましょう。",
+          "reading": "だいじなことはのーとにかきましょう。",
+          "translation": "重要的内容请记在笔记本上。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-fb370ad7ac8cbbe8",
+      "text": "鉛筆",
+      "reading": "えんぴつ",
+      "meanings": [
+        "铅笔"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "鉛筆を貸してください。",
+          "reading": "えんぴつをかしてください。",
+          "translation": "请借我一支铅笔。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-3afd4ef4d95fe92c",
+      "text": "辞書",
+      "reading": "じしょ",
+      "meanings": [
+        "词典"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "わからない言葉は辞書で調べます。",
+          "reading": "わからないことばはじしょでしらべます。",
+          "translation": "不懂的词我用词典查。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-0f0bfa742c9801a6",
+      "text": "机",
+      "reading": "つくえ",
+      "meanings": [
+        "桌子，书桌"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "机の上に教科書があります。",
+          "reading": "つくえのうえにきょうかしょがあります。",
+          "translation": "桌子上有课本。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c5f93b596242f659",
+      "text": "授業",
+      "reading": "じゅぎょう",
+      "meanings": [
+        "课，上课"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "授業は九時に始まります。",
+          "reading": "じゅぎょうはくじにはじまります。",
+          "translation": "九点开始上课。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-13a04e8d81a5f27d",
+      "text": "宿題",
+      "reading": "しゅくだい",
+      "meanings": [
+        "作业"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日は宿題がたくさんあります。",
+          "reading": "きょうはしゅくだいがたくさんあります。",
+          "translation": "今天作业很多。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b7ffc69698833f4d",
+      "text": "質問",
+      "reading": "しつもん",
+      "meanings": [
+        "问题，提问"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "質問がある人は手を上げてください。",
+          "reading": "しつもんがあるひとはてをあげてください。",
+          "translation": "有问题的同学请举手。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-50f95bfded814414",
+      "text": "答える",
+      "reading": "こたえる",
+      "meanings": [
+        "回答"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "先生の質問に日本語で答えました。",
+          "reading": "せんせいのしつもんににほんごでこたえました。",
+          "translation": "我用日语回答了老师的问题。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-fa0b6028244280d5",
+      "text": "問題",
+      "reading": "もんだい",
+      "meanings": [
+        "题，题目"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この問題はちょっと難しいです。",
+          "reading": "このもんだいはちょっとむずかしいです。",
+          "translation": "这道题有点难。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d66c77e8cf73e5e3",
+      "text": "英語",
+      "reading": "えいご",
+      "meanings": [
+        "英语"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "英語の授業は月曜日です。",
+          "reading": "えいごのじゅぎょうはげつようびです。",
+          "translation": "英语课在星期一。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ca78ddfb1d29dfb5",
+      "text": "勉強",
+      "reading": "べんきょう",
+      "meanings": [
+        "学习"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "毎日一時間日本語を勉強しています。",
+          "reading": "まいにちいちじかんにほんごをべんきょうしています。",
+          "translation": "我每天学一个小时日语。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c37be99a6b204f99",
+      "text": "習う",
+      "reading": "ならう",
+      "meanings": [
+        "（跟老师）学，学习"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "子供のころ、書道を習っていました。",
+          "reading": "こどものころ、しょどうをならっていました。",
+          "translation": "我小时候学过书法。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-6f6dfbb1e15a9363",
+      "text": "教える",
+      "reading": "おしえる",
+      "meanings": [
+        "教"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "田中先生は数学を教えています。",
+          "reading": "たなかせんせいはすうがくをおしえています。",
+          "translation": "田中老师教数学。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-dfb8744343ac90bd",
+      "text": "覚える",
+      "reading": "おぼえる",
+      "meanings": [
+        "记住，背"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "漢字を覚えるのは大変です。",
+          "reading": "かんじをおぼえるのはたいへんです。",
+          "translation": "记汉字很辛苦。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-a335846b7493aafb",
+      "text": "練習",
+      "reading": "れんしゅう",
+      "meanings": [
+        "练习"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "毎日、発音の練習をします。",
+          "reading": "まいにち、はつおんのれんしゅうをします。",
+          "translation": "我每天练习发音。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-da91708838c2aebc",
+      "text": "テスト",
+      "reading": "テスト",
+      "meanings": [
+        "测验，考试"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "明日は漢字のテストです。",
+          "reading": "あしたはかんじのてすとです。",
+          "translation": "明天有汉字测验。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-c992a580c654f6db",
+      "text": "先輩",
+      "reading": "せんぱい",
+      "meanings": [
+        "前辈，学长，学姐"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "部活の先輩はとても優しいです。",
+          "reading": "ぶかつのせんぱいはとてもやさしいです。",
+          "translation": "社团的学长学姐都很亲切。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-710a29e8261167d7",
+      "text": "小学校",
+      "reading": "しょうがっこう",
+      "meanings": [
+        "小学"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本の小学校は六年間です。",
+          "reading": "にほんのしょうがっこうはろくねんかんです。",
+          "translation": "日本的小学是六年制。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-993f810b2fbe267f",
+      "text": "中学校",
+      "reading": "ちゅうがっこう",
+      "meanings": [
+        "初中"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "弟は近くの中学校に通っています。",
+          "reading": "おとうとはちかくのちゅうがっこうにかよっています。",
+          "translation": "我弟弟在附近的初中上学。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-0bf55adc4469f443",
+      "text": "高校",
+      "reading": "こうこう",
+      "meanings": [
+        "高中"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "高校で野球をしていました。",
+          "reading": "こうこうでやきゅうをしていました。",
+          "translation": "我高中时打过棒球。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-7a762e204e349e65",
+      "text": "消しゴム",
+      "reading": "けしゴム",
+      "meanings": [
+        "橡皮"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "消しゴムを忘れました。",
+          "reading": "けしごむをわすれました。",
+          "translation": "我忘带橡皮了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-cd9a61a009e56782",
+      "text": "数学",
+      "reading": "すうがく",
+      "meanings": [
+        "数学"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "数学はあまり得意じゃないです。",
+          "reading": "すうがくはあまりとくいじゃないです。",
+          "translation": "我数学不太好。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-47720fa249d7c5ce",
+      "text": "歴史",
+      "reading": "れきし",
+      "meanings": [
+        "历史"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "歴史の授業で江戸時代を勉強しました。",
+          "reading": "れきしのじゅぎょうでえどじだいをべんきょうしました。",
+          "translation": "历史课上我们学了江户时代。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-e792dcbfcb208321",
+      "text": "復習",
+      "reading": "ふくしゅう",
+      "meanings": [
+        "复习"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "家に帰って、今日の授業を復習します。",
+          "reading": "いえにかえって、きょうのじゅぎょうをふくしゅうします。",
+          "translation": "回家后复习今天的课。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-03a6f7cad9d5c744",
+      "text": "入学",
+      "reading": "にゅうがく",
+      "meanings": [
+        "入学"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "四月に大学に入学します。",
+          "reading": "しがつにだいがくににゅうがくします。",
+          "translation": "我四月上大学。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b8714ee6be19bf68",
+      "text": "卒業",
+      "reading": "そつぎょう",
+      "meanings": [
+        "毕业"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "来年の三月に高校を卒業します。",
+          "reading": "らいねんのさんがつにこうこうをそつぎょうします。",
+          "translation": "我明年三月高中毕业。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ec175183ebb88bdd",
+      "text": "試験",
+      "reading": "しけん",
+      "meanings": [
+        "考试"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "来週、日本語の試験があります。",
+          "reading": "らいしゅう、にほんごのしけんがあります。",
+          "translation": "下周有日语考试。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-b760e50192959f36",
+      "text": "教科書",
+      "reading": "きょうかしょ",
+      "meanings": [
+        "教科书，课本"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "教科書を開いてください。",
+          "reading": "きょうかしょをひらいてください。",
+          "translation": "请打开课本。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-d2a0611b8668f801",
+      "text": "国語",
+      "reading": "こくご",
+      "meanings": [
+        "国语（日本学校的语文课）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "国語の時間に作文を書きました。",
+          "reading": "こくごのじかんにさくぶんをかきました。",
+          "translation": "语文课上我们写了作文。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d94cca224f85c349",
+      "text": "体育",
+      "reading": "たいいく",
+      "meanings": [
+        "体育"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "体育の時間にプールで泳ぎました。",
+          "reading": "たいいくのじかんにぷーるでおよぎました。",
+          "translation": "体育课上我们在游泳池游泳了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-5c48ebde07777bf2",
+      "text": "合格",
+      "reading": "ごうかく",
+      "meanings": [
+        "及格，考上"
+      ],
+      "pos": [
+        "名词",
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "兄は大学の試験に合格しました。",
+          "reading": "あにはだいがくのしけんにごうかくしました。",
+          "translation": "我哥哥考上大学了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-1aedde507dbffbe6",
+      "text": "成績",
+      "reading": "せいせき",
+      "meanings": [
+        "成绩"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今学期は成績が上がりました。",
+          "reading": "こんがっきはせいせきがあがりました。",
+          "translation": "这学期我的成绩提高了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-4e3812edcffaadc0",
+      "text": "理科",
+      "reading": "りか",
+      "meanings": [
+        "理科（日本学校的自然科学课）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "理科の実験はとても楽しいです。",
+          "reading": "りかのじっけんはとてもたのしいです。",
+          "translation": "理科实验非常有意思。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-8ca9e5d371b495c2",
+      "text": "給食",
+      "reading": "きゅうしょく",
+      "meanings": [
+        "（学校的）供餐，营养午餐"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日の給食はカレーです。",
+          "reading": "きょうのきゅうしょくはかれーです。",
+          "translation": "今天的学校午餐是咖喱饭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-513b53d9acfc3503",
+      "text": "制服",
+      "reading": "せいふく",
+      "meanings": [
+        "校服，制服"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本の高校生はたいてい制服を着ています。",
+          "reading": "にほんのこうこうせいはたいていせいふくをきています。",
+          "translation": "日本的高中生大多穿校服。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a3a4a1092491cbca",
+      "text": "部活",
+      "reading": "ぶかつ",
+      "meanings": [
+        "社团活动"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "放課後は部活でテニスをしています。",
+          "reading": "ほうかごはぶかつでてにすをしています。",
+          "translation": "放学后我参加网球社团活动。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-7655c05272b37b9a",
+      "text": "運動会",
+      "reading": "うんどうかい",
+      "meanings": [
+        "运动会"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "秋に運動会があります。",
+          "reading": "あきにうんどうかいがあります。",
+          "translation": "秋天有运动会。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    }
+  ]
+}

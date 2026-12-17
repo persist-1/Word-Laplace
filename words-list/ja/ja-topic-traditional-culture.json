@@ -1,0 +1,849 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-traditional-culture",
+  "name": "主题日语-日本传统文化",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/traditional-culture"
+  },
+  "entries": [
+    {
+      "id": "w-31bf2979d5dac4b8",
+      "text": "茶碗",
+      "reading": "ちゃわん",
+      "meanings": [
+        "饭碗",
+        "茶碗"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このお茶碗は、祖母が毎日使っていたものです。",
+          "reading": "このおちゃわんは、そぼがまいにちつかっていたものです。",
+          "translation": "这只碗是奶奶以前每天用的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-2fb9890f495d416b",
+      "text": "柔道",
+      "reading": "じゅうどう",
+      "meanings": [
+        "柔道"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "弟は毎週、柔道の練習に行っています。",
+          "reading": "おとうとはまいしゅう、じゅうどうのれんしゅうにいっています。",
+          "translation": "弟弟每周都去练柔道。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-69d9bfce9ba18c23",
+      "text": "着物",
+      "reading": "きもの",
+      "meanings": [
+        "和服"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "成人式の日に、初めて着物を着ました。",
+          "reading": "せいじんしきのひに、はじめてきものをきました。",
+          "translation": "成人礼那天，我第一次穿了和服。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d23459e927196b42",
+      "text": "畳",
+      "reading": "たたみ",
+      "meanings": [
+        "榻榻米"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "新しい畳は、いいにおいがします。",
+          "reading": "あたらしいたたみは、いいにおいがします。",
+          "translation": "新榻榻米有一股好闻的味道。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-edfebbd0c6666c7e",
+      "text": "文化",
+      "reading": "ぶんか",
+      "meanings": [
+        "文化"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本の文化について、もっと知りたいです。",
+          "reading": "にほんのぶんかについて、もっとしりたいです。",
+          "translation": "我想更多地了解日本文化。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-1962584467e67827",
+      "text": "筆",
+      "reading": "ふで",
+      "meanings": [
+        "毛笔"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "筆に墨をつけて、ゆっくり書きます。",
+          "reading": "ふでにすみをつけて、ゆっくりかきます。",
+          "translation": "用毛笔蘸上墨，慢慢地写。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-82a95c1ac9fd02a1",
+      "text": "能",
+      "reading": "のう",
+      "meanings": [
+        "能剧"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "能の舞台では、主役が面をつけて静かに舞います。",
+          "reading": "のうのぶたいでは、しゅやくがめんをつけてしずかにまいます。",
+          "translation": "能剧舞台上，主角戴着面具静静地起舞。"
+        }
+      ]
+    },
+    {
+      "id": "w-463e4bc57d52b233",
+      "text": "帯",
+      "reading": "おび",
+      "meanings": [
+        "（和服的）腰带"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "着物の帯を一人で結ぶのは難しいです。",
+          "reading": "きもののおびをひとりでむすぶのはむずかしいです。",
+          "translation": "自己一个人系和服腰带很难。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-e3724b9333e1c142",
+      "text": "伝統",
+      "reading": "でんとう",
+      "meanings": [
+        "传统"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "京都には、古い伝統が今も残っています。",
+          "reading": "きょうとには、ふるいでんとうがいまものこっています。",
+          "translation": "京都至今仍保留着古老的传统。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ace83a97ec6cc921",
+      "text": "生け花",
+      "reading": "いけばな",
+      "meanings": [
+        "插花"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "玄関に、母の生け花が飾ってあります。",
+          "reading": "げんかんに、ははのいけばながかざってあります。",
+          "translation": "玄关摆着妈妈插的花。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-073d59ba0a6fce82",
+      "text": "書道",
+      "reading": "しょどう",
+      "meanings": [
+        "书法"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "書道の時間に、筆で「春」という字を書きました。",
+          "reading": "しょどうのじかんに、ふでで「はる」というじをかきました。",
+          "translation": "书法课上，我用毛笔写了一个“春”字。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-b9fb5c6a3bc1013c",
+      "text": "俳句",
+      "reading": "はいく",
+      "meanings": [
+        "俳句"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "俳句には、季節を表す言葉を一つ入れます。",
+          "reading": "はいくには、きせつをあらわすことばをひとついれます。",
+          "translation": "按传统，俳句里要放进一个表示季节的词。"
+        }
+      ]
+    },
+    {
+      "id": "w-34c5b8d41585cd37",
+      "text": "墨",
+      "reading": "すみ",
+      "meanings": [
+        "墨"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "書道の前に、まず墨をすります。",
+          "reading": "しょどうのまえに、まずすみをすります。",
+          "translation": "写书法之前，先要磨墨。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-0020e198c2f4776b",
+      "text": "相撲",
+      "reading": "すもう",
+      "meanings": [
+        "相扑"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "相撲の大きな大会は、一年に六回あります。",
+          "reading": "すもうのおおきなたいかいは、いちねんにろっかいあります。",
+          "translation": "相扑的正式大赛一年有六次。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9f0d996c5b04f228",
+      "text": "太鼓",
+      "reading": "たいこ",
+      "meanings": [
+        "太鼓（日本鼓）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お祭りで、大きな太鼓の音が響いていました。",
+          "reading": "おまつりで、おおきなたいこのおとがひびいていました。",
+          "translation": "祭典上回响着大鼓的声音。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-8a1c2f80b5c758ad",
+      "text": "琴",
+      "reading": "こと",
+      "meanings": [
+        "琴（こと，日本的筝）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "姉は小さいころから琴を習っています。",
+          "reading": "あねはちいさいころからことをならっています。",
+          "translation": "姐姐从小就学筝。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-512b54198ae835a5",
+      "text": "浴衣",
+      "reading": "ゆかた",
+      "meanings": [
+        "浴衣"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "温泉旅館では、浴衣を着てくつろぎます。",
+          "reading": "おんせんりょかんでは、ゆかたをきてくつろぎます。",
+          "translation": "在温泉旅馆里，人们穿着浴衣放松。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c1a28a1239728d33",
+      "text": "下駄",
+      "reading": "げた",
+      "meanings": [
+        "木屐"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "下駄で歩くと、カランコロンと音がします。",
+          "reading": "げたであるくと、からんころんとおとがします。",
+          "translation": "穿木屐走路会发出咔哒咔哒的声音。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-28e56a98298d97d5",
+      "text": "扇子",
+      "reading": "せんす",
+      "meanings": [
+        "折扇"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "暑い日は、かばんに扇子を入れておきます。",
+          "reading": "あついひは、かばんにせんすをいれておきます。",
+          "translation": "天热的时候，我会在包里放一把折扇。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-f09c7219c540a05c",
+      "text": "障子",
+      "reading": "しょうじ",
+      "meanings": [
+        "障子（糊纸的推拉门窗）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "障子を通して、やわらかい光が入ってきます。",
+          "reading": "しょうじをとおして、やわらかいひかりがはいってきます。",
+          "translation": "柔和的光透过障子照进来。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-3de0aeaee33e1c1d",
+      "text": "襖",
+      "reading": "ふすま",
+      "meanings": [
+        "隔扇（推拉门）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "襖を開けると、となりの部屋とつながります。",
+          "reading": "ふすまをあけると、となりのへやとつながります。",
+          "translation": "拉开隔扇，就和隔壁房间连起来了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-9839c636f3f6e043",
+      "text": "風呂敷",
+      "reading": "ふろしき",
+      "meanings": [
+        "包袱布"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "風呂敷が一枚あれば、箱でも瓶でも包めます。",
+          "reading": "ふろしきがいちまいあれば、はこでもびんでもつつめます。",
+          "translation": "有一块包袱布，箱子、瓶子都能包。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-2f868652c0f7a4a7",
+      "text": "職人",
+      "reading": "しょくにん",
+      "meanings": [
+        "工匠，手艺人"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この和紙は、職人が一枚ずつ手ですいたものです。",
+          "reading": "このわしは、しょくにんがいちまいずつてですいたものです。",
+          "translation": "这张和纸是工匠一张一张手工抄出来的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-286fe492e4da308d",
+      "text": "三味線",
+      "reading": "しゃみせん",
+      "meanings": [
+        "三味线"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "三味線は、糸が三本ある楽器です。",
+          "reading": "しゃみせんは、いとがさんぼんあるがっきです。",
+          "translation": "三味线是有三根弦的乐器。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-076bc82362942a0c",
+      "text": "陶器",
+      "reading": "とうき",
+      "meanings": [
+        "陶器"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "陶器の店で、手作りのお皿を買いました。",
+          "reading": "とうきのみせで、てづくりのおさらをかいました。",
+          "translation": "我在陶器店买了一个手工做的盘子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-bb9f4ece66e11706",
+      "text": "茶道",
+      "reading": "さどう",
+      "meanings": [
+        "茶道"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "茶道の先生に、お茶の正しい飲み方を教わりました。",
+          "reading": "さどうのせんせいに、おちゃのただしいのみかたをおそわりました。",
+          "translation": "茶道老师教了我正确的喝茶方法。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-4b28a85262200997",
+      "text": "華道",
+      "reading": "かどう",
+      "meanings": [
+        "花道（插花艺术）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "華道には、いろいろな流派があります。",
+          "reading": "かどうには、いろいろなりゅうはがあります。",
+          "translation": "花道有很多不同的流派。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-0063325cfee2dfdb",
+      "text": "落語",
+      "reading": "らくご",
+      "meanings": [
+        "落语（日本传统说书艺术，一人表演）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "落語では、一人で何人もの役を演じます。",
+          "reading": "らくごでは、ひとりでなんにんものやくをえんじます。",
+          "translation": "落语由一个人扮演好几个角色。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c28e3a1948f9deb1",
+      "text": "歌舞伎",
+      "reading": "かぶき",
+      "meanings": [
+        "歌舞伎"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "歌舞伎では、女性の役も男性の役者が演じます。",
+          "reading": "かぶきでは、じょせいのやくもだんせいのやくしゃがえんじます。",
+          "translation": "歌舞伎里，女性角色也由男演员扮演。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-ed9db5eeb669efeb",
+      "text": "剣道",
+      "reading": "けんどう",
+      "meanings": [
+        "剑道"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "剣道では、竹で作った刀を使って練習します。",
+          "reading": "けんどうでは、たけでつくったかたなをつかってれんしゅうします。",
+          "translation": "剑道用竹子做的刀来练习。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-e0423180a9aadafe",
+      "text": "屏風",
+      "reading": "びょうぶ",
+      "meanings": [
+        "屏风"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お寺で、金色の屏風を見ました。",
+          "reading": "おてらで、きんいろのびょうぶをみました。",
+          "translation": "我在寺庙里看到了金色的屏风。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-1dbd399e36be2103",
+      "text": "和室",
+      "reading": "わしつ",
+      "meanings": [
+        "和室（铺榻榻米的日式房间）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "旅館の部屋は、広い和室でした。",
+          "reading": "りょかんのへやは、ひろいわしつでした。",
+          "translation": "旅馆的房间是一间宽敞的和室。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9230c91edbdd6280",
+      "text": "和紙",
+      "reading": "わし",
+      "meanings": [
+        "和纸"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "和紙はじょうぶなので、障子にも使われます。",
+          "reading": "わしはじょうぶなので、しょうじにもつかわれます。",
+          "translation": "和纸很结实，所以也用来糊障子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-7cb8477882738705",
+      "text": "漆",
+      "reading": "うるし",
+      "meanings": [
+        "漆",
+        "生漆"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このお椀は、職人が漆を何回も塗って作りました。",
+          "reading": "このおわんは、しょくにんがうるしをなんかいもぬってつくりました。",
+          "translation": "这只碗是工匠刷了很多遍漆做成的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-abef76d66738f9b8",
+      "text": "折り紙",
+      "reading": "おりがみ",
+      "meanings": [
+        "折纸"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "子どものころ、折り紙で鶴を折りました。",
+          "reading": "こどものころ、おりがみでつるをおりました。",
+          "translation": "小时候我用折纸折过纸鹤。"
+        }
+      ]
+    },
+    {
+      "id": "w-ff5fc72eee4eded7",
+      "text": "盆栽",
+      "reading": "ぼんさい",
+      "meanings": [
+        "盆栽"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "祖父は毎朝、盆栽に水をやっています。",
+          "reading": "そふはまいあさ、ぼんさいにみずをやっています。",
+          "translation": "爷爷每天早上给盆栽浇水。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b0e4262f88fef194",
+      "text": "浮世絵",
+      "reading": "うきよえ",
+      "meanings": [
+        "浮世绘"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "美術館で、北斎の浮世絵を見ました。",
+          "reading": "びじゅつかんで、ほくさいのうきよえをみました。",
+          "translation": "我在美术馆看了北斋的浮世绘。"
+        }
+      ]
+    }
+  ]
+}

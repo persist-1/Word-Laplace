@@ -1,0 +1,932 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-seasons",
+  "name": "主题日语-季节",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/seasons"
+  },
+  "entries": [
+    {
+      "id": "w-a6497451931e2a8b",
+      "text": "春",
+      "reading": "はる",
+      "meanings": [
+        "春天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "春になると、桜が咲きます。",
+          "reading": "はるになると、さくらがさきます。",
+          "translation": "一到春天，樱花就开了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-37a18653499051d6",
+      "text": "夏",
+      "reading": "なつ",
+      "meanings": [
+        "夏天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏は海で泳ぎたいです。",
+          "reading": "なつはうみでおよぎたいです。",
+          "translation": "夏天我想去海里游泳。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-62a46d34faacc9cb",
+      "text": "秋",
+      "reading": "あき",
+      "meanings": [
+        "秋天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "秋は食べ物がおいしい季節です。",
+          "reading": "あきはたべものがおいしいきせつです。",
+          "translation": "秋天是食物最美味的季节。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-8b06fcd5f4cb115f",
+      "text": "冬",
+      "reading": "ふゆ",
+      "meanings": [
+        "冬天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "冬は寒いですが、雪がきれいです。",
+          "reading": "ふゆはさむいですが、ゆきがきれいです。",
+          "translation": "冬天很冷，但雪很美。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-6904f5032710b9e9",
+      "text": "毎年",
+      "reading": "まいとし",
+      "meanings": [
+        "每年"
+      ],
+      "pos": [
+        "名词",
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "毎年、家族で花見をします。",
+          "reading": "まいとし、かぞくではなみをします。",
+          "translation": "我们家每年都去赏樱。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9c4b3eb4f1f8d8cd",
+      "text": "暖かい",
+      "reading": "あたたかい",
+      "meanings": [
+        "暖和"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "春の暖かい日に、公園を散歩しました。",
+          "reading": "はるのあたたかいひに、こうえんをさんぽしました。",
+          "translation": "在一个暖和的春日，我去公园散了步。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-5a6d4c1aad7757d2",
+      "text": "涼しい",
+      "reading": "すずしい",
+      "meanings": [
+        "凉爽"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "秋の涼しい風が好きです。",
+          "reading": "あきのすずしいかぜがすきです。",
+          "translation": "我喜欢秋天凉爽的风。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-5a43f4c589d09eb3",
+      "text": "暑い",
+      "reading": "あつい",
+      "meanings": [
+        "（天气）热"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "八月がいちばん暑いです。",
+          "reading": "はちがつがいちばんあついです。",
+          "translation": "八月最热。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-3678244710d2aa1d",
+      "text": "寒い",
+      "reading": "さむい",
+      "meanings": [
+        "（天气）冷"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "二月はまだ寒いです。",
+          "reading": "にがつはまださむいです。",
+          "translation": "二月还很冷。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-3a0212e0219f21ac",
+      "text": "花",
+      "reading": "はな",
+      "meanings": [
+        "花"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "春は花がたくさん咲きます。",
+          "reading": "はるははながたくさんさきます。",
+          "translation": "春天开很多花。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-0c79eb4c6e4ec0dd",
+      "text": "咲く",
+      "reading": "さく",
+      "meanings": [
+        "开（花）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "桜はもうすぐ咲くでしょう。",
+          "reading": "さくらはもうすぐさくでしょう。",
+          "translation": "樱花大概快开了。"
+        }
+      ]
+    },
+    {
+      "id": "w-d9f28442835530fd",
+      "text": "夏休み",
+      "reading": "なつやすみ",
+      "meanings": [
+        "暑假"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏休みにおばあちゃんの家へ行きます。",
+          "reading": "なつやすみにおばあちゃんのいえへいきます。",
+          "translation": "暑假我要去奶奶家。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-07cb3216bb5edfcf",
+      "text": "海",
+      "reading": "うみ",
+      "meanings": [
+        "大海，海边"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏休みに家族で海へ行きました。",
+          "reading": "なつやすみにかぞくでうみへいきました。",
+          "translation": "暑假我们全家去了海边。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-579baec92afbc09f",
+      "text": "泳ぐ",
+      "reading": "およぐ",
+      "meanings": [
+        "游泳"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "夏休みは毎日プールで泳ぐつもりです。",
+          "reading": "なつやすみはまいにちぷーるでおよぐつもりです。",
+          "translation": "暑假我打算每天去泳池游泳。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-12d0e61b91531775",
+      "text": "ストーブ",
+      "reading": "ストーブ",
+      "meanings": [
+        "取暖器，暖炉"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "寒い朝はストーブをつけます。",
+          "reading": "さむいあさはすとーぶをつけます。",
+          "translation": "寒冷的早晨我会打开取暖器。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-52dac9aef32a3678",
+      "text": "季節",
+      "reading": "きせつ",
+      "meanings": [
+        "季节"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "どの季節がいちばん好きですか。",
+          "reading": "どのきせつがいちばんすきですか。",
+          "translation": "你最喜欢哪个季节？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-6d3bb4630b1d3517",
+      "text": "花見",
+      "reading": "はなみ",
+      "meanings": [
+        "赏樱"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "週末に公園で花見をします。",
+          "reading": "しゅうまつにこうえんではなみをします。",
+          "translation": "周末我们在公园赏樱。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-9b142fed32800cbd",
+      "text": "正月",
+      "reading": "しょうがつ",
+      "meanings": [
+        "新年（一月初）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お正月には家族が集まります。",
+          "reading": "おしょうがつにはかぞくがあつまります。",
+          "translation": "过新年时家人团聚。"
+        }
+      ]
+    },
+    {
+      "id": "w-72a22baffed2219d",
+      "text": "お祭り",
+      "reading": "おまつり",
+      "meanings": [
+        "祭典，节庆"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏はいろいろな町でお祭りがあります。",
+          "reading": "なつはいろいろなまちでおまつりがあります。",
+          "translation": "夏天很多地方都有祭典。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-06e8cecc94afdc10",
+      "text": "梅雨",
+      "reading": "つゆ",
+      "meanings": [
+        "梅雨季"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "梅雨が終わると、夏が来ます。",
+          "reading": "つゆがおわると、なつがきます。",
+          "translation": "梅雨季一结束，夏天就来了。"
+        }
+      ]
+    },
+    {
+      "id": "w-424b470338134243",
+      "text": "桜",
+      "reading": "さくら",
+      "meanings": [
+        "樱花，樱树"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "四月の初めに桜が咲きます。",
+          "reading": "しがつのはじめにさくらがさきます。",
+          "translation": "四月初樱花开放。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-05d8e53996fd22be",
+      "text": "梅",
+      "reading": "うめ",
+      "meanings": [
+        "梅花，梅树"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "二月には梅の花が咲きます。",
+          "reading": "にがつにはうめのはながさきます。",
+          "translation": "二月梅花开放。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-6c0c810234a2a9a0",
+      "text": "スキー",
+      "reading": "スキー",
+      "meanings": [
+        "滑雪"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "冬は長野へスキーに行きます。",
+          "reading": "ふゆはながのへすきーにいきます。",
+          "translation": "冬天我去长野滑雪。"
+        }
+      ]
+    },
+    {
+      "id": "w-212441edb3c5bdbf",
+      "text": "鍋",
+      "reading": "なべ",
+      "meanings": [
+        "锅物（日式火锅）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "寒い日は家で鍋を食べましょう。",
+          "reading": "さむいひはいえでなべをたべましょう。",
+          "translation": "冷天在家吃锅物吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-0f95c41c1ce077e4",
+      "text": "四季",
+      "reading": "しき",
+      "meanings": [
+        "四季"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本には四季があります。",
+          "reading": "にほんにはしきがあります。",
+          "translation": "日本四季分明。"
+        }
+      ]
+    },
+    {
+      "id": "w-5f0c306a200fc963",
+      "text": "紅葉",
+      "reading": "こうよう",
+      "meanings": [
+        "红叶"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "十一月は京都の紅葉がきれいです。",
+          "reading": "じゅういちがつはきょうとのこうようがきれいです。",
+          "translation": "十一月京都的红叶很美。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-25343d3e73f6b243",
+      "text": "散る",
+      "reading": "ちる",
+      "meanings": [
+        "（花、叶）凋落，飘落"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "桜はすぐ散るので、早く見に行きましょう。",
+          "reading": "さくらはすぐちるので、はやくみにいきましょう。",
+          "translation": "樱花很快就会凋谢，我们早点去看吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-45027872e8163d78",
+      "text": "盆",
+      "reading": "ぼん",
+      "meanings": [
+        "盂兰盆节"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お盆にはふるさとに帰ります。",
+          "reading": "おぼんにはふるさとにかえります。",
+          "translation": "盂兰盆节我回老家。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-6790c442394b4b42",
+      "text": "花火",
+      "reading": "はなび",
+      "meanings": [
+        "烟花，焰火"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏の夜、友だちと花火を見ました。",
+          "reading": "なつのよる、ともだちとはなびをみました。",
+          "translation": "夏天的晚上，我和朋友一起看了烟花。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-512b54198ae835a5",
+      "text": "浴衣",
+      "reading": "ゆかた",
+      "meanings": [
+        "浴衣（夏季的轻便和服）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "お祭りに浴衣を着て行きました。",
+          "reading": "おまつりにゆかたをきていきました。",
+          "translation": "我穿着浴衣去了祭典。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-b573be74a7c2e596",
+      "text": "落ち葉",
+      "reading": "おちば",
+      "meanings": [
+        "落叶"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "公園の道は落ち葉でいっぱいです。",
+          "reading": "こうえんのみちはおちばでいっぱいです。",
+          "translation": "公园的路上满是落叶。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-d41e52207328c78d",
+      "text": "こたつ",
+      "reading": "こたつ",
+      "meanings": [
+        "被炉（带电暖器的矮桌）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "冬は家族でこたつに入ってみかんを食べます。",
+          "reading": "ふゆはかぞくでこたつにはいってみかんをたべます。",
+          "translation": "冬天全家围坐在被炉旁吃橘子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-586ec03b80bfa0bb",
+      "text": "初雪",
+      "reading": "はつゆき",
+      "meanings": [
+        "初雪"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "東京で初雪が降ったそうです。",
+          "reading": "とうきょうではつゆきがふったそうです。",
+          "translation": "听说东京下了初雪。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-c3b0f2ed3d7fad2e",
+      "text": "七夕",
+      "reading": "たなばた",
+      "meanings": [
+        "七夕（7月7日）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "七夕には願いを紙に書きます。",
+          "reading": "たなばたにはねがいをかみにかきます。",
+          "translation": "七夕时人们把愿望写在纸条上。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-3cb6ba4ce61414f4",
+      "text": "月見",
+      "reading": "つきみ",
+      "meanings": [
+        "赏月"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "秋にはお月見をします。",
+          "reading": "あきにはおつきみをします。",
+          "translation": "秋天我们赏月。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-baccad6926542a33",
+      "text": "大晦日",
+      "reading": "おおみそか",
+      "meanings": [
+        "除夕（12月31日）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "大晦日にはそばを食べます。",
+          "reading": "おおみそかにはそばをたべます。",
+          "translation": "除夕夜我们吃荞麦面。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-91f58250244964b7",
+      "text": "ゴールデンウィーク",
+      "reading": "ゴールデンウィーク",
+      "meanings": [
+        "黄金周（五月初的连休）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ゴールデンウィークに旅行します。",
+          "reading": "ごーるでんうぃーくにりょこうします。",
+          "translation": "黄金周我要去旅行。"
+        }
+      ]
+    },
+    {
+      "id": "w-ecbfaab14c3186db",
+      "text": "冬休み",
+      "reading": "ふゆやすみ",
+      "meanings": [
+        "寒假"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "冬休みは家族とゆっくり過ごします。",
+          "reading": "ふゆやすみはかぞくとゆっくりすごします。",
+          "translation": "寒假我要和家人一起悠闲地度过。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-8b2f3258fe05514c",
+      "text": "かき氷",
+      "reading": "かきごおり",
+      "meanings": [
+        "刨冰"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "暑い日はかき氷が食べたくなります。",
+          "reading": "あついひはかきごおりがたべたくなります。",
+          "translation": "天热的时候就想吃刨冰。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-785fcd73a6af5f3e",
+      "text": "すいか",
+      "reading": "すいか",
+      "meanings": [
+        "西瓜"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏は冷たいすいかがおいしいです。",
+          "reading": "なつはつめたいすいかがおいしいです。",
+          "translation": "夏天冰西瓜很好吃。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-d664f5f16063614a",
+      "text": "エアコン",
+      "reading": "エアコン",
+      "meanings": [
+        "空调"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏はエアコンがないと眠れません。",
+          "reading": "なつはえあこんがないとねむれません。",
+          "translation": "夏天没有空调就睡不着。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    }
+  ]
+}

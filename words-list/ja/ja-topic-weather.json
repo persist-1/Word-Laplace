@@ -1,0 +1,1010 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-weather",
+  "name": "主题日语-天气",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/weather"
+  },
+  "entries": [
+    {
+      "id": "w-7043c7dee7f35138",
+      "text": "天気",
+      "reading": "てんき",
+      "meanings": [
+        "天气"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日はいい天気ですね。",
+          "reading": "きょうはいいてんきですね。",
+          "translation": "今天天气真好啊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-8e116db6bc5051a8",
+      "text": "晴れ",
+      "reading": "はれ",
+      "meanings": [
+        "晴天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "明日は晴れでしょう。",
+          "reading": "あしたははれでしょう。",
+          "translation": "明天大概是晴天。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-ef5de317710dd5e6",
+      "text": "曇り",
+      "reading": "くもり",
+      "meanings": [
+        "阴天"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日は朝から曇りです。",
+          "reading": "きょうはあさからくもりです。",
+          "translation": "今天从早上起就是阴天。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-5bdb687ee6321604",
+      "text": "雨",
+      "reading": "あめ",
+      "meanings": [
+        "雨"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "朝から雨が降っています。",
+          "reading": "あさからあめがふっています。",
+          "translation": "从早上开始一直在下雨。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-49160c77635d50e9",
+      "text": "雪",
+      "reading": "ゆき",
+      "meanings": [
+        "雪"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "北海道は雪がたくさん降る所です。",
+          "reading": "ほっかいどうはゆきがたくさんふるところです。",
+          "translation": "北海道是个雪下得很多的地方。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-e4db1832e021eb91",
+      "text": "降る",
+      "reading": "ふる",
+      "meanings": [
+        "下（雨、雪）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "夜から雪が降るでしょう。",
+          "reading": "よるからゆきがふるでしょう。",
+          "translation": "夜里可能会开始下雪。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-4dd8a1194a61f87b",
+      "text": "晴れる",
+      "reading": "はれる",
+      "meanings": [
+        "放晴，天晴"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "午後は晴れるそうです。",
+          "reading": "ごごははれるそうです。",
+          "translation": "听说下午会放晴。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-6dd9c92c61e69af1",
+      "text": "曇る",
+      "reading": "くもる",
+      "meanings": [
+        "转阴，变阴"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "夕方から曇るでしょう。",
+          "reading": "ゆうがたからくもるでしょう。",
+          "translation": "傍晚开始可能会转阴。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-0b5a74c0a1d2a383",
+      "text": "空",
+      "reading": "そら",
+      "meanings": [
+        "天空"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日は空が青いです。",
+          "reading": "きょうはそらがあおいです。",
+          "translation": "今天天空很蓝。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-3ecba7d04eb46ce9",
+      "text": "風",
+      "reading": "かぜ",
+      "meanings": [
+        "风"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日は風が強いです。",
+          "reading": "きょうはかぜがつよいです。",
+          "translation": "今天风很大。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-27464aee3dbccfcd",
+      "text": "吹く",
+      "reading": "ふく",
+      "meanings": [
+        "刮（风）"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "夜は強い風が吹くでしょう。",
+          "reading": "よるはつよいかぜがふくでしょう。",
+          "translation": "夜里可能会刮大风。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-3a9538eca20334cd",
+      "text": "強い",
+      "reading": "つよい",
+      "meanings": [
+        "（风、雨）大，强"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "強い雨に気をつけてください。",
+          "reading": "つよいあめにきをつけてください。",
+          "translation": "请注意强降雨。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-5a43f4c589d09eb3",
+      "text": "暑い",
+      "reading": "あつい",
+      "meanings": [
+        "（天气）热"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "東京の夏はとても暑いです。",
+          "reading": "とうきょうのなつはとてもあついです。",
+          "translation": "东京的夏天非常热。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-3678244710d2aa1d",
+      "text": "寒い",
+      "reading": "さむい",
+      "meanings": [
+        "（天气）冷"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "今朝はとても寒いですね。",
+          "reading": "けさはとてもさむいですね。",
+          "translation": "今天早上好冷啊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-9c4b3eb4f1f8d8cd",
+      "text": "暖かい",
+      "reading": "あたたかい",
+      "meanings": [
+        "暖和"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "今日は風がなくて暖かいですね。",
+          "reading": "きょうはかぜがなくてあたたかいですね。",
+          "translation": "今天没有风，真暖和啊。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-5a6d4c1aad7757d2",
+      "text": "涼しい",
+      "reading": "すずしい",
+      "meanings": [
+        "凉快"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "朝は涼しいですが、昼は暑いです。",
+          "reading": "あさはすずしいですが、ひるはあついです。",
+          "translation": "早上凉快，中午很热。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-deaeda52805f45cb",
+      "text": "度",
+      "reading": "ど",
+      "meanings": [
+        "度（温度）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "今日は三十五度もあります。",
+          "reading": "きょうはさんじゅうごどもあります。",
+          "translation": "今天竟然有三十五度。"
+        }
+      ]
+    },
+    {
+      "id": "w-78786eb7ce6ed61f",
+      "text": "時々",
+      "reading": "ときどき",
+      "meanings": [
+        "有时，间或"
+      ],
+      "pos": [
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "明日は晴れ時々曇りでしょう。",
+          "reading": "あしたははれときどきくもりでしょう。",
+          "translation": "明天晴，间或多云。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-d0d4b8b818e7f5aa",
+      "text": "多分",
+      "reading": "たぶん",
+      "meanings": [
+        "大概，也许"
+      ],
+      "pos": [
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "明日も多分雨でしょう。",
+          "reading": "あしたもたぶんあめでしょう。",
+          "translation": "明天大概也会下雨吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-aa9951036541bbae",
+      "text": "傘",
+      "reading": "かさ",
+      "meanings": [
+        "伞"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "傘を持っていったほうがいいですよ。",
+          "reading": "かさをもっていったほうがいいですよ。",
+          "translation": "最好带上伞哦。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-6a9c31b00080a126",
+      "text": "止む",
+      "reading": "やむ",
+      "meanings": [
+        "（雨、雪、风）停"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "雨はすぐ止むと思います。",
+          "reading": "あめはすぐやむとおもいます。",
+          "translation": "我想雨马上就会停。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-4f7d4d46f683a40d",
+      "text": "雲",
+      "reading": "くも",
+      "meanings": [
+        "云"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "空に雲が一つもありません。",
+          "reading": "そらにくもがひとつもありません。",
+          "translation": "天上一朵云都没有。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-34f113540c825992",
+      "text": "台風",
+      "reading": "たいふう",
+      "meanings": [
+        "台风"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "台風が来るので、早く帰りましょう。",
+          "reading": "たいふうがくるので、はやくかえりましょう。",
+          "translation": "台风要来了，我们早点回家吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-a5047f25e4e39ab1",
+      "text": "冷える",
+      "reading": "ひえる",
+      "meanings": [
+        "变冷，变凉"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "夜は冷えるので、上着を持っていきます。",
+          "reading": "よるはひえるので、うわぎをもっていきます。",
+          "translation": "晚上会变凉，所以我带件外套。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-44ccbc24fa677ce6",
+      "text": "天気予報",
+      "reading": "てんきよほう",
+      "meanings": [
+        "天气预报"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "天気予報によると、明日は雨です。",
+          "reading": "てんきよほうによると、あしたはあめです。",
+          "translation": "根据天气预报，明天有雨。"
+        }
+      ]
+    },
+    {
+      "id": "w-31a0eb26b0887b22",
+      "text": "濡れる",
+      "reading": "ぬれる",
+      "meanings": [
+        "淋湿，弄湿"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "雨に濡れると、風邪をひきますよ。",
+          "reading": "あめにぬれると、かぜをひきますよ。",
+          "translation": "被雨淋湿的话会感冒的。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-5a92187e08fed8a1",
+      "text": "乾く",
+      "reading": "かわく",
+      "meanings": [
+        "干"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "天気がいいから、服がすぐ乾くでしょう。",
+          "reading": "てんきがいいから、ふくがすぐかわくでしょう。",
+          "translation": "天气好，衣服应该很快就会干。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-a5c6bd1d736cf3dd",
+      "text": "太陽",
+      "reading": "たいよう",
+      "meanings": [
+        "太阳"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "雨がやんで、太陽が出ました。",
+          "reading": "あめがやんで、たいようがでました。",
+          "translation": "雨停了，太阳出来了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-0c37b66f9945cfcd",
+      "text": "雷",
+      "reading": "かみなり",
+      "meanings": [
+        "雷，雷电"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夜、大きな雷が鳴りました。",
+          "reading": "よる、おおきなかみなりがなりました。",
+          "translation": "夜里打了很响的雷。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-445b2edd85f8c832",
+      "text": "嵐",
+      "reading": "あらし",
+      "meanings": [
+        "暴风雨"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "嵐で電車が止まりました。",
+          "reading": "あらしででんしゃがとまりました。",
+          "translation": "因为暴风雨，电车停运了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-3534d4f97ec3df29",
+      "text": "霧",
+      "reading": "きり",
+      "meanings": [
+        "雾"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "朝は霧で山が見えません。",
+          "reading": "あさはきりでやまがみえません。",
+          "translation": "早上有雾，看不见山。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-8e81b30b524985f2",
+      "text": "気温",
+      "reading": "きおん",
+      "meanings": [
+        "气温"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "明日の気温は十五度ぐらいです。",
+          "reading": "あしたのきおんはじゅうごどぐらいです。",
+          "translation": "明天的气温在十五度左右。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a8c2df7dadfe6a55",
+      "text": "予報",
+      "reading": "よほう",
+      "meanings": [
+        "预报"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "予報では、週末は晴れるそうです。",
+          "reading": "よほうでは、しゅうまつははれるそうです。",
+          "translation": "预报说周末是晴天。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-06e8cecc94afdc10",
+      "text": "梅雨",
+      "reading": "つゆ",
+      "meanings": [
+        "梅雨季"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "六月は梅雨で、雨の日が多いです。",
+          "reading": "ろくがつはつゆで、あめのひがおおいです。",
+          "translation": "六月是梅雨季，下雨天很多。"
+        }
+      ]
+    },
+    {
+      "id": "w-0debbf6bf82f8cfe",
+      "text": "最高",
+      "reading": "さいこう",
+      "meanings": [
+        "最高（气温）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今日の最高気温は三十度です。",
+          "reading": "きょうのさいこうきおんはさんじゅうどです。",
+          "translation": "今天的最高气温是三十度。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-8383c654db775252",
+      "text": "最低",
+      "reading": "さいてい",
+      "meanings": [
+        "最低（气温）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "明日の朝の最低気温は二度です。",
+          "reading": "あしたのあさのさいていきおんはにどです。",
+          "translation": "明天早上的最低气温是两度。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-9f08fb2e05454c53",
+      "text": "虹",
+      "reading": "にじ",
+      "meanings": [
+        "彩虹"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "雨のあとで、虹が見えました。",
+          "reading": "あめのあとで、にじがみえました。",
+          "translation": "雨后看到了彩虹。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-e504d50ed34d5fef",
+      "text": "蒸し暑い",
+      "reading": "むしあつい",
+      "meanings": [
+        "闷热"
+      ],
+      "pos": [
+        "い形容词"
+      ],
+      "examples": [
+        {
+          "text": "日本の夏は蒸し暑いです。",
+          "reading": "にほんのなつはむしあついです。",
+          "translation": "日本的夏天很闷热。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-9422e47cec944729",
+      "text": "湿気",
+      "reading": "しっけ",
+      "meanings": [
+        "湿气"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "梅雨は湿気が多いです。",
+          "reading": "つゆはしっけがおおいです。",
+          "translation": "梅雨季节湿气很重。"
+        }
+      ]
+    },
+    {
+      "id": "w-c9f0dc130d3eea0c",
+      "text": "夕立",
+      "reading": "ゆうだち",
+      "meanings": [
+        "（夏日午后的）骤雨"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏の午後はよく夕立があります。",
+          "reading": "なつのごごはよくゆうだちがあります。",
+          "translation": "夏天下午常有骤雨。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-8c843ec2ee3c5977",
+      "text": "レインコート",
+      "reading": "レインコート",
+      "meanings": [
+        "雨衣"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "自転車に乗る時は、レインコートを着ます。",
+          "reading": "じてんしゃにのるときは、れいんこーとをきます。",
+          "translation": "骑自行车的时候，我穿雨衣。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-53e311dfc2662cf5",
+      "text": "大雨",
+      "reading": "おおあめ",
+      "meanings": [
+        "大雨"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "大雨で学校が休みになりました。",
+          "reading": "おおあめでがっこうがやすみになりました。",
+          "translation": "因为大雨，学校停课了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-ca5a5a497e53c98e",
+      "text": "大雪",
+      "reading": "おおゆき",
+      "meanings": [
+        "大雪"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "大雪で電車が遅れています。",
+          "reading": "おおゆきででんしゃがおくれています。",
+          "translation": "因为大雪，电车晚点了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-a77646a472c197a2",
+      "text": "日傘",
+      "reading": "ひがさ",
+      "meanings": [
+        "遮阳伞"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "夏は日傘をさす人が多いです。",
+          "reading": "なつはひがさをさすひとがおおいです。",
+          "translation": "夏天打遮阳伞的人很多。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    }
+  ]
+}

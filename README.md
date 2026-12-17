@@ -44,7 +44,7 @@
 - `text` 只存写法。日语 `reading` 使用完整假名，纯假名词条复用原词。不同读音分条保存。英语可在 `pronunciations` 中分别保存 `locale` 和 `value`。文字练习书用 `type: "script"`，以 `reading` 表示对照读音，允许省略释义。
 - 保持词条 ID 稳定。内置目录使用 `words-list/<语言>/<词库 ID>.json`，避开 `custom-` 和 `group-` 前缀。开发、构建和测试都会离线校验并生成运行副本。应用导入也接受旧版 `text/meaning`、`name/trans` 数组。导入不会覆盖原词库。
 - `npm run validate:books` 校验全部内置词库。使用 `npm run validate:books -- "文件.json"` 检查单文件。任一错误导致失败，警告需单独复核。
-- 日语 N1～N5 直接维护 `words-list/ja/` 中的 JSON。修订释义或顺序时保留词条 ID，修改写法或读音时先核对学习记录关联。修改后运行 `npm run build` 更新应用。
+- 日语分级词库和主题词库分别维护在 `words-list/ja/ja-jlpt-*.json` 与 `words-list/ja/ja-topic-*.json`。修订释义或顺序时保留词条 ID，修改写法或读音时先核对学习记录关联。修改后运行 `npm run build` 更新应用。
 - 学习检验支持叠加读音方向。原词与读音相同或缺读音时跳过对应题型。日语普通词汇拼写考假名，原词与读音相同时仅提示释义。独立测试按可考词数结算，不修改学习进度。读音与词义不单独计算掌握度，是否标熟由用户决定。
 
 ### 日语声调
@@ -56,6 +56,8 @@
 内置声调综合 [Kanjium](https://github.com/mifunetoshiro/kanjium)（Uros O.）、[UniDic](https://clrd.ninjal.ac.jp/unidic/download.html) 和 [Open JTalk](https://sourceforge.net/projects/open-jtalk/files/Dictionary/open_jtalk_dic-1.11/) 的词典数据，部分词条另参照国际交流基金教材核验。未确认的词条留空。改编的声调数据沿用 CC BY-SA 4.0。详见[来源与许可](public/JAPANESE-ACCENT-NOTICE.txt)。
 
 ### 日语词库来源
+
+22 本「主题日语」词库取自 [JLPT Read 主题词汇](https://jlptread.com/zh/kanji/topics)，共 910 条，包含假名、中文释义、词性和带读音与翻译的例句。各文件的 `source.url` 指向对应主题。词性已统一，个别例句按目标读音调整。助数词等随组合变化的用法不标独立调型。
 
 分级、写法、读音及部分中文简释来自 JLPT Read 的 [N1](https://jlptread.com/zh/kanji/jlpt/n1)、[N2](https://jlptread.com/zh/kanji/jlpt/n2)、[N3](https://jlptread.com/zh/kanji/jlpt/n3)、[N4](https://jlptread.com/zh/kanji/jlpt/n4)、[N5](https://jlptread.com/zh/kanji/jlpt/n5) 词表。正式分发前请另行确认 JLPT Read 的使用授权。
 

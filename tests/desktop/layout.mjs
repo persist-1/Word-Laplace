@@ -145,7 +145,7 @@ try {
   );
   await page.getByRole("button", { name: "行式显示", exact: true }).click();
   await shot("02-library-list-counts");
-  await page.locator(".book-open").first().click();
+  await page.getByRole("button", { name: "查看日常英语", exact: true }).click();
   await bold(page.locator(".detail-summary .stat-number"));
   await page.getByRole("button", { name: "关闭弹窗", exact: true }).click();
   await page.getByRole("button", { name: "任务记录", exact: true }).click();

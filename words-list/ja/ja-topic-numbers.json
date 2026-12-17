@@ -1,0 +1,974 @@
+{
+  "schemaVersion": 2,
+  "id": "ja-topic-numbers",
+  "name": "主题日语-数字",
+  "language": "ja",
+  "translationLanguage": "zh-CN",
+  "type": "vocabulary",
+  "version": "1.0.0",
+  "source": {
+    "name": "JLPT Read",
+    "url": "https://jlptread.com/zh/kanji/topics/numbers"
+  },
+  "entries": [
+    {
+      "id": "w-d22f12ed6da4fc17",
+      "text": "一",
+      "reading": "いち",
+      "meanings": [
+        "一（数字1）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "一から十まで日本語で言えますか。",
+          "reading": "いちからじゅうまでにほんごでいえますか。",
+          "translation": "你能用日语从一数到十吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-224866301d92bc16",
+      "text": "二",
+      "reading": "に",
+      "meanings": [
+        "二（数字2）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "二に三を足すと、五になります。",
+          "reading": "ににさんをたすと、ごになります。",
+          "translation": "二加三等于五。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-f0fb64cc2ea2a64a",
+      "text": "三",
+      "reading": "さん",
+      "meanings": [
+        "三（数字3）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このクラスには学生が三人います。",
+          "reading": "このくらすにはがくせいがさんにんいます。",
+          "translation": "这个班有三个学生。"
+        }
+      ]
+    },
+    {
+      "id": "w-46b3c8551d6b8a21",
+      "text": "四",
+      "reading": "よん",
+      "meanings": [
+        "四（数字4）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ペンが四本あります。",
+          "reading": "ぺんがよんほんあります。",
+          "translation": "有四支笔。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-fae06a77c827ef8f",
+      "text": "五",
+      "reading": "ご",
+      "meanings": [
+        "五（数字5）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "五人で晩ご飯を食べました。",
+          "reading": "ごにんでばんごはんをたべました。",
+          "translation": "我们五个人一起吃了晚饭。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-52290e7a72ae85df",
+      "text": "六",
+      "reading": "ろく",
+      "meanings": [
+        "六（数字6）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "毎朝六時に起きます。",
+          "reading": "まいあさろくじにおきます。",
+          "translation": "我每天早上六点起床。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-060bc6d46b557e94",
+      "text": "七",
+      "reading": "なな",
+      "meanings": [
+        "七（数字7）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "七人で旅行に行きました。",
+          "reading": "ななにんでりょこうにいきました。",
+          "translation": "我们七个人去旅行了。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-081cfca0a58cab06",
+      "text": "八",
+      "reading": "はち",
+      "meanings": [
+        "八（数字8）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "八時に家を出ます。",
+          "reading": "はちじにいえをでます。",
+          "translation": "我八点出门。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-231b74b8f32767e9",
+      "text": "九",
+      "reading": "きゅう",
+      "meanings": [
+        "九（数字9）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "九人で野球をしました。",
+          "reading": "きゅうにんでやきゅうをしました。",
+          "translation": "我们九个人打了棒球。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-4985d2215efadcef",
+      "text": "十",
+      "reading": "じゅう",
+      "meanings": [
+        "十（数字10）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "パーティーに十人ぐらい来ました。",
+          "reading": "ぱーてぃーにじゅうにんぐらいきました。",
+          "translation": "大约十个人来参加了聚会。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-fc45ff3291d82353",
+      "text": "ゼロ",
+      "reading": "ゼロ",
+      "meanings": [
+        "零"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本の電話番号はゼロで始まります。",
+          "reading": "にほんのでんわばんごうはぜろではじまります。",
+          "translation": "日本的电话号码以零开头。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-ac0a5050cf86b839",
+      "text": "百",
+      "reading": "ひゃく",
+      "meanings": [
+        "百（数字100）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "このペンは百円です。",
+          "reading": "このぺんはひゃくえんです。",
+          "translation": "这支笔一百日元。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-b98b73192051d4fa",
+      "text": "千",
+      "reading": "せん",
+      "meanings": [
+        "千（数字1000）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "千円で足りますか。",
+          "reading": "せんえんでたりますか。",
+          "translation": "一千日元够吗？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-a7f2d79bb1a70f42",
+      "text": "万",
+      "reading": "まん",
+      "meanings": [
+        "万（数字10000）"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "一万円札しかありません。",
+          "reading": "いちまんえんさつしかありません。",
+          "translation": "我只有一万日元的纸币。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-fa42c777e158cda9",
+      "text": "一つ",
+      "reading": "ひとつ",
+      "meanings": [
+        "一个"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "りんごを一つください。",
+          "reading": "りんごをひとつください。",
+          "translation": "请给我一个苹果。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-0d4e116d7749414a",
+      "text": "二つ",
+      "reading": "ふたつ",
+      "meanings": [
+        "两个"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "みかんを二つ買いました。",
+          "reading": "みかんをふたつかいました。",
+          "translation": "我买了两个橘子。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-36fc271a5c4ebd11",
+      "text": "いくつ",
+      "reading": "いくつ",
+      "meanings": [
+        "几个",
+        "几岁"
+      ],
+      "pos": [
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "りんごはいくつありますか。",
+          "reading": "りんごはいくつありますか。",
+          "translation": "有几个苹果？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-b115b179272f1078",
+      "text": "人",
+      "reading": "にん",
+      "meanings": [
+        "……人（数人的量词）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "家族は四人です。",
+          "reading": "かぞくはよにんです。",
+          "translation": "我家有四口人。"
+        }
+      ]
+    },
+    {
+      "id": "w-436b3180e9d2d7e8",
+      "text": "一人",
+      "reading": "ひとり",
+      "meanings": [
+        "一个人",
+        "独自"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "一人で旅行するのが好きです。",
+          "reading": "ひとりでりょこうするのがすきです。",
+          "translation": "我喜欢一个人旅行。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-431b469a87641415",
+      "text": "枚",
+      "reading": "まい",
+      "meanings": [
+        "张，件（扁平物的量词）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "切手を三枚ください。",
+          "reading": "きってをさんまいください。",
+          "translation": "请给我三张邮票。"
+        }
+      ]
+    },
+    {
+      "id": "w-67394519b9a64d2d",
+      "text": "本",
+      "reading": "ほん",
+      "meanings": [
+        "瓶，支，根（细长物的量词）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "ビールを二本ください。",
+          "reading": "びーるをにほんください。",
+          "translation": "请给我两瓶啤酒。"
+        }
+      ]
+    },
+    {
+      "id": "w-dfbcad36d340b283",
+      "text": "個",
+      "reading": "こ",
+      "meanings": [
+        "个（小物件的量词）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "卵を三個買いました。",
+          "reading": "たまごをさんこかいました。",
+          "translation": "我买了三个鸡蛋。"
+        }
+      ]
+    },
+    {
+      "id": "w-532b065e72890439",
+      "text": "回",
+      "reading": "かい",
+      "meanings": [
+        "次，回"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "もう一回言ってください。",
+          "reading": "もういっかいいってください。",
+          "translation": "请再说一遍。"
+        }
+      ]
+    },
+    {
+      "id": "w-1ef24f18a96b5e62",
+      "text": "階",
+      "reading": "かい",
+      "meanings": [
+        "楼，层"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "トイレは三階です。",
+          "reading": "といれはさんがいです。",
+          "translation": "厕所在三楼。"
+        }
+      ]
+    },
+    {
+      "id": "w-6aaaee604b90de06",
+      "text": "歳",
+      "reading": "さい",
+      "meanings": [
+        "……岁"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "弟は八歳です。",
+          "reading": "おとうとははっさいです。",
+          "translation": "我弟弟八岁。"
+        }
+      ]
+    },
+    {
+      "id": "w-ea35514f80f2a92f",
+      "text": "番号",
+      "reading": "ばんごう",
+      "meanings": [
+        "号码，编号"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "番号を呼ばれたら、来てください。",
+          "reading": "ばんごうをよばれたら、きてください。",
+          "translation": "叫到号的时候请过来。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-3c5eefd48f4b5454",
+      "text": "番",
+      "reading": "ばん",
+      "meanings": [
+        "轮次（轮到谁）",
+        "……号"
+      ],
+      "pos": [
+        "名词",
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "次は私の番です。",
+          "reading": "つぎはわたしのばんです。",
+          "translation": "下一个轮到我了。"
+        }
+      ]
+    },
+    {
+      "id": "w-ba48ff9b410cfc13",
+      "text": "一番",
+      "reading": "いちばん",
+      "meanings": [
+        "第一",
+        "最"
+      ],
+      "pos": [
+        "名词",
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "マラソンで一番になりました。",
+          "reading": "まらそんでいちばんになりました。",
+          "translation": "我在马拉松比赛中得了第一。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "w-d85ee3985a5b2a26",
+      "text": "円",
+      "reading": "えん",
+      "meanings": [
+        "日元"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "このりんごは一つ百五十円です。",
+          "reading": "このりんごはひとつひゃくごじゅうえんです。",
+          "translation": "这种苹果一个一百五十日元。"
+        }
+      ]
+    },
+    {
+      "id": "w-90bcfecbb526c2ef",
+      "text": "いくら",
+      "reading": "いくら",
+      "meanings": [
+        "多少钱"
+      ],
+      "pos": [
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "これはいくらですか。",
+          "reading": "これはいくらですか。",
+          "translation": "这个多少钱？"
+        }
+      ]
+    },
+    {
+      "id": "w-dd8077b2f8c906ed",
+      "text": "全部",
+      "reading": "ぜんぶ",
+      "meanings": [
+        "全部，一共"
+      ],
+      "pos": [
+        "名词",
+        "副词"
+      ],
+      "examples": [
+        {
+          "text": "全部でいくらですか。",
+          "reading": "ぜんぶでいくらですか。",
+          "translation": "一共多少钱？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-46728813cfb16401",
+      "text": "時",
+      "reading": "じ",
+      "meanings": [
+        "……点（钟）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "会議は十時に始まります。",
+          "reading": "かいぎはじゅうじにはじまります。",
+          "translation": "会议十点开始。"
+        }
+      ]
+    },
+    {
+      "id": "w-9911a6cf759db99c",
+      "text": "分",
+      "reading": "ふん",
+      "meanings": [
+        "……分（钟）"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "駅まで歩いて五分です。",
+          "reading": "えきまであるいてごふんです。",
+          "translation": "走到车站五分钟。"
+        }
+      ]
+    },
+    {
+      "id": "w-aefbda8412bfc9ec",
+      "text": "半",
+      "reading": "はん",
+      "meanings": [
+        "半",
+        "……点半"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "授業は八時半からです。",
+          "reading": "じゅぎょうははちじはんからです。",
+          "translation": "课从八点半开始。"
+        }
+      ]
+    },
+    {
+      "id": "w-169509331391b90a",
+      "text": "引く",
+      "reading": "ひく",
+      "meanings": [
+        "减"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "十から三を引くと、七になります。",
+          "reading": "じゅうからさんをひくと、ななになります。",
+          "translation": "十减三等于七。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-893b8ce53c644828",
+      "text": "半分",
+      "reading": "はんぶん",
+      "meanings": [
+        "一半"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "ケーキを半分ずつ食べましょう。",
+          "reading": "けーきをはんぶんずつたべましょう。",
+          "translation": "蛋糕我们一人一半吧。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-5a963750e60143b9",
+      "text": "億",
+      "reading": "おく",
+      "meanings": [
+        "亿"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "日本の人口は一億人以上です。",
+          "reading": "にほんのじんこうはいちおくにんいじょうです。",
+          "translation": "日本人口超过一亿。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    },
+    {
+      "id": "w-7343c83c0ecb1f03",
+      "text": "おつり",
+      "reading": "おつり",
+      "meanings": [
+        "找的零钱"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "おつりは五十円です。",
+          "reading": "おつりはごじゅうえんです。",
+          "translation": "找您五十日元。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-68c60c808031d33f",
+      "text": "足す",
+      "reading": "たす",
+      "meanings": [
+        "加"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "この数字を全部足すと、いくつになりますか。",
+          "reading": "このすうじをぜんぶたすと、いくつになりますか。",
+          "translation": "把这些数字全部加起来是多少？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          0
+        ]
+      }
+    },
+    {
+      "id": "w-57e385fb78965df5",
+      "text": "倍",
+      "reading": "ばい",
+      "meanings": [
+        "倍"
+      ],
+      "pos": [
+        "助数词"
+      ],
+      "examples": [
+        {
+          "text": "値段が二倍になりました。",
+          "reading": "ねだんがにばいになりました。",
+          "translation": "价格涨了一倍。"
+        }
+      ]
+    },
+    {
+      "id": "w-16201769d907b715",
+      "text": "数字",
+      "reading": "すうじ",
+      "meanings": [
+        "数字"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "この数字は何と読みますか。",
+          "reading": "このすうじはなんとよみますか。",
+          "translation": "这个数字怎么读？"
+        }
+      ]
+    },
+    {
+      "id": "w-177970d61c1d99ad",
+      "text": "数える",
+      "reading": "かぞえる",
+      "meanings": [
+        "数，计数"
+      ],
+      "pos": [
+        "动词"
+      ],
+      "examples": [
+        {
+          "text": "子どもは十まで数えることができます。",
+          "reading": "こどもはじゅうまでかぞえることができます。",
+          "translation": "孩子会数到十。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          3
+        ]
+      }
+    },
+    {
+      "id": "w-638c2c3ac358fa03",
+      "text": "番目",
+      "reading": "ばんめ",
+      "meanings": [
+        "第……个"
+      ],
+      "pos": [
+        "接尾词"
+      ],
+      "examples": [
+        {
+          "text": "前から三番目の席です。",
+          "reading": "まえからさんばんめのせきです。",
+          "translation": "是从前面数第三个座位。"
+        }
+      ]
+    },
+    {
+      "id": "w-9dc2138eb5312ad2",
+      "text": "電話番号",
+      "reading": "でんわばんごう",
+      "meanings": [
+        "电话号码"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "電話番号を教えてください。",
+          "reading": "でんわばんごうをおしえてください。",
+          "translation": "请告诉我你的电话号码。"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          4
+        ]
+      }
+    },
+    {
+      "id": "w-f8553a5f15a0da8a",
+      "text": "何時",
+      "reading": "なんじ",
+      "meanings": [
+        "几点"
+      ],
+      "pos": [
+        "名词"
+      ],
+      "examples": [
+        {
+          "text": "今、何時ですか。",
+          "reading": "いま、なんじですか。",
+          "translation": "现在几点？"
+        }
+      ],
+      "ja": {
+        "pitchAccent": [
+          1
+        ]
+      }
+    }
+  ]
+}
